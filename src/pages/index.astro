@@ -20,7 +20,9 @@ const colorHeroe = await colorProyecto(heroe);
 // Obras que se alternan en la portada
 const pasos = ['juste-la-fin-du-monde', 'cubes-marins', 'le-grand-bleu', 'huerto-urbano'].map((id) => todos.find((p) => p.id === id)!).filter(Boolean);
 // Momento a pantalla completa entre los proyectos y la propuesta
-const momento = todos.find((p) => p.id === 'le-plaisir-de-diner')!;
+const momento = todos.find((p) => p.id === 'juste-la-fin-du-monde')!;
+// Escena en rosa y azul: la familia en silueta entre los troncos (distinta de la portada)
+const imagenMomento = 'proyectos/juste-la-fin-du-monde/14-asymetrique-escenografia-monde-escena.jpg';
 // Forma de cada destacado: rompe la retícula de rectángulos
 const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
 // Frase en dos tonos: el arranque claro y la cola más tenue
@@ -112,7 +114,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   <!-- Momento firma: la obra se ve por un arco y, al bajar, el arco se abre hasta ocupar la pantalla -->
   <a class="momento" href={urlProyecto(momento)}>
     <div class="momento__imagen">
-      <Foto src={momento.data.portada.src} alt="" sizes="100vw" anchos={[800, 1200, 1600, 2200]} />
+      <Foto src={imagenMomento} alt="" sizes="100vw" anchos={[800, 1200, 1600, 2200]} />
     </div>
     <p class="momento__lema"><span>Arquitectura</span> <span>emocional</span><span class="visualmente-oculto">: ver el proyecto {momento.data.titulo}</span></p>
   </a>
