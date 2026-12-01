@@ -125,9 +125,9 @@ ul, ol { padding-left: 1.1em; }
   font-size: var(--t-m); font-weight: 500; letter-spacing: -.01em; text-decoration: none; color: var(--tinta);
   transition: color .25s var(--curva);
 }
-.enlace-flecha::after { content: 'A' / ''; font-size: 1.35em; line-height: 1; transform: translateY(-.04em); transition: transform .25s var(--curva); }
+.enlace-flecha::after { content: ''; width: .5em; height: .5em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); margin-left: .1em; transition: transform .25s var(--curva); }
 .enlace-flecha:hover { color: var(--acento); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
-.enlace-flecha:hover::after { transform: translate(3px, -.04em); }
+.enlace-flecha:hover::after { transform: translateX(3px) rotate(-45deg); }
 
 /* Formas: arcos y esquinas suaves para que las imágenes no sean siempre rectángulos */
 .forma-arco { border-radius: 999px 999px 0 0; overflow: hidden; }
