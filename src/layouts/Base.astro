@@ -68,13 +68,6 @@ const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
     </main>
     {!sinLlamada && <Llamada />}
     <Pie />
-    <script>
-      // Apariciones al entrar en pantalla, una sola vez. Si algo falla, el CSS deja todo visible sin la clase .js.
-      const io = new IntersectionObserver((entradas) => {
-        for (const e of entradas) if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-      }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
-      document.querySelectorAll('.revelar, .revelar-img').forEach((el) => io.observe(el));
-    </script>
     {gaId && <Cookies gaId={gaId} />}
   </body>
 </html>

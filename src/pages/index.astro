@@ -6,7 +6,6 @@ import { proyectos, servicios, urlProyecto, urlServicio, tituloFrances } from '.
 import { CONTACTO, GRUPOS_SERVICIO, INICIO, SITIO, SOBRE_MI } from '../data/sitio';
 import { negocioLocal } from '../lib/jsonld';
 import { colorProyecto } from '../lib/color';
-import { DISCIPLINAS } from '../content.config';
 
 const todos = await proyectos();
 // Proyecto de la primera pantalla. Se cambia aquí.
@@ -36,7 +35,7 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
         <span class="portada__nombre">Patricia Meseguer</span>
         <span class="display">
           <span class="linea"><span>Interiorista y</span></span>
-          <span class="linea"><span>diseñadora <em>de espacios</em></span></span>
+          <span class="linea"><span>diseñadora de espacios</span></span>
           <span class="linea"><span>en Murcia</span></span>
         </span>
       </h1>
@@ -54,17 +53,8 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
     </figure>
   </section>
 
-  <div class="cinta">
-    <button type="button" class="cinta__pausa" aria-pressed="false">Pausar la cinta de disciplinas</button>
-    <div class="cinta__mover" aria-hidden="true">
-      {[0, 1].map(() => (
-        <div class="cinta__pista">{DISCIPLINAS.map((d) => <span>{d}</span>)}</div>
-      ))}
-    </div>
-  </div>
-
   <section class="seccion contenedor" aria-labelledby="titulo-destacados">
-    <div class="cabeza-seccion revelar">
+    <div class="cabeza-seccion">
       <h2 id="titulo-destacados" class="titulo-2">Proyectos</h2>
       <a class="enlace-flecha" href="/lo-que-proyecto/">Todos los proyectos</a>
     </div>
@@ -81,8 +71,9 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
     </div>
   </section>
 
+  <!-- Momento firma: la obra se ve por un arco y, al bajar, el arco se abre hasta ocupar la pantalla -->
   <a class="momento" href={urlProyecto(momento)}>
-    <div class="momento__imagen abrir paralaje">
+    <div class="momento__imagen">
       <Foto src={momento.data.portada.src} alt="" sizes="100vw" anchos={[800, 1200, 1600, 2200]} />
     </div>
     <p class="momento__lema"><span>Arquitectura</span> <span>emocional</span><span class="visualmente-oculto">: ver el proyecto {momento.data.titulo}</span></p>
@@ -92,8 +83,8 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
     <span class="propuesta__arco propuesta__arco--1" aria-hidden="true"></span>
     <span class="propuesta__arco propuesta__arco--2" aria-hidden="true"></span>
     <div class="contenedor propuesta__rejilla">
-      <h2 id="titulo-propuesta" class="propuesta__cita revelar">{SOBRE_MI.cita}</h2>
-      <div class="propuesta__texto revelar">
+      <h2 id="titulo-propuesta" class="propuesta__cita">{SOBRE_MI.cita}</h2>
+      <div class="propuesta__texto">
         <p>{INICIO.parrafos[0]}</p>
         <p>{INICIO.parrafos[2]}</p>
         <p>{INICIO.parrafos[3]}</p>
@@ -102,19 +93,19 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
   </section>
 
   <section class="seccion contenedor" aria-labelledby="titulo-servicios">
-    <div class="cabeza-seccion revelar">
+    <div class="cabeza-seccion">
       <h2 id="titulo-servicios" class="titulo-2">Servicios</h2>
       <a class="enlace-flecha" href="/lo-que-hago/">Cómo trabajo</a>
     </div>
     <div class="servicios">
       {grupos.map((g) => (
-        <div class="servicios__grupo revelar">
+        <div class="servicios__grupo">
           <h3 class="antetitulo">{g.nombre}</h3>
           <ul>
             {g.servicios.map((s) => (
               <li><a href={urlServicio(s)}>
                 <span class="servicios__img forma-circulo" aria-hidden="true"><Foto src={s.data.imagen.src} alt="" sizes="4rem" anchos={[160]} /></span>
-                <span class="servicios__nombre">{s.data.titulo}</span><span class="servicios__flecha" aria-hidden="true">→</span>
+                <span class="servicios__nombre">{s.data.titulo}</span>
               </a></li>
             ))}
           </ul>
@@ -124,11 +115,11 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
   </section>
 
   <section class="seccion contenedor sobre" aria-labelledby="titulo-sobre">
-    <div class="sobre__retrato revelar">
+    <div class="sobre__retrato">
       <span class="sobre__fondo forma-arco" aria-hidden="true"></span>
       <Foto src="paginas/retrato-inicio.jpg" alt="Retrato de Patricia Meseguer" sizes="(min-width: 64rem) 34vw, 100vw" proporcion="4 / 5" anchos={[480, 800, 1200]} />
     </div>
-    <div class="sobre__texto revelar">
+    <div class="sobre__texto">
       <p class="antetitulo">Sobre mí</p>
       <h2 id="titulo-sobre" class="titulo-2">Hola, soy Patricia</h2>
       <p class="entradilla">Nací en París, de padres españoles. Me formé en piano y ballet, Historia del Arte, museología y diseño de interiores.</p>
@@ -139,25 +130,37 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
 </Base>
 
 <script>
-  // La cinta de disciplinas se mueve más de 5 s: se puede pausar.
-  const cinta = document.querySelector('.cinta');
-  const pausa = cinta?.querySelector<HTMLButtonElement>('.cinta__pausa');
-  pausa?.addEventListener('click', () => {
-    const pausada = cinta!.classList.toggle('pausada');
-    pausa.setAttribute('aria-pressed', String(pausada));
-    pausa.textContent = pausada ? 'Reanudar la cinta de disciplinas' : 'Pausar la cinta de disciplinas';
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  // El arco se abre: la sección se queda fija mientras la obra pasa de verse por un arco a ocupar la pantalla
+  // y las dos palabras se apartan. Solo si no se ha pedido reducir el movimiento.
+  const mm = gsap.matchMedia();
+  mm.add({ ancho: '(min-width: 48rem)', estrecho: '(max-width: 47.99rem)', mover: '(prefers-reduced-motion: no-preference)' }, (ctx) => {
+    const { ancho, mover } = ctx.conditions as { ancho: boolean; mover: boolean };
+    if (!mover) return;
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: '.momento', start: 'top top', end: '+=120%', pin: true, scrub: 0.6, anticipatePin: 1 },
+    });
+    // Mismo formato en origen y destino para que GSAP interpole valor a valor
+    const arco = ancho ? 'inset(12% 34% 10% 34% round 999px 999px 0px 0px)' : 'inset(22% 12% 20% 12% round 999px 999px 0px 0px)';
+    tl.fromTo('.momento__imagen', { clipPath: arco }, { clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none' }, 0)
+      .fromTo('.momento__imagen img', { scale: 1.18 }, { scale: 1, ease: 'none' }, 0)
+      .to('.momento__lema span:nth-child(1)', ancho ? { xPercent: -70, opacity: 0, ease: 'none' } : { yPercent: -120, opacity: 0, ease: 'none' }, 0)
+      .to('.momento__lema span:nth-child(2)', ancho ? { xPercent: 70, opacity: 0, ease: 'none' } : { yPercent: 120, opacity: 0, ease: 'none' }, 0);
   });
+
 </script>
 
 <style>
   /* Primera pantalla: texto breve y la obra a gran tamaño */
   .portada { display: grid; gap: 2rem; padding-top: clamp(1.5rem, 4vw, 3.5rem); padding-bottom: var(--ritmo); }
   .portada__titulo { display: grid; gap: .9rem; }
-  .portada__nombre { font: 500 var(--t-s)/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; order: -1; }
+  .portada__nombre { font: 500 var(--t-m)/1 var(--sans); letter-spacing: .01em; color: var(--tinta-2); order: -1; }
   .portada__titulo .display { font-size: clamp(2.75rem, 1.4rem + 4.6vw, 6.25rem); line-height: .95; letter-spacing: -.03em; }
   .portada__titulo .linea { display: block; overflow: hidden; padding: .04em .12em .12em 0; margin-bottom: -.1em; }
   .portada__titulo .linea > span { display: inline-block; }
-  .portada__titulo em { font-style: italic; color: var(--acento); }
   .portada__resumen { margin: 1.5rem 0 0; color: var(--tinta-2); max-width: 30rem; }
   .portada__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin: 2rem 0 0; }
   .portada__obra { margin: 0; position: relative; isolation: isolate; }
@@ -213,14 +216,21 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
     @keyframes entrada-texto { from { opacity: 0; transform: translateY(1.25rem); } }
   }
 
-  /* Momento: una obra a todo el ancho con el lema encima */
-  .momento { position: relative; display: grid; place-items: center; min-height: min(92svh, 56rem); overflow: hidden; color: var(--papel); text-decoration: none; isolation: isolate; background: var(--noche); }
-  .momento:hover { color: var(--papel); }
-  .momento__imagen { position: absolute; inset: 0; z-index: -2; }
+  /* Momento firma. Estado de reposo (sin JS o con movimiento reducido): la obra vista a través de un arco,
+     con las dos palabras a los lados. GSAP abre el arco al hacer scroll. */
+  .momento { position: relative; display: block; height: 100svh; min-height: 34rem; overflow: hidden; background: var(--papel); color: var(--tinta); text-decoration: none; }
+  .momento:hover { color: var(--tinta); }
+  .momento__imagen { position: absolute; inset: 0; clip-path: inset(12% 34% 10% 34% round 999px 999px 0px 0px); will-change: clip-path; }
   .momento__imagen :global(picture), .momento__imagen :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .momento::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(22, 18, 15, .38); }
-  .momento__lema { margin: 0; max-width: none; display: grid; text-align: center; font: 300 clamp(3.5rem, 1rem + 11vw, 12rem)/.9 var(--serif); letter-spacing: -.02em; text-shadow: 0 .1em .6em rgba(0, 0, 0, .35); }
-  .momento__lema span:nth-child(2) { font-style: italic; padding-left: 1.2em; }
+  .momento__lema { position: absolute; inset: 0; margin: 0; max-width: none; display: flex; justify-content: space-between; align-items: center; padding-inline: var(--margen); pointer-events: none;
+    font: 300 clamp(2.25rem, .8rem + 4.2vw, 6rem)/.95 var(--serif); letter-spacing: -.02em; }
+  .momento__lema span:nth-child(2) { font-style: italic; }
+  .momento:focus-visible { outline-offset: -6px; }
+  @media (max-width: 47.99rem) {
+    .momento__imagen { clip-path: inset(22% 12% 20% 12% round 999px 999px 0px 0px); }
+    .momento__lema { flex-direction: column; justify-content: space-between; align-items: flex-start; padding-block: calc(4rem + 5svh) 8svh; }
+    .momento__lema span:nth-child(2) { align-self: flex-end; }
+  }
 
   /* Propuesta: Arquitectura emocional */
   .propuesta { position: relative; overflow: hidden; isolation: isolate; background: var(--vino); color: var(--papel); padding-block: var(--ritmo); }
@@ -249,10 +259,8 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
   .servicios__img { flex: none; width: 3.25rem; transition: transform .5s var(--curva); box-shadow: 0 .5rem 1rem -.5rem rgba(22, 18, 15, .4); }
   .servicios__img :global(picture) { height: 100%; }
   .servicios__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .servicios__flecha { font-family: var(--sans); font-size: 1rem; transition: transform .3s var(--curva); }
   .servicios__grupo a:hover { background: color-mix(in srgb, var(--arena) 60%, transparent); padding-left: .5rem; }
   .servicios__grupo a:hover .servicios__img { transform: scale(1.12) rotate(-4deg); }
-  .servicios__grupo a:hover .servicios__flecha { transform: translateX(6px); }
   @media (min-width: 56rem) { .servicios { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); } }
 
   /* Sobre Patricia */

@@ -159,7 +159,7 @@ const datos: [string, string | null][] = [
   .ficha__arco { position: absolute; z-index: -1; right: 5%; top: 18%; width: clamp(12rem, 26vw, 24rem); aspect-ratio: 1 / 1.35; border: 1px solid rgba(248, 245, 240, .18); border-radius: 999px 999px 0 0; }
   .ficha__banda .migas, .ficha__banda .ficha__sub { color: #e9dfd5; }
   .ficha__cabeza { padding-top: clamp(1.5rem, 4vw, 3rem); padding-bottom: clamp(1.5rem, 4vw, 3rem); }
-  .migas { font-size: var(--t-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+  .migas { font-size: var(--t-s); letter-spacing: .01em; color: var(--tinta-2); margin-bottom: clamp(1.5rem, 4vw, 3rem); }
   .migas a { text-decoration: none; }
   .migas a:hover { text-decoration: underline; }
   .ficha__titulo { max-width: 16ch; }
@@ -171,7 +171,7 @@ const datos: [string, string | null][] = [
 
   .ficha__cuerpo { display: grid; gap: 2.5rem; padding-block: clamp(3rem, 7vw, 6rem); }
   .ficha__datos dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.25rem 1.5rem; border-top: 1px solid var(--tinta); padding-top: 1.25rem; }
-  .ficha__datos dt { font-size: var(--t-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: .2rem; }
+  .ficha__datos dt { font-size: var(--t-s); letter-spacing: .01em; color: var(--tinta-2); margin-bottom: .2rem; }
   .ficha__datos dd { margin: 0; font-size: var(--t-s); }
   .ficha__datos dd.pendiente { color: var(--acento); font-style: italic; }
   .ficha__servicios { font-size: var(--t-s); margin-top: 1.5rem; }
@@ -183,7 +183,7 @@ const datos: [string, string | null][] = [
 
   .prosa :global(h2) { font-family: var(--serif); font-weight: 400; font-size: var(--t-xl); margin: 3rem 0 1.25rem; }
   .prosa :global(h2:first-child) { margin-top: 0; }
-  .prosa :global(h3) { font-family: var(--sans); font-weight: 500; font-size: var(--t-s); letter-spacing: .12em; text-transform: uppercase; margin: 2.25rem 0 1rem; }
+  .prosa :global(h3) { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: var(--t-l); margin: 2.25rem 0 1rem; }
   .prosa :global(ul) { max-width: var(--texto); margin: 0 0 1.25em; padding-left: 1.1em; }
   .prosa :global(li) { margin-bottom: .4em; }
   .prosa :global(li::marker) { color: var(--acento); }

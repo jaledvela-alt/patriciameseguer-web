@@ -11,13 +11,13 @@ const frances = tituloFrances(p);
 ---
 <article class:list={['tarjeta', 'revelar', clase]} style={`--obra:${color}`} data-disciplinas={p.data.disciplinas.map(claveDisciplina).join(' ')}>
   <a href={urlProyecto(p)} class="tarjeta__enlace">
-    <div class:list={['tarjeta__imagen', 'con-sombra', 'revelar-img', forma !== 'recta' && `forma-${forma}`]} style={`--proporcion:${proporcion}`}>
+    <div class:list={['tarjeta__imagen', 'con-sombra', forma !== 'recta' && `forma-${forma}`]} style={`--proporcion:${proporcion}`}>
       <Foto src={p.data.portada.src} alt={p.data.portada.alt} sizes={sizes} proporcion={proporcion} anchos={[480, 800, 1200, 1600]} />
     </div>
     <div class="tarjeta__texto">
       <Titulo class:list={['tarjeta__titulo', { frances }]} lang={frances ? 'fr' : undefined}>{p.data.titulo}</Titulo>
       <p class="tarjeta__sub">{p.data.subtitulo}</p>
-      <p class="tarjeta__meta">{p.data.disciplinas.join(' · ')}</p>
+      <p class="tarjeta__meta">{p.data.disciplinas.join(', ')}</p>
     </div>
   </a>
 </article>
@@ -35,5 +35,5 @@ const frances = tituloFrances(p);
   .tarjeta__enlace:hover .tarjeta__titulo { color: var(--acento); }
   .tarjeta__titulo::before { content: ''; display: inline-block; width: .32em; height: .32em; border-radius: 50%; background: var(--obra); margin-right: .45em; vertical-align: .18em; }
   .tarjeta__sub { margin: .35rem 0 0; font-size: var(--t-s); }
-  .tarjeta__meta { margin: .5rem 0 0; font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-2); }
+  .tarjeta__meta { margin: .5rem 0 0; font-size: var(--t-xs); letter-spacing: .01em; color: var(--tinta-2); }
 </style>
