@@ -203,3 +203,9 @@ ul, ol { padding-left: 1.1em; }
 }
 
 html { overflow-x: clip; }
+
+/* Transición entre páginas: la imagen del proyecto crece hasta ser la cabecera de su ficha */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+}

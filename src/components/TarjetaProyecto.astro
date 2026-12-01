@@ -11,7 +11,7 @@ const frances = tituloFrances(p);
 ---
 <article class:list={['tarjeta', 'revelar', clase]} style={`--obra:${color}`} data-disciplinas={p.data.disciplinas.map(claveDisciplina).join(' ')}>
   <a href={urlProyecto(p)} class="tarjeta__enlace">
-    <div class:list={['tarjeta__imagen', 'con-sombra', forma !== 'recta' && `forma-${forma}`]} style={`--proporcion:${proporcion}`}>
+    <div class:list={['tarjeta__imagen', 'con-sombra', forma !== 'recta' && `forma-${forma}`]} style={`--proporcion:${proporcion}; view-transition-name: obra-${p.id}`}>
       <Foto src={p.data.portada.src} alt={p.data.portada.alt} sizes={sizes} proporcion={proporcion} anchos={[480, 800, 1200, 1600]} />
     </div>
     <div class="tarjeta__texto">

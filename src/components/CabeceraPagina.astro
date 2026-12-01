@@ -12,13 +12,14 @@ interface Props {
   frances?: boolean;
   pie?: { texto: string; href: string };
   bajo?: boolean;          // cabecera más baja
+  transicion?: string;     // nombre de la transición compartida con la tarjeta del proyecto
   vidrio?: boolean;        // con cristal acanalado; por defecto la obra se ve nítida
 }
-const { imagen, alt = '', titulo, tenue, entradilla, migas, frances = false, pie, bajo = false, vidrio = false } = Astro.props;
+const { imagen, alt = '', titulo, tenue, entradilla, migas, frances = false, pie, bajo = false, vidrio = false, transicion } = Astro.props;
 ---
 <header class:list={['cabpag', { 'cabpag--bajo': bajo, 'cabpag--nitida': !vidrio }]}>
   <div class="cabpag__lienzo">
-    <div class="cabpag__imagen" aria-hidden={alt ? undefined : 'true'}>
+    <div class="cabpag__imagen" aria-hidden={alt ? undefined : 'true'} style={transicion ? `view-transition-name: ${transicion}` : undefined}>
       <Foto src={imagen} alt={alt} prioridad sizes="100vw" anchos={[800, 1200, 1600, 2200]} />
     </div>
     <span class={vidrio ? "cabpag__vidrio vidrio-acanalado" : "cabpag__velo"} aria-hidden="true"></span>

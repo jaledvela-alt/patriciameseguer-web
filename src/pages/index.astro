@@ -17,8 +17,10 @@ const grupos = (Object.keys(GRUPOS_SERVICIO) as (keyof typeof GRUPOS_SERVICIO)[]
 }));
 const frances = tituloFrances(heroe);
 const colorHeroe = await colorProyecto(heroe);
+
 // Obras que se alternan en la portada
 const pasos = ['juste-la-fin-du-monde', 'cubes-marins', 'le-grand-bleu', 'huerto-urbano'].map((id) => todos.find((p) => p.id === id)!).filter(Boolean);
+const coloresPasos = await Promise.all(pasos.map((p) => colorProyecto(p)));
 // Momento a pantalla completa entre los proyectos y la propuesta
 const momento = todos.find((p) => p.id === 'juste-la-fin-du-monde')!;
 // Escena en rosa y azul: la familia en silueta entre los troncos (distinta de la portada)
@@ -39,7 +41,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   jsonld={[negocioLocal()]}
 >
   <section class="portada" aria-labelledby="titulo-portada">
-    <div class="portada__lienzo">
+    <div class="portada__lienzo" style={`--obra:${coloresPasos[0]}`}>
       <!-- Fondo: las obras, vistas a través de cristal acanalado -->
       <div class="portada__fondo" aria-hidden="true">
         {pasos.map((p, i) => (
@@ -75,7 +77,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
       <!-- Pasos: qué obra se ve y cuánto falta para la siguiente -->
       <div class="portada__pasos" role="group" aria-label="Obras de la portada">
         {pasos.map((p, i) => (
-          <button type="button" class:list={['portada__paso', { activa: i === 0 }]} data-i={i} data-url={urlProyecto(p)} data-titulo={p.data.titulo} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <button type="button" class:list={['portada__paso', { activa: i === 0 }]} data-i={i} data-url={urlProyecto(p)} data-titulo={p.data.titulo} data-color={coloresPasos[i]} aria-pressed={i === 0 ? 'true' : 'false'}>
             <span class="portada__barra" aria-hidden="true"><span></span></span>
             <span class="portada__num">0{i + 1}</span>
             <span class="portada__nombre">{p.data.titulo}</span>
@@ -98,7 +100,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
           <a class="obra__lienzo" href={urlProyecto(p)}>
             <div class="obra__fondo" aria-hidden="true"><Foto src={p.data.portada.src} alt="" sizes="100vw" anchos={[800, 1200, 1600]} /></div>
             <span class="obra__vidrio vidrio-acanalado" aria-hidden="true"></span>
-            <div class="obra__nitida"><Foto src={p.data.portada.src} alt={p.data.portada.alt} sizes="(min-width: 48rem) 60vw, 100vw" anchos={[800, 1200, 1600]} /></div>
+            <div class="obra__nitida" style={`view-transition-name: obra-${p.id}`}><Foto src={p.data.portada.src} alt={p.data.portada.alt} sizes="(min-width: 48rem) 60vw, 100vw" anchos={[800, 1200, 1600]} /></div>
             <div class="obra__texto">
               <span class="obra__num">0{i + 1}</span>
               <h3 class="obra__titulo" lang={tituloFrances(p) ? 'fr' : undefined}>{p.data.titulo}</h3>
@@ -185,6 +187,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
     const ir = (i: number) => {
       lienzo.querySelectorAll<HTMLElement>('.portada__diapo').forEach((d) => d.classList.toggle('activa', Number(d.dataset.i) === i));
       pasos.forEach((b, j) => { b.classList.toggle('activa', j === i); b.setAttribute('aria-pressed', String(j === i)); });
+      lienzo.style.setProperty('--obra', pasos[i].dataset.color ?? '');
       if (ventana) { ventana.href = pasos[i].dataset.url!; ventana.setAttribute('aria-label', `Ver el proyecto ${pasos[i].dataset.titulo}`); }
     };
     pasos.forEach((b, i) => {

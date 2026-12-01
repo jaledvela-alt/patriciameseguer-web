@@ -65,6 +65,7 @@ const datos: [string, string | null][] = [
   <article class="ficha" style={`--obra:${color}`}>
     <CabeceraPagina
       imagen={d.portada.src}
+      transicion={`obra-${p.id}`}
       titulo={d.titulo}
       entradilla={d.subtitulo}
       frances={frances}
