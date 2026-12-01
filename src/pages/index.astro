@@ -150,7 +150,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
           <ul>
             {g.servicios.map((s) => (
               <li><a href={urlServicio(s)}>
-                <span class="servicios__img forma-circulo" aria-hidden="true"><Foto src={s.data.imagen.src} alt="" sizes="4rem" anchos={[160]} /></span>
+                <span class="servicios__punto" aria-hidden="true"></span>
                 <span class="servicios__nombre">{s.data.titulo}</span>
               </a></li>
             ))}
@@ -390,11 +390,18 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .servicios__grupo li { border-bottom: 1px solid var(--linea); }
   .servicios__grupo a { display: flex; align-items: center; gap: 1rem; padding: .85rem .5rem .85rem 0; text-decoration: none; font-family: var(--serif); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; transition: background-color .4s var(--curva), padding .4s var(--curva); }
   .servicios__nombre { flex: 1; }
-  .servicios__img { flex: none; width: 3.25rem; transition: transform .5s var(--curva); box-shadow: 0 .5rem 1rem -.5rem rgba(22, 18, 15, .4); }
-  .servicios__img :global(picture) { height: 100%; }
-  .servicios__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  /* Un círculo de color sólido por servicio, en los colores de la paleta */
+  .servicios__punto { flex: none; width: 2.25rem; aspect-ratio: 1; border-radius: 50%; background: var(--c, var(--coral)); transition: transform .5s var(--curva); }
+  .servicios__grupo li:nth-child(4n+1) .servicios__punto { --c: var(--coral); }
+  .servicios__grupo li:nth-child(4n+2) .servicios__punto { --c: var(--sol); }
+  .servicios__grupo li:nth-child(4n+3) .servicios__punto { --c: var(--menta); }
+  .servicios__grupo li:nth-child(4n+4) .servicios__punto { --c: var(--acento); }
+  .servicios__grupo:nth-child(2) li:nth-child(4n+1) .servicios__punto { --c: var(--acento); }
+  .servicios__grupo:nth-child(2) li:nth-child(4n+2) .servicios__punto { --c: var(--coral); }
+  .servicios__grupo:nth-child(2) li:nth-child(4n+3) .servicios__punto { --c: var(--sol); }
+  .servicios__grupo:nth-child(3) li:nth-child(4n+1) .servicios__punto { --c: var(--menta); }
+  .servicios__grupo a:hover .servicios__punto { transform: scale(1.18); }
   .servicios__grupo a:hover { background: color-mix(in srgb, var(--arena) 60%, transparent); padding-left: .5rem; }
-  .servicios__grupo a:hover .servicios__img { transform: scale(1.12) rotate(-4deg); }
   @media (min-width: 56rem) { .servicios { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); } }
 
   /* Sobre Patricia */
