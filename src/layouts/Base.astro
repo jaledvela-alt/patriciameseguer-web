@@ -1,12 +1,10 @@
 ---
-import '@fontsource/montserrat/latin-300.css';
-import '@fontsource/montserrat/latin-400.css';
-import '@fontsource/montserrat/latin-500.css';
-import '@fontsource/cormorant-garamond/latin-300.css';
-import '@fontsource/cormorant-garamond/latin-400.css';
-import '@fontsource/cormorant-garamond/latin-500.css';
-import '@fontsource/cormorant-garamond/latin-300-italic.css';
-import '@fontsource/cormorant-garamond/latin-400-italic.css';
+import '@fontsource/poppins/latin-300.css';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/bodoni-moda/latin-400.css';
+import '@fontsource/bodoni-moda/latin-500.css';
+import '@fontsource/bodoni-moda/latin-400-italic.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Cabecera from '../components/Cabecera.astro';
@@ -57,7 +55,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#f8f5f0" />
+    <meta name="theme-color" content="#f6f4f0" />
     {jsonld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   </head>
   <body>

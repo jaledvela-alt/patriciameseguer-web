@@ -154,7 +154,7 @@ const datos: [string, string | null][] = [
 <style>
   /* Banda del color de la obra: la imagen principal se monta encima y crea profundidad */
   .ficha__banda { position: relative; overflow: hidden; isolation: isolate; color: var(--papel);
-    background: color-mix(in oklab, var(--obra) 48%, #120e0c);
+    background: color-mix(in oklab, var(--obra) 48%, #1a0405);
     padding-bottom: clamp(7rem, 16vw, 14rem); }
   .ficha__arco { position: absolute; z-index: -1; right: 5%; top: 18%; width: clamp(12rem, 26vw, 24rem); aspect-ratio: 1 / 1.35; border: 1px solid rgba(248, 245, 240, .18); border-radius: 999px 999px 0 0; }
   .ficha__banda .migas, .ficha__banda .ficha__sub { color: #e9dfd5; }
@@ -163,7 +163,7 @@ const datos: [string, string | null][] = [
   .migas a { text-decoration: none; }
   .migas a:hover { text-decoration: underline; }
   .ficha__titulo { max-width: 16ch; }
-  .frances { font-style: italic; }
+  .frances:not(.titulo-1) { font-style: italic; }
   .ficha__sub { margin-top: 1rem; color: var(--tinta-2); display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 
   .ficha__principal { position: relative; margin: calc(clamp(7rem, 16vw, 14rem) * -1 + 1rem) auto 0; max-width: var(--ancho); padding-inline: var(--margen); }

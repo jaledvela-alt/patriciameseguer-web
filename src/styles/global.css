@@ -2,20 +2,24 @@
    Galería serena: blanco cálido, casi negro y un único acento terracota. */
 
 :root {
-  --papel: #f8f5f0;
-  --papel-2: #f0ebe3;
-  --tinta: #1b1917;
-  --tinta-2: #5e5750;   /* texto secundario, 6,5:1 sobre papel */
-  --linea: #ddd6cb;
-  --acento: #a24e42;    /* terracota del velo actual (#B55A4E) oscurecido para cumplir AA como texto */
-  --acento-tinta: #7f3b31;
-  --vino: #3d1a16;      /* fondo profundo: texto papel 14:1 */
-  --noche: #16120f;
-  --arena: #e9dcc9;
+  /* Paleta de la referencia de Jaled: crema y burdeos */
+  --papel: #f6f4f0;
+  --papel-2: #ece6df;
+  --tinta: #46080d;      /* burdeos, 14:1 sobre papel */
+  --tinta-2: #6f4f52;    /* texto secundario, 6,5:1 sobre papel */
+  --linea: #dccfca;
+  --acento: #8a2a30;     /* burdeos claro para marcas y estados */
+  --acento-tinta: #2e0509;
+  --vino: #46080d;
+  --noche: #2b0508;
+  --arena: #e8dad2;
   --obra: var(--acento); /* cada proyecto lo cambia por el tono de su imagen */
 
-  --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
-  --sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Tipografías: Bodoni Moda para títulos (alternativa libre a la Blore de la referencia) y Poppins para el texto */
+  --titulos: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --serif: var(--titulos);
+  --sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ciruela: var(--tinta);
 
   --margen: clamp(1rem, 4vw, 3.5rem);
   --ancho: 92rem;
@@ -45,7 +49,7 @@ body {
   font-family: var(--sans);
   font-weight: 400;
   font-size: var(--t-m);
-  line-height: 1.7;
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -85,11 +89,13 @@ ul, ol { padding-left: 1.1em; }
 .seccion + .seccion { padding-top: 0; }
 
 /* Tipografía */
-.display { font-family: var(--serif); font-weight: 300; font-size: var(--t-3xl); letter-spacing: -0.015em; }
-.titulo-1 { font-family: var(--serif); font-weight: 300; font-size: var(--t-2xl); letter-spacing: -0.01em; }
-.titulo-2 { font-family: var(--serif); font-weight: 400; font-size: var(--t-xl); }
-.titulo-3 { font-family: var(--serif); font-weight: 500; font-size: var(--t-l); line-height: 1.25; }
+.display, .titulo-1, .titulo-2 { font-family: var(--titulos); font-weight: 400; font-style: normal; text-transform: uppercase; color: var(--color-titulo, var(--ciruela)); line-height: 1; letter-spacing: -0.01em; }
+.display { font-size: var(--t-3xl); }
+.titulo-1 { font-size: clamp(2.2rem, 1.3rem + 3.2vw, 4.4rem); }
+.titulo-2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem); }
+.titulo-3 { font-family: var(--serif); font-weight: 400; font-size: var(--t-l); line-height: 1.25; }
 .frances { font-style: italic; }
+.display.frances, .titulo-1.frances, .titulo-2.frances { font-style: normal; }
 .antetitulo {
   font-family: var(--sans); font-size: var(--t-xs); font-weight: 500;
   letter-spacing: 0.01em; color: var(--tinta-2);
@@ -103,12 +109,12 @@ ul, ol { padding-left: 1.1em; }
   display: inline-flex; align-items: center; gap: 0.75em;
   padding: 0.95em 1.6em; min-height: 44px;
   font: 500 var(--t-s)/1 var(--sans); letter-spacing: 0.04em;
-  text-decoration: none; color: #fff; background: var(--acento);
-  border: 1px solid var(--acento); border-radius: 0;
+  text-decoration: none; color: var(--papel); background: var(--tinta);
+  border: 1px solid var(--tinta); border-radius: 0;
   transition: background-color .3s var(--curva), color .3s var(--curva), transform .2s var(--curva);
   cursor: pointer;
 }
-.boton:hover { background: var(--acento-tinta); border-color: var(--acento-tinta); color: #fff; transform: translateY(-1px); }
+.boton:hover { background: var(--acento); border-color: var(--acento); color: var(--papel); transform: translateY(-1px); }
 .boton:active { transform: translateY(0) scale(.98); }
 .boton--linea { background: transparent; color: var(--tinta); border-color: var(--tinta); }
 .boton--linea:hover { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
@@ -130,13 +136,13 @@ ul, ol { padding-left: 1.1em; }
 .forma-circulo { border-radius: 50%; overflow: hidden; aspect-ratio: 1; }
 
 /* Profundidad: sombra teñida con el color de la obra */
-.con-sombra { box-shadow: 0 2.5rem 4rem -2rem color-mix(in srgb, var(--obra) 55%, transparent), 0 1rem 2rem -1.5rem rgba(22, 18, 15, .35); }
+.con-sombra { box-shadow: 0 2.5rem 4rem -2rem color-mix(in srgb, var(--obra) 55%, transparent), 0 1rem 2rem -1.5rem rgba(46, 5, 9, .35); }
 
 /* Imagen pendiente (mientras no estén las imágenes en el repositorio) */
 .foto-pendiente {
   display: grid; place-items: center; width: 100%;
   background:
-    repeating-linear-gradient(135deg, transparent 0 14px, rgba(27,25,23,.035) 14px 15px),
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(70,8,13,.035) 14px 15px),
     var(--papel-2);
   color: var(--tinta-2); font-size: var(--t-xs); letter-spacing: .08em; text-align: center;
   padding: 1rem;
@@ -154,3 +160,6 @@ ul, ol { padding-left: 1.1em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* En fondos oscuros los títulos van en papel */
+.llamada, .propuesta, .ficha__banda, .cita { --color-titulo: var(--papel); }
