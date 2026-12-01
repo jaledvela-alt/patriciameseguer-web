@@ -178,6 +178,15 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
 </Base>
 
 <script>
+  // Fuentes de inspiración: se anima al entrar en pantalla
+  const valores = document.querySelector('.valores');
+  if (valores && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { valores.classList.add('vista'); io.disconnect(); } }), { rootMargin: '0px 0px -20% 0px' });
+    io.observe(valores);
+  } else valores?.classList.add('vista');
+</script>
+
+<script>
   // Portada: cambia de obra al terminar la barra o al pulsar un paso; solo se pausa con el foco del teclado dentro.
   const lienzo = document.querySelector<HTMLElement>('.portada__lienzo');
   if (lienzo) {
@@ -384,7 +393,8 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .valores__num { font-size: var(--t-s); color: var(--texto-claro); font-variant-numeric: tabular-nums; }
   .valores__nombre { font: 400 clamp(1.6rem, 1rem + 2vw, 2.6rem)/1 var(--titulos); color: var(--papel); }
   @media (min-width: 48rem) {
-    .valores__arco { position: relative; display: block; aspect-ratio: 2.4 / 1; margin-inline: 12%; border: 1px solid color-mix(in srgb, var(--papel) 28%, transparent); border-bottom: 0; border-radius: 999px 999px 0 0; }
+    .valores__arco { position: relative; display: block; aspect-ratio: 2.4 / 1; margin-inline: 12%; }
+    .valores__arco::after { content: ''; position: absolute; inset: 0; z-index: -1; border: 1px solid color-mix(in srgb, var(--papel) 28%, transparent); border-bottom: 0; border-radius: 999px 999px 0 0; }
     .valores__punto { position: absolute; display: grid; justify-items: center; gap: .6rem; padding: 0; border: 0; translate: -50% -50%; text-align: center; }
     .valores__punto::before { content: ''; order: -1; width: .85rem; height: .85rem; border-radius: 50%; background: var(--punto, var(--papel)); box-shadow: 0 0 0 .45rem var(--vino), 0 0 0 calc(.45rem + 1px) color-mix(in srgb, var(--papel) 28%, transparent); }
     /* Puntos sobre la semielipse: 30°, 90° y 150° */
@@ -393,6 +403,30 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
     .valores__punto--3 { left: 93.3%; top: 50%; --punto: var(--menta); }
   }
   @media (min-width: 64rem) { .valores { grid-column: 1 / span 12; } }
+  /* Fuentes de inspiración: al entrar en pantalla el arco se dibuja de izquierda a derecha
+     y cada palabra aparece cuando la línea llega a ella; después los puntos laten despacio */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .valores__ante { opacity: 0; translate: 0 .75rem; transition: opacity .8s var(--curva), translate .8s var(--curva); }
+    .js .valores__punto { opacity: 0; translate: 0 1.25rem; transition: opacity .9s var(--curva), translate .9s var(--curva); }
+    .js .valores.vista .valores__ante { opacity: 1; translate: 0 0; }
+    .js .valores.vista .valores__punto { opacity: 1; translate: 0 0; }
+    .js .valores.vista .valores__punto--1 { transition-delay: .25s; }
+    .js .valores.vista .valores__punto--2 { transition-delay: .65s; }
+    .js .valores.vista .valores__punto--3 { transition-delay: 1.05s; }
+    @media (min-width: 48rem) {
+      .js .valores__arco::after { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s cubic-bezier(.65, 0, .35, 1); }
+      .js .valores.vista .valores__arco::after { clip-path: inset(0 0 0 0); }
+      .js .valores__punto { translate: -50% calc(-50% + 1.25rem); }
+      .js .valores.vista .valores__punto { translate: -50% -50%; }
+      .js .valores.vista .valores__punto::before { animation: latido 3.2s ease-in-out 2s infinite; }
+      .js .valores.vista .valores__punto--2::before { animation-delay: 3s; }
+      .js .valores.vista .valores__punto--3::before { animation-delay: 4s; }
+      .valores__punto:hover::before { scale: 1.5; }
+      .valores__punto:hover .valores__nombre { color: var(--sol); }
+      .valores__nombre { transition: color .4s var(--curva); }
+      @keyframes latido { 0%, 100% { scale: 1; } 50% { scale: 1.35; } }
+    }
+  }
   .propuesta__texto p { max-width: 34rem; }
   @media (min-width: 64rem) {
     .propuesta__rejilla { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 3rem; }
