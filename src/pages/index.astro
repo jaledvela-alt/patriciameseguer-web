@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
-import TarjetaProyecto from '../components/TarjetaProyecto.astro';
 import { proyectos, servicios, urlProyecto, urlServicio, tituloFrances } from '../lib/contenido';
 import { CONTACTO, GRUPOS_SERVICIO, INICIO, SITIO, SOBRE_MI } from '../data/sitio';
 import { negocioLocal } from '../lib/jsonld';
@@ -48,7 +47,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
         ))}
       </div>
       <span class="portada__vidrio vidrio-acanalado" aria-hidden="true"></span>
-      <!-- Ventana en arco: la misma obra, nítida -->
+      <!-- Parte derecha: la misma obra, nítida -->
       <a class="portada__ventana" href={urlProyecto(pasos[0])} aria-label={`Ver el proyecto ${pasos[0].data.titulo}`}>
         {pasos.map((p, i) => (
           <div class:list={['portada__diapo', { activa: i === 0 }]} data-i={i} aria-hidden="true">
@@ -56,7 +55,6 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
           </div>
         ))}
       </a>
-      <span class="portada__arco-linea" aria-hidden="true"></span>
       <div class="portada__texto">
         <h1 id="titulo-portada" class="portada__titulo">
           <span class="visualmente-oculto">Patricia Meseguer: </span>
@@ -90,15 +88,23 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
       <h2 id="titulo-destacados" class="titulo-2">Proyectos</h2>
       <a class="enlace-flecha" href="/lo-que-proyecto/">Todos los proyectos</a>
     </div>
-    <div class="destacados">
+    <!-- Cada proyecto como la portada: cristal acanalado con el texto y la obra nítida al lado. Se apilan al bajar -->
+    <div class="obras">
       {destacados.map((p, i) => (
-        <TarjetaProyecto
-          proyecto={p}
-          class={`destacado destacado--${i + 1}`}
-          forma={FORMAS[i]}
-          proporcion={FORMAS[i] === 'arco' ? '4 / 5' : i === 0 ? '3 / 2' : '4 / 3'}
-          sizes={i % 3 === 0 ? '(min-width: 64rem) 56vw, 100vw' : '(min-width: 64rem) 36vw, 100vw'}
-        />
+        <article class:list={['obra', { 'obra--derecha': i % 2 === 1 }]}>
+          <a class="obra__lienzo" href={urlProyecto(p)}>
+            <div class="obra__fondo" aria-hidden="true"><Foto src={p.data.portada.src} alt="" sizes="100vw" anchos={[800, 1200, 1600]} /></div>
+            <span class="obra__vidrio vidrio-acanalado" aria-hidden="true"></span>
+            <div class="obra__nitida"><Foto src={p.data.portada.src} alt={p.data.portada.alt} sizes="(min-width: 48rem) 60vw, 100vw" anchos={[800, 1200, 1600]} /></div>
+            <div class="obra__texto">
+              <span class="obra__num">0{i + 1}</span>
+              <h3 class="obra__titulo" lang={tituloFrances(p) ? 'fr' : undefined}>{p.data.titulo}</h3>
+              <p class="obra__sub">{p.data.subtitulo}</p>
+              <p class="obra__meta">{p.data.disciplinas.join(', ')}</p>
+              <span class="obra__ver">Ver proyecto</span>
+            </div>
+          </a>
+        </article>
       ))}
     </div>
   </section>
@@ -223,25 +229,21 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
 </script>
 
 <style>
-  /* Primera pantalla: las obras a sangre tras cristal acanalado y una ventana en arco que las deja ver nítidas */
+  /* Primera pantalla: las obras a sangre; el cristal acanalado cubre la izquierda, con el titular, y a la derecha se ven nítidas */
   .portada { padding: .5rem clamp(.5rem, 1.2vw, 1rem) var(--ritmo); }
-  .portada__lienzo { --arco: inset(9% 5% 15% 58% round 999px 999px 1.25rem 1.25rem); --arco-cerrado: inset(85% 5% 15% 58% round 999px 999px 1.25rem 1.25rem);
+  .portada__lienzo { --arco: inset(0 0 0 54%); --arco-cerrado: inset(0 0 0 100%);
     position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end;
     min-height: max(36rem, calc(100svh - 6rem)); border-radius: clamp(1.1rem, 2vw, 1.75rem); background: var(--noche); color: var(--papel); }
   .portada__fondo, .portada__ventana { position: absolute; inset: 0; }
   .portada__fondo { z-index: -3; }
   .portada__vidrio { position: absolute; inset: 0; z-index: -2; }
   .portada__ventana { z-index: -1; clip-path: var(--arco); transition: clip-path .9s cubic-bezier(.7, 0, .2, 1); }
-  .portada__ventana:focus-visible { outline: none; }
-  .portada__ventana:focus-visible ~ .portada__arco-linea { border-color: var(--papel); border-width: 2px; }
+  .portada__ventana:focus-visible { outline: 2px solid var(--papel); outline-offset: -6px; }
   .portada__diapo { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--curva); }
   .portada__diapo.activa { opacity: 1; }
   .portada__diapo :global(picture), .portada__diapo :global(img), .portada__diapo :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; }
   .portada__ventana .portada__diapo :global(img) { transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -10px)) scale(1.04); transition: transform .8s var(--curva); }
   .portada__fondo .portada__diapo :global(img) { transform: translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 8px)) scale(1.06); transition: transform 1s var(--curva); }
-  /* Línea del arco, desplazada: da profundidad a la ventana */
-  .portada__arco-linea { position: absolute; z-index: 0; pointer-events: none; left: calc(58% - 1.25rem); right: calc(5% + 1.25rem); top: calc(9% - 1.25rem); bottom: calc(15% + 1.25rem);
-    border: 1px solid rgba(246, 244, 240, .45); border-radius: 999px 999px 0 0; border-bottom: 0; }
   .portada__texto { position: relative; z-index: 1; padding: clamp(1.5rem, 4.5vw, 4.5rem); max-width: 56%; }
   .portada__titulo { display: grid; gap: .9rem; margin: 0; }
   .portada__titulo .display { font-size: clamp(2.3rem, .9rem + 3.4vw, 5rem); line-height: .98; letter-spacing: -.015em; --color-titulo: var(--papel); }
@@ -252,7 +254,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .portada .enlace-flecha { color: var(--papel); }
   .portada .enlace-flecha:hover { color: #fff; }
   /* Pasos numerados con barra de progreso, bajo el arco */
-  .portada__pasos { position: absolute; z-index: 1; left: 58%; right: 5%; bottom: clamp(1rem, 3vh, 2rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+  .portada__pasos { position: absolute; z-index: 1; left: calc(54% + clamp(1rem, 3vw, 2.5rem)); right: clamp(1rem, 3vw, 2.5rem); bottom: clamp(1rem, 3vh, 2rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
   .portada__paso { display: grid; gap: .35rem; align-content: start; min-height: 44px; padding: .5rem 0 0; background: none; border: 0; color: rgba(246, 244, 240, .65); text-align: left; font: 400 var(--t-xs)/1.3 var(--sans); cursor: pointer; transition: color .3s var(--curva); }
   .portada__paso:hover, .portada__paso.activa { color: var(--papel); }
   .portada__barra { display: block; height: 2px; border-radius: 2px; background: rgba(246, 244, 240, .25); overflow: hidden; }
@@ -261,10 +263,10 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .portada__num { font-variant-numeric: tabular-nums; opacity: .8; }
 
   @media (max-width: 47.99rem) {
-    .portada__lienzo { --arco: inset(4% 25% 67% 25% round 999px 999px 1rem 1rem); --arco-cerrado: inset(33% 25% 67% 25% round 999px 999px 1rem 1rem); min-height: max(46rem, calc(100svh - 5.5rem)); }
-    .portada__arco-linea { left: calc(25% - .75rem); right: calc(25% + .75rem); top: calc(4% - .75rem); bottom: calc(67% + .75rem); }
-    /* En móvil la obra nítida se encaja en el propio arco para que se vea entera */
-    .portada__ventana .portada__diapo { inset: 4% 25% 67% 25%; }
+    .portada__lienzo { --arco: inset(0 0 58% 0); --arco-cerrado: inset(0 0 100% 0); min-height: max(46rem, calc(100svh - 5.5rem)); }
+    /* En móvil la obra nítida ocupa la parte de arriba y el cristal funde por debajo */
+    .portada__ventana { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+    .portada__ventana .portada__diapo { bottom: 58%; }
     .portada__texto { max-width: none; padding-bottom: 4.25rem; }
     .portada__titulo .display { font-size: clamp(2rem, 1.2rem + 4vw, 2.6rem); }
     .portada__pasos { left: 1.5rem; right: 1.5rem; bottom: 1rem; }
@@ -273,20 +275,44 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
 
   .cabeza-seccion { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 4rem); padding-top: 1.25rem; border-top: 1px solid var(--linea); }
 
-  /* Destacados: retícula asimétrica */
-  .destacados { display: grid; gap: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem); }
-  @media (min-width: 48rem) {
-    .destacados { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
-    .destacados :global(.destacado--1) { grid-column: 1 / span 7; }
-    .destacados :global(.destacado--2) { grid-column: 9 / span 4; margin-top: clamp(4rem, 12vw, 12rem); }
-    .destacados :global(.destacado--3) { grid-column: 2 / span 4; }
-    .destacados :global(.destacado--4) { grid-column: 7 / span 6; }
+  /* Proyectos destacados: tarjetas grandes que se apilan al bajar, con el mismo cristal que la portada */
+  .obras { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+  .obra { position: sticky; top: calc(5.5rem + var(--n, 0) * .75rem); }
+  .obra:nth-child(1) { --n: 0; } .obra:nth-child(2) { --n: 1; } .obra:nth-child(3) { --n: 2; } .obra:nth-child(4) { --n: 3; }
+  .obra__lienzo { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: min(72svh, 44rem);
+    border-radius: clamp(1.1rem, 2vw, 1.75rem); background: var(--noche); color: var(--papel); text-decoration: none;
+    box-shadow: 0 -1.5rem 3rem -2rem rgba(20, 2, 4, .5); }
+  .obra__lienzo:hover { color: var(--papel); }
+  .obra__fondo, .obra__nitida { position: absolute; inset: 0; }
+  .obra__fondo { z-index: -3; }
+  .obra__vidrio { position: absolute; inset: 0; z-index: -2; }
+  .obra__nitida { z-index: -1; clip-path: inset(0 0 0 42%); transition: clip-path .9s cubic-bezier(.7, 0, .2, 1); }
+  .obra--derecha .obra__nitida { clip-path: inset(0 42% 0 0); }
+  .obra__lienzo:hover .obra__nitida { clip-path: inset(0 0 0 36%); }
+  .obra--derecha .obra__lienzo:hover .obra__nitida { clip-path: inset(0 36% 0 0); }
+  .obra__fondo :global(picture), .obra__fondo :global(img), .obra__nitida :global(picture), .obra__nitida :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .obra__nitida :global(img) { transition: transform 1.2s var(--curva); }
+  .obra__lienzo:hover .obra__nitida :global(img) { transform: scale(1.03); }
+  .obra__texto { padding: clamp(1.5rem, 4vw, 3.5rem); max-width: 42%; }
+  .obra--derecha .obra__texto { justify-self: end; }
+  .obra__num { display: block; font-size: var(--t-xs); color: rgba(246, 244, 240, .7); margin-bottom: 1rem; font-variant-numeric: tabular-nums; }
+  .obra__titulo { margin: 0; font: 400 clamp(1.9rem, 1rem + 2.4vw, 3.6rem)/1 var(--titulos); text-transform: uppercase; letter-spacing: -.01em; color: var(--papel); }
+  .obra__sub { margin: 1rem 0 0; color: rgba(246, 244, 240, .88); max-width: 26rem; }
+  .obra__meta { margin: .5rem 0 0; font-size: var(--t-xs); color: rgba(246, 244, 240, .7); }
+  .obra__ver { display: inline-flex; align-items: center; margin-top: 1.5rem; padding: .6em 1.2em; border-radius: 999px; background: var(--papel); color: var(--tinta); font-weight: 500; font-size: var(--t-s); transition: background-color .25s var(--curva); }
+  .obra__lienzo:hover .obra__ver { background: #fff; }
+  @media (max-width: 47.99rem) {
+    .obra { position: relative; top: auto; }
+    .obra__lienzo { min-height: 34rem; }
+    .obra__nitida, .obra--derecha .obra__nitida, .obra__lienzo:hover .obra__nitida, .obra--derecha .obra__lienzo:hover .obra__nitida { clip-path: inset(0 0 50% 0); }
+    .obra__nitida { -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent); mask-image: linear-gradient(to bottom, #000 80%, transparent); }
+    .obra__nitida :global(picture) { height: 50%; }
+    .obra__texto { max-width: none; }
   }
 
-  /* Entrada: el arco se abre de abajo arriba y el titular sube línea a línea. Después, las obras se alternan solas */
+  /* Entrada: la obra nítida se descubre como un telón y el titular sube línea a línea. Después, las obras se alternan solas */
   @media (prefers-reduced-motion: no-preference) {
     .portada__ventana { animation: abrir-arco 1.5s .2s cubic-bezier(.7, 0, .2, 1) both; }
-    .portada__arco-linea { animation: entrada-texto 1.2s 1.1s cubic-bezier(.16, 1, .3, 1) both; }
     .portada__fondo :global(.activa img) { animation: asentar 2.4s cubic-bezier(.16, 1, .3, 1) both; }
     .portada__resumen, .portada__acciones, .portada__pasos { animation: entrada-texto .9s cubic-bezier(.16, 1, .3, 1) both; }
     .portada__titulo .linea > span { animation: entrada-linea 1.1s cubic-bezier(.16, 1, .3, 1) both; }
