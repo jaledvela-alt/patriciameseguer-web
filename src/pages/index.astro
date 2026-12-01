@@ -163,19 +163,6 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
     </div>
   </section>
 
-  <section class="seccion contenedor sobre" aria-labelledby="titulo-sobre">
-    <div class="sobre__retrato">
-      <span class="sobre__fondo forma-arco" aria-hidden="true"></span>
-      <Foto src="paginas/retrato-inicio.jpg" alt="Retrato de Patricia Meseguer" sizes="(min-width: 64rem) 34vw, 100vw" proporcion="4 / 5" anchos={[480, 800, 1200]} />
-    </div>
-    <div class="sobre__texto">
-      <p class="antetitulo">Sobre mí</p>
-      <h2 id="titulo-sobre" class="titulo-2">Hola, soy Patricia</h2>
-      <p class="entradilla">Nací en París, de padres españoles. Me formé en piano y ballet, Historia del Arte, museología y diseño de interiores.</p>
-      <p>{SOBRE_MI.parrafos[3]} Trabajo desde {CONTACTO.direccion.ciudad} con una red de profesionales y proveedores de confianza.</p>
-      <a class="enlace-flecha" href="/lo-que-soy/">Conóceme</a>
-    </div>
-  </section>
 </Base>
 
 <script>
@@ -421,16 +408,4 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .servicios__grupo a:hover .servicios__punto { transform: scale(1.18); }
   @media (min-width: 56rem) { .servicios { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); } }
 
-  /* Sobre Patricia */
-  .sobre { display: grid; gap: 2.5rem; align-items: center; }
-  .sobre__retrato { max-width: 30rem; position: relative; isolation: isolate; padding: 0 0 1.5rem 1.5rem; }
-  .sobre__retrato :global(picture) { border-radius: 999px 999px 0 0; overflow: hidden; }
-  .sobre__fondo { position: absolute; z-index: -1; inset: 1.5rem 1.5rem 0 0; background: var(--arena); }
-  /* El fondo blanco del estudio se funde con el papel */
-  .sobre__retrato :global(img) { mix-blend-mode: multiply; }
-  .sobre__texto .titulo-2 { margin-bottom: 1.5rem; }
-  .sobre__texto .entradilla { margin-bottom: 1.25rem; }
-  @media (min-width: 56rem) {
-    .sobre { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 7vw, 8rem); }
-  }
 </style>
