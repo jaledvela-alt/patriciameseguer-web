@@ -67,5 +67,13 @@ const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
     {!sinLlamada && <Llamada />}
     <Pie />
     {gaId && <Cookies gaId={gaId} />}
+    <script>
+      // Las fotos que entran en pantalla llegan desde el desenfoque (no en la portada ni con movimiento reducido)
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+        const fotos = [...document.querySelectorAll<HTMLImageElement>('main img[loading="lazy"], .llamada img')].filter((i) => !i.closest('.momento, .portada') && i.getBoundingClientRect().top > innerHeight);
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vista'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+        fotos.forEach((f) => { f.classList.add('foto-entra'); io.observe(f); });
+      }
+    </script>
   </body>
 </html>

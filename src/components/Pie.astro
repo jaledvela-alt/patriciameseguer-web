@@ -38,9 +38,15 @@ const anio = new Date().getFullYear();
       <li><a href="/politica-de-cookies/">Cookies</a></li>
     </ul>
   </div>
+  <p class="pie__gigante" aria-hidden="true">Arquitectura emocional</p>
 </footer>
 <style>
-  .pie { padding-block: clamp(3.5rem, 7vw, 6rem) 2rem; font-size: var(--t-s); }
+  .pie { padding-block: clamp(3.5rem, 7vw, 6rem) 0; font-size: var(--t-s); overflow: hidden; }
+  /* Cierre: el lema a todo lo ancho, cortado por el borde inferior */
+  .pie__gigante { margin: clamp(2rem, 5vw, 4rem) 0 0; max-width: none; text-align: center; white-space: nowrap; user-select: none;
+    font: 400 6.2vw/.78 var(--titulos); text-transform: uppercase; letter-spacing: -.01em; translate: 0 .2em;
+    background: linear-gradient(180deg, var(--tinta) 0%, var(--acento) 55%, color-mix(in srgb, var(--acento) 30%, var(--papel)) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
   .pie__rejilla { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
   .pie__nombre { font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; margin: 0; }
   .pie__lema { font-size: var(--t-xs); letter-spacing: .01em; font-style: italic; color: var(--tinta-2); margin: .4rem 0 1rem; }
