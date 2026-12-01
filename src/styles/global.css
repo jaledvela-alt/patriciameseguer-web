@@ -94,8 +94,8 @@ ul, ol { padding-left: 1.1em; }
 .seccion + .seccion { padding-top: 0; }
 
 /* Tipografía */
-.display, .titulo-1, .titulo-2 { font-family: var(--titulos); font-weight: 400; font-style: normal; text-transform: uppercase; color: var(--color-titulo, var(--ciruela)); line-height: 1; letter-spacing: -0.01em; }
-.display { font-size: var(--t-3xl); }
+.display, .titulo-1, .titulo-2 { font-family: var(--titulos); font-weight: 400; font-style: normal; color: var(--color-titulo, var(--ciruela)); line-height: 1; letter-spacing: -0.01em; }
+.display { font-size: var(--t-3xl); text-transform: uppercase; }
 .titulo-1 { font-size: clamp(2.2rem, 1.3rem + 3.2vw, 4.4rem); }
 .titulo-2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem); }
 .titulo-3 { font-family: var(--serif); font-weight: 400; font-size: var(--t-l); line-height: 1.25; }
@@ -179,7 +179,7 @@ ul, ol { padding-left: 1.1em; }
       rgba(255, 255, 255, .16) 0, rgba(255, 255, 255, .03) 3px, rgba(255, 255, 255, 0) 12px,
       rgba(0, 0, 0, .16) 22px, rgba(255, 255, 255, .08) 26px),
     linear-gradient(90deg, color-mix(in srgb, var(--noche) 58%, transparent), color-mix(in srgb, var(--noche) 30%, transparent)),
-    linear-gradient(160deg, color-mix(in srgb, var(--coral) 22%, transparent), transparent 45%, color-mix(in srgb, var(--acento) 26%, transparent));
+    linear-gradient(160deg, color-mix(in srgb, var(--coral) 22%, transparent), transparent 45%, color-mix(in srgb, var(--obra, var(--coral)) 20%, transparent));
 }
 
 /* Botón claro para fondos oscuros o fotos */

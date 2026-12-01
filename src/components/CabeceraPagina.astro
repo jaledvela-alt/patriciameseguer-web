@@ -12,15 +12,16 @@ interface Props {
   frances?: boolean;
   pie?: { texto: string; href: string };
   bajo?: boolean;          // cabecera más baja
+  vidrio?: boolean;        // con cristal acanalado; por defecto la obra se ve nítida
 }
-const { imagen, alt = '', titulo, tenue, entradilla, migas, frances = false, pie, bajo = false } = Astro.props;
+const { imagen, alt = '', titulo, tenue, entradilla, migas, frances = false, pie, bajo = false, vidrio = false } = Astro.props;
 ---
-<header class:list={['cabpag', { 'cabpag--bajo': bajo }]}>
+<header class:list={['cabpag', { 'cabpag--bajo': bajo, 'cabpag--nitida': !vidrio }]}>
   <div class="cabpag__lienzo">
     <div class="cabpag__imagen" aria-hidden={alt ? undefined : 'true'}>
       <Foto src={imagen} alt={alt} prioridad sizes="100vw" anchos={[800, 1200, 1600, 2200]} />
     </div>
-    <span class="cabpag__vidrio vidrio-acanalado" aria-hidden="true"></span>
+    <span class={vidrio ? "cabpag__vidrio vidrio-acanalado" : "cabpag__velo"} aria-hidden="true"></span>
     <div class="cabpag__texto">
       {migas && (
         <nav aria-label="Migas de pan" class="cabpag__migas">
@@ -43,7 +44,9 @@ const { imagen, alt = '', titulo, tenue, entradilla, migas, frances = false, pie
   .cabpag__imagen { position: absolute; inset: 0; z-index: -2; }
   .cabpag__imagen :global(picture), .cabpag__imagen :global(img), .cabpag__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; }
   .cabpag__vidrio { position: absolute; inset: 0; z-index: -1; clip-path: inset(0 44% 0 0); }
+  .cabpag__velo { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--noche) 90%, transparent) 0%, color-mix(in srgb, var(--noche) 68%, transparent) 50%, color-mix(in srgb, var(--noche) 25%, transparent) 100%); }
   .cabpag__texto { padding: clamp(1.5rem, 4.5vw, 4.5rem); max-width: 56%; }
+  .cabpag--nitida .cabpag__texto { max-width: 46rem; }
   .cabpag__migas { font-size: var(--t-s); color: rgba(246, 244, 240, .8); margin-bottom: clamp(1.5rem, 4vw, 3rem); }
   .cabpag__migas a { color: inherit; text-decoration: none; }
   .cabpag__migas a:hover { color: #fff; text-decoration: underline; }

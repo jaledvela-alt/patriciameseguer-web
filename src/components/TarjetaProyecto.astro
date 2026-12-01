@@ -28,15 +28,14 @@ const frances = tituloFrances(p);
   /* Velo de color de la obra que se retira al pasar el ratón */
   .tarjeta__enlace:hover .tarjeta__imagen { transform: translateY(-2px); }
   .tarjeta__imagen :global(picture) { height: 100%; }
-  .tarjeta__imagen :global(img), .tarjeta__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--curva); }
+  .tarjeta__imagen :global(img), .tarjeta__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--curva); }
   .tarjeta__enlace:hover .tarjeta__imagen :global(img) { transform: scale(1.03); }
   /* Tarjeta blanca superpuesta sobre la parte baja de la foto */
   .tarjeta__texto { position: relative; margin: -2.75rem clamp(.75rem, 2vw, 1.25rem) 0; padding: 1.1rem 1.25rem 1.2rem; background: #fff; border-radius: 1rem;
     box-shadow: 0 1.25rem 2.5rem -1.5rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); transition: transform .4s var(--curva), box-shadow .4s var(--curva); }
   .tarjeta__enlace:hover .tarjeta__texto { transform: translateY(-4px); box-shadow: 0 1.75rem 3rem -1.5rem color-mix(in srgb, var(--noche) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 6%, transparent); }
-  .tarjeta__titulo { font-family: var(--titulos); font-weight: 400; font-style: normal; text-transform: uppercase; color: var(--ciruela); font-size: clamp(1.35rem, 1.05rem + .9vw, 1.9rem); line-height: 1.1; }
+  .tarjeta__titulo { font-family: var(--titulos); font-weight: 400; font-style: normal; color: var(--ciruela); font-size: clamp(1.35rem, 1.05rem + .9vw, 1.9rem); line-height: 1.1; }
   .tarjeta__enlace:hover .tarjeta__titulo { color: var(--acento); }
-  .tarjeta__titulo::before { content: ''; display: inline-block; width: .32em; height: .32em; border-radius: 50%; background: var(--obra); margin-right: .45em; vertical-align: .18em; }
   .tarjeta__sub { margin: .35rem 0 0; font-size: var(--t-s); }
   .tarjeta__meta { margin: .5rem 0 0; font-size: var(--t-xs); letter-spacing: .01em; color: var(--tinta-2); }
 </style>

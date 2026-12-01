@@ -233,8 +233,8 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
     const arco = ancho ? 'inset(12% 34% 10% 34% round 999px 999px 0px 0px)' : 'inset(22% 12% 20% 12% round 999px 999px 0px 0px)';
     tl.fromTo('.momento__imagen', { clipPath: arco }, { clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none' }, 0)
       .fromTo('.momento__imagen img', { scale: 1.18 }, { scale: 1, ease: 'none' }, 0)
-      .to('.momento__lema span:nth-child(1)', ancho ? { xPercent: -70, opacity: 0, ease: 'none' } : { yPercent: -120, opacity: 0, ease: 'none' }, 0)
-      .to('.momento__lema span:nth-child(2)', ancho ? { xPercent: 70, opacity: 0, ease: 'none' } : { yPercent: 120, opacity: 0, ease: 'none' }, 0);
+      .to('.momento__lema span:nth-child(1)', ancho ? { xPercent: -45, color: '#fff', ease: 'none' } : { yPercent: -120, opacity: 0, ease: 'none' }, 0)
+      .to('.momento__lema span:nth-child(2)', ancho ? { xPercent: 45, color: '#fff', ease: 'none' } : { yPercent: 120, opacity: 0, ease: 'none' }, 0);
   });
 
 </script>
@@ -315,7 +315,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .obra__texto { padding: clamp(1.5rem, 4vw, 3.5rem); max-width: 42%; }
   .obra--derecha .obra__texto { justify-self: end; }
   .obra__num { display: block; font-size: var(--t-xs); color: rgba(246, 244, 240, .7); margin-bottom: 1rem; font-variant-numeric: tabular-nums; }
-  .obra__titulo { margin: 0; font: 400 clamp(1.9rem, 1rem + 2.4vw, 3.6rem)/1 var(--titulos); text-transform: uppercase; letter-spacing: -.01em; color: var(--papel); }
+  .obra__titulo { margin: 0; font: 400 clamp(1.9rem, 1rem + 2.4vw, 3.6rem)/1 var(--titulos); letter-spacing: -.01em; color: var(--papel); }
   .obra__sub { margin: 1rem 0 0; color: rgba(246, 244, 240, .88); max-width: 26rem; }
   .obra__meta { margin: .5rem 0 0; font-size: var(--t-xs); color: rgba(246, 244, 240, .7); }
   .obra__ver { display: inline-flex; align-items: center; margin-top: 1.5rem; padding: .6em 1.2em; border-radius: 999px; background: var(--coral); color: var(--tinta); font-weight: 500; font-size: var(--t-s); transition: background-color .25s var(--curva); }
@@ -373,14 +373,14 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .propuesta::before { content: none; position: absolute; z-index: -1; left: 50%; bottom: -.18em; translate: -50% 0; font: italic 400 clamp(7rem, 26vw, 26rem)/.8 var(--serif); letter-spacing: -.05em; color: color-mix(in srgb, var(--papel) 5%, transparent); white-space: nowrap; pointer-events: none; }
   .propuesta__arco--2 { width: clamp(10rem, 20vw, 20rem); aspect-ratio: 1 / 1.4; left: -4%; bottom: -12%; }
   .propuesta__rejilla { display: grid; gap: 2rem; }
-  .propuesta__cita { font-family: var(--titulos); font-weight: 400; font-size: clamp(1.7rem, 1rem + 1.9vw, 2.9rem); line-height: 1.08; max-width: 24ch; text-transform: uppercase; }
+  .propuesta__cita { font-family: var(--titulos); font-weight: 400; font-size: clamp(1.7rem, 1rem + 1.9vw, 2.9rem); line-height: 1.08; max-width: 24ch; }
   /* Arco numerado: tres palabras de Patricia sobre una línea en arco */
   .valores { margin-top: clamp(1rem, 4vw, 3rem); }
   .valores__ante { margin: 0 0 1.5rem; font-size: var(--t-s); color: var(--texto-claro); }
   .valores__arco { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
   .valores__punto { display: flex; align-items: baseline; gap: 1rem; padding-block: .75rem; border-top: 1px solid color-mix(in srgb, var(--papel) 18%, transparent); }
   .valores__num { font-size: var(--t-s); color: var(--texto-claro); font-variant-numeric: tabular-nums; }
-  .valores__nombre { font: 400 clamp(1.6rem, 1rem + 2vw, 2.6rem)/1 var(--titulos); text-transform: uppercase; color: var(--papel); }
+  .valores__nombre { font: 400 clamp(1.6rem, 1rem + 2vw, 2.6rem)/1 var(--titulos); color: var(--papel); }
   @media (min-width: 48rem) {
     .valores__arco { position: relative; display: block; aspect-ratio: 2.4 / 1; margin-inline: 12%; border: 1px solid color-mix(in srgb, var(--papel) 28%, transparent); border-bottom: 0; border-radius: 999px 999px 0 0; }
     .valores__punto { position: absolute; display: grid; justify-items: center; gap: .6rem; padding: 0; border: 0; translate: -50% -50%; text-align: center; }

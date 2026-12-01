@@ -33,7 +33,7 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
     <p class="visualmente-oculto" aria-live="polite" id="estado-filtro"></p>
     <div class="rejilla">
       {todos.map((p, i) => (
-        <TarjetaProyecto proyecto={p} nivel="h2" forma={i % 2 ? 'arco' : i % 4 === 0 ? 'hoja' : 'suave'} proporcion={i % 2 ? '4 / 5' : '3 / 2'} sizes="(min-width: 64rem) 46vw, 100vw" />
+        <TarjetaProyecto proyecto={p} nivel="h2" forma="suave" proporcion="3 / 2" sizes="(min-width: 64rem) 46vw, 100vw" />
       ))}
     </div>
   </section>
@@ -53,6 +53,7 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
   }
   .filtros button span { color: var(--tinta-2); font-weight: 400; margin-left: .25rem; }
   .filtros button:hover { background: var(--papel-2); }
+  .filtros button:active { transform: scale(.97); }
   .filtros button { border-radius: 999px; }
   .filtros button[aria-pressed='true'] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
   .filtros button[aria-pressed='true'] span { color: var(--texto-claro); }
