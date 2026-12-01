@@ -155,9 +155,9 @@ const datos: [string, string | null][] = [
   .frances { font-style: italic; }
   .ficha__sub { margin-top: 1rem; color: var(--tinta-2); display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 
-  .ficha__principal { margin: 0 auto; max-width: calc(var(--ancho) - 2 * var(--margen)); }
+  .ficha__principal { margin: 0 auto; max-width: var(--ancho); padding-inline: var(--margen); }
   .ficha__principal :global(img) { width: auto; margin-inline: auto; max-height: 88svh; object-fit: contain; }
-  @media (max-width: 47.99rem) { .ficha__principal { max-width: none; } }
+  @media (max-width: 47.99rem) { .ficha__principal { padding-inline: 0; } }
 
   .ficha__cuerpo { display: grid; gap: 2.5rem; padding-block: clamp(3rem, 7vw, 6rem); }
   .ficha__datos dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.25rem 1.5rem; border-top: 1px solid var(--tinta); padding-top: 1.25rem; }

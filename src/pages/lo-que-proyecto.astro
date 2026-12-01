@@ -34,7 +34,7 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
     <p class="visualmente-oculto" aria-live="polite" id="estado-filtro"></p>
     <div class="rejilla">
       {todos.map((p, i) => (
-        <TarjetaProyecto proyecto={p} nivel="h2" proporcion={i % 3 === 1 ? '4 / 5' : '4 / 3'} sizes="(min-width: 64rem) 46vw, 100vw" />
+        <TarjetaProyecto proyecto={p} nivel="h2" proporcion="3 / 2" sizes="(min-width: 64rem) 46vw, 100vw" />
       ))}
     </div>
   </section>

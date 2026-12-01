@@ -39,7 +39,7 @@ Como elemento unificador de las tres plantas diseñamos tres paneles de metacril
 
 ## Solución y materiales
 
-Otro material con diseño juvenil y con carácter sostenible es el uso de una red reciclada aplicada a modo de barandilla en forma de «U» en el altillo que hace referencia a lo ecológico y como se puede jugar con los usos de los materiales.
+Otro material con diseño juvenil y con carácter sostenible es el uso de una red reciclada aplicada a modo de barandilla en forma de «U» en el altillo que hace referencia a lo ecológico y cómo se puede jugar con los usos de los materiales.
 
 El uso de parquet en las tres plantas junto con las vigas de madera proporciona un carácter noble a la vivienda.
 
