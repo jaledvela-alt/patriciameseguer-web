@@ -59,11 +59,11 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
       </a>
       <div class="portada__texto">
         <h1 id="titulo-portada" class="portada__titulo">
-          <span class="visualmente-oculto">Patricia Meseguer: </span>
+          <span class="portada__antetitulo">Patricia Meseguer, interiorista y diseñadora de espacios en Murcia</span>
           <span class="display">
-            <span class="linea"><span>Interiorista y</span></span>
-            <span class="linea"><span>diseñadora de espacios</span></span>
-            <span class="linea"><span class="tenue">en Murcia</span></span>
+            <span class="linea"><span>¿Cómo quieres</span></span>
+            <span class="linea"><span>sentirte</span></span>
+            <span class="linea"><span class="tenue">al entrar?</span></span>
           </span>
         </h1>
         <p class="portada__resumen">Interiorismo, rehabilitación, retail, diseño efímero, museografía, escenografía y dirección de arte.</p>
@@ -246,7 +246,8 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .portada__ventana .portada__diapo :global(img) { transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -10px)) scale(1.04); transition: transform .8s var(--curva); }
   .portada__fondo .portada__diapo :global(img) { transform: translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 8px)) scale(1.06); transition: transform 1s var(--curva); }
   .portada__texto { position: relative; z-index: 1; padding: clamp(1.5rem, 4.5vw, 4.5rem); max-width: 56%; }
-  .portada__titulo { display: grid; gap: .9rem; margin: 0; }
+  .portada__titulo { display: grid; gap: 1.25rem; margin: 0; }
+  .portada__antetitulo { font: 500 var(--t-s)/1.4 var(--sans); letter-spacing: .01em; color: rgba(246, 244, 240, .85); max-width: 28rem; }
   .portada__titulo .display { font-size: clamp(2.3rem, .9rem + 3.4vw, 5rem); line-height: .98; letter-spacing: -.015em; --color-titulo: var(--papel); }
   .portada__titulo .linea { display: block; overflow: hidden; padding: .22em .12em .06em 0; margin-top: -.2em; }
   .portada__titulo .linea > span { display: inline-block; }
