@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import { SOBRE_MI } from '../data/sitio';
+import { persona, migas } from '../lib/jsonld';
+---
+<Base
+  titulo="Sobre mí: de París a Murcia"
+  descripcion="Patricia Meseguer, nacida en París de padres españoles: piano y ballet, Historia del Arte, máster en museología y Grado en Diseño de Interiores."
+  imagen="paginas/retrato-lo-que-soy.jpg"
+  jsonld={[persona(), migas([{ nombre: 'Sobre mí', url: '/lo-que-soy/' }])]}
+>
+  <div class="contenedor sobre">
+    <figure class="sobre__retrato luz">
+      <Foto src="paginas/retrato-lo-que-soy.jpg" alt="Patricia Meseguer, de pie y con los brazos cruzados, con un vestido azul" prioridad sizes="(min-width: 64rem) 36vw, 100vw" proporcion="2 / 3" anchos={[480, 800, 1000]} />
+    </figure>
+    <div class="sobre__texto">
+      <p class="antetitulo">Sobre mí</p>
+      <h1 class="titulo-1">Hola, soy Patricia Meseguer</h1>
+      <p class="entradilla">{SOBRE_MI.titular}</p>
+      <div class="historia">
+        {SOBRE_MI.parrafos.map((p) => <p>{p}</p>)}
+      </div>
+      <section class="formacion" aria-labelledby="t-formacion">
+        <h2 id="t-formacion" class="titulo-3">Formación</h2>
+        <ul>{SOBRE_MI.formacion.map((f) => <li>{f}</li>)}</ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="cita" aria-label="Arquitectura emocional">
+    <div class="contenedor">
+      <p class="cita__texto revelar">«{SOBRE_MI.cita}»</p>
+    </div>
+  </section>
+
+  <section class="contenedor seccion enfoque" aria-labelledby="t-enfoque">
+    <h2 id="t-enfoque" class="titulo-2">Diseño social y sostenible</h2>
+    <div class="revelar">
+      <p>Trabajo con una red de profesionales y proveedores de confianza. En mis proyectos el diseño social adquiere cada vez más peso: crear diseños coherentes, conscientes y responsables, y espacios y procesos de colaboración a favor de nuestra sociedad.</p>
+      <p>Busco materiales resistentes, de fácil montaje y sostenibles, para que cada espacio se integre de forma armónica en su entorno.</p>
+      <a class="enlace-flecha" href="/lo-que-proyecto/">Ver mis proyectos</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sobre { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 5vw, 4rem) var(--ritmo); }
+  .sobre__retrato { margin: 0; max-width: 32rem; }
+  .sobre__texto .titulo-1 { margin-bottom: 1.5rem; }
+  .entradilla { margin-bottom: 2.5rem; }
+  .formacion { margin-top: 3rem; border-top: 1px solid var(--tinta); padding-top: 1.25rem; max-width: var(--texto); }
+  .formacion h2 { margin-bottom: 1rem; }
+  .formacion ul { list-style: none; padding: 0; margin: 0; }
+  .formacion li { padding: .6rem 0; border-bottom: 1px solid var(--linea); }
+  @media (min-width: 64rem) {
+    .sobre { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 7vw, 8rem); align-items: start; }
+    .sobre__retrato { position: sticky; top: 6.5rem; }
+  }
+  .cita { background: var(--papel-2); padding-block: var(--ritmo); }
+  .cita__texto { font-family: var(--serif); font-weight: 300; font-size: var(--t-2xl); line-height: 1.12; max-width: 24ch; margin: 0; }
+  .enfoque { display: grid; gap: 2rem; }
+  @media (min-width: 64rem) { .enfoque { grid-template-columns: 5fr 6fr; gap: clamp(3rem, 7vw, 8rem); } }
+</style>

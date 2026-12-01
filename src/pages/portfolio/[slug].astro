@@ -74,7 +74,7 @@ const datos: [string, string | null][] = [
     <div class="contenedor ficha__cuerpo">
       <aside class="ficha__datos" aria-label="Datos del proyecto">
         <dl>
-          {datos.map(([k, v]) => (
+          {datos.filter(([k, v]) => v || k === 'Lugar').map(([k, v]) => (
             <div>
               <dt>{k}</dt>
               <dd class:list={{ pendiente: !v }}>{v ?? 'Pendiente de confirmar'}</dd>

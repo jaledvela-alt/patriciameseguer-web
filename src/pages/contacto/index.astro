@@ -1,0 +1,156 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CONTACTO } from '../../data/sitio';
+import { servicios } from '../../lib/contenido';
+import { negocioLocal, migas } from '../../lib/jsonld';
+const lista = await servicios();
+---
+<Base
+  titulo="Contacto: cuéntame tu proyecto"
+  descripcion="Escríbeme o llámame para hablar de tu proyecto de interiorismo, reforma, escaparate, stand, exposición o escenografía en Murcia. Te respondo personalmente."
+  jsonld={[negocioLocal(), migas([{ nombre: 'Contacto', url: '/contacto/' }])]}
+  sinLlamada
+>
+  <div class="contenedor contacto">
+    <div class="contacto__intro">
+      <h1 class="titulo-1">Hablemos de tu proyecto</h1>
+      <p class="entradilla">{CONTACTO.texto}</p>
+    </div>
+    <div class="contacto__datos">
+      <dl class="datos">
+        <div><dt>Email</dt><dd><a href={`mailto:${CONTACTO.email}`}>{CONTACTO.email}</a></dd></div>
+        <div><dt>Teléfono</dt><dd><a href={CONTACTO.telefonoHref}>{CONTACTO.telefono}</a></dd></div>
+        {CONTACTO.mostrarDireccion && (
+          <div><dt>Estudio</dt><dd>{CONTACTO.direccion.calle}<br />{CONTACTO.direccion.cp} {CONTACTO.direccion.ciudad}</dd></div>
+        )}
+        <div><dt>Redes</dt><dd class="redes">{CONTACTO.redes.map((r) => <a href={r.url} rel="me noopener" target="_blank">{r.nombre}<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a>)}</dd></div>
+      </dl>
+    </div>
+
+    <form class="formulario" method="post" action="/api/contacto.php" novalidate>
+      <h2 class="titulo-3">Escríbeme</h2>
+      <p class="secundario nota">Los campos marcados con * son obligatorios.</p>
+      <div class="campo">
+        <label for="nombre">Nombre *</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" required maxlength="120" />
+      </div>
+      <div class="campo-doble">
+        <div class="campo">
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="160" />
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono <span class="secundario">(opcional)</span></label>
+          <input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" />
+        </div>
+      </div>
+      <div class="campo">
+        <label for="tipo">Tipo de proyecto *</label>
+        <select id="tipo" name="tipo" required>
+          <option value="">Elige una opción</option>
+          {lista.map((s) => <option value={s.id}>{s.data.titulo}</option>)}
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="mensaje">Cuéntame tu proyecto *</label>
+        <textarea id="mensaje" name="mensaje" rows="6" required maxlength="4000" aria-describedby="ayuda-mensaje"></textarea>
+        <p id="ayuda-mensaje" class="ayuda">Qué espacio, dónde, y si tienes plazos o presupuesto orientativo.</p>
+      </div>
+      <div class="campo campo--oculto" aria-hidden="true">
+        <label for="web">No rellenes este campo</label>
+        <input id="web" name="web" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="t" value="" />
+      <div class="campo campo--check">
+        <input id="consentimiento" name="consentimiento" type="checkbox" value="si" required />
+        <label for="consentimiento">He leído la <a href="/politica-de-privacidad/">política de privacidad</a> y acepto que se usen mis datos para responder a mi consulta. *</label>
+      </div>
+      <p class="errores" role="alert" tabindex="-1" hidden></p>
+      <button class="boton" type="submit">Enviar mensaje</button>
+      <div class="exito" role="status" tabindex="-1" hidden>
+        <p class="titulo-3">Gracias, he recibido tu mensaje.</p>
+        <p>Te responderé lo antes posible. Si es urgente, llámame al <a href={CONTACTO.telefonoHref}>{CONTACTO.telefono}</a>.</p>
+      </div>
+    </form>
+  </div>
+</Base>
+
+<style>
+  .contacto { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 6vw, 5rem) var(--ritmo); }
+  @media (min-width: 64rem) {
+    .contacto { grid-template-columns: 5fr 6fr; grid-template-rows: auto 1fr; column-gap: clamp(3rem, 7vw, 8rem); }
+    .contacto__intro { grid-column: 1; grid-row: 1; }
+    .contacto__datos { grid-column: 1; grid-row: 2; }
+    .formulario { grid-column: 2; grid-row: 1 / span 2; }
+  }
+  @media (max-width: 63.99rem) { .contacto__datos { order: 3; } }
+  .contacto__intro .entradilla { margin: 1.5rem 0 0; }
+  .datos { margin: 0; display: grid; gap: 1.25rem; border-top: 1px solid var(--tinta); padding-top: 1.25rem; }
+  .datos dt { font-size: var(--t-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); }
+  .datos dd { margin: .2rem 0 0; font-size: var(--t-l); font-family: var(--serif); color: var(--tinta); }
+  .datos a { text-decoration: none; border-bottom: 1px solid var(--linea); }
+  .datos a:hover { border-color: currentColor; }
+  .redes { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+  .formulario { background: #fff; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--linea); align-self: start; }
+  .nota { font-size: var(--t-s); margin: .5rem 0 1.5rem; }
+  .campo { display: grid; gap: .4rem; margin-bottom: 1.25rem; }
+  .campo-doble { display: grid; gap: 0 1.25rem; }
+  @media (min-width: 40rem) { .campo-doble { grid-template-columns: 1fr 1fr; } }
+  label { font-size: var(--t-s); font-weight: 500; }
+  input[type='text'], input[type='email'], input[type='tel'], select, textarea {
+    font: inherit; color: var(--tinta); background: var(--papel); width: 100%;
+    border: 1px solid #a39b91; border-radius: 0; padding: .75rem .9rem; min-height: 48px;
+  }
+  textarea { resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; border-color: var(--tinta); }
+  [aria-invalid='true'] { border-color: var(--acento) !important; }
+  .ayuda { font-size: var(--t-s); color: var(--tinta-2); margin: 0; }
+  .campo--oculto { position: absolute; left: -9999px; }
+  .campo--check { grid-template-columns: auto 1fr; align-items: start; gap: .75rem; }
+  .campo--check input { width: 22px; height: 22px; margin-top: .2rem; accent-color: var(--acento); }
+  .campo--check label { font-weight: 400; }
+  .errores { color: var(--acento-tinta); font-weight: 500; font-size: var(--t-s); }
+  .exito { margin-top: 1.5rem; padding: 1.25rem; background: var(--papel-2); border-left: 3px solid var(--acento); }
+  .exito .titulo-3 { margin: 0 0 .5rem; }
+</style>
+
+<script>
+  const f = document.querySelector<HTMLFormElement>('.formulario');
+  const errores = f?.querySelector<HTMLElement>('.errores');
+  const exito = f?.querySelector<HTMLElement>('.exito');
+  const t = f?.querySelector<HTMLInputElement>('input[name="t"]');
+  if (t) t.value = String(Date.now());
+  const tipo = new URLSearchParams(location.search).get('tipo');
+  const sel = f?.querySelector<HTMLSelectElement>('#tipo');
+  if (tipo && sel && [...sel.options].some((o) => o.value === tipo)) sel.value = tipo;
+  if (new URLSearchParams(location.search).get('error') && errores) {
+    errores.textContent = 'No se pudo enviar el mensaje. Revisa los campos o escríbeme a info@patriciameseguer.es.';
+    errores.hidden = false;
+  }
+
+  f?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const campos = [...f.querySelectorAll<HTMLInputElement>('[required]')];
+    const malos = campos.filter((c) => !c.checkValidity());
+    campos.forEach((c) => c.setAttribute('aria-invalid', String(!c.checkValidity())));
+    if (malos.length && errores) {
+      const nombres = malos.map((c) => f.querySelector(`label[for="${c.id}"]`)?.textContent?.replace(/\*.*$/s, '').trim());
+      errores.textContent = `Revisa: ${nombres.join(', ')}.`;
+      errores.hidden = false; errores.focus(); return;
+    }
+    const boton = f.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    boton.disabled = true; boton.textContent = 'Enviando…';
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'error');
+      f.querySelectorAll('.campo, .campo-doble, .nota, button[type="submit"], .errores').forEach((el) => ((el as HTMLElement).hidden = true));
+      if (exito) { exito.hidden = false; exito.focus(); }
+    } catch (err) {
+      if (errores) { errores.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme a info@patriciameseguer.es.'; errores.hidden = false; errores.focus(); }
+      boton.disabled = false; boton.textContent = 'Enviar mensaje';
+    }
+  });
+</script>

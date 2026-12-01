@@ -1,12 +1,12 @@
 ---
-import '@fontsource/montserrat/300.css';
-import '@fontsource/montserrat/400.css';
-import '@fontsource/montserrat/500.css';
-import '@fontsource/cormorant-garamond/300.css';
-import '@fontsource/cormorant-garamond/400.css';
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/300-italic.css';
-import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/montserrat/latin-300.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-300.css';
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-300-italic.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Cabecera from '../components/Cabecera.astro';
@@ -26,7 +26,7 @@ interface Props {
   noindex?: boolean;
 }
 const { titulo, descripcion, imagen, tipoOg = 'website', jsonld = [], sinLlamada = false, noindex = false } = Astro.props;
-const tituloCompleto = Astro.url.pathname === '/' ? titulo : `${titulo} · ${SITIO.nombre}`;
+const tituloCompleto = Astro.url.pathname === '/' || titulo.length > 45 ? titulo : `${titulo} · ${SITIO.nombre}`;
 const canonica = new URL(Astro.url.pathname, SITIO.url).href;
 
 let ogImagen: string | undefined;

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Página no encontrada" descripcion="La página que buscas no existe o ha cambiado de dirección." noindex>
+  <div class="contenedor seccion error">
+    <p class="antetitulo">Error 404</p>
+    <h1 class="titulo-1">Este espacio está vacío</h1>
+    <p class="entradilla">La página que buscas no existe o ha cambiado de dirección.</p>
+    <ul>
+      <li><a class="enlace-flecha" href="/">Ir al inicio</a></li>
+      <li><a class="enlace-flecha" href="/lo-que-proyecto/">Ver proyectos</a></li>
+      <li><a class="enlace-flecha" href="/contacto/">Contactar</a></li>
+    </ul>
+  </div>
+</Base>
+<style>
+  .error .entradilla { margin: 1.5rem 0 2rem; }
+  .error ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+</style>

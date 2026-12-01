@@ -1,0 +1,18 @@
+---
+import Base from './Base.astro';
+interface Props { titulo: string; descripcion: string }
+const { titulo, descripcion } = Astro.props;
+---
+<Base titulo={titulo} descripcion={descripcion} sinLlamada>
+  <article class="contenedor legal">
+    <h1 class="titulo-1">{titulo}</h1>
+    <div class="prosa-legal"><slot /></div>
+  </article>
+</Base>
+<style>
+  .legal { padding-block: clamp(2rem, 6vw, 5rem) var(--ritmo); }
+  .legal h1 { margin-bottom: 2.5rem; }
+  .prosa-legal { max-width: var(--texto); }
+  .prosa-legal :global(h2) { font-family: var(--serif); font-size: var(--t-l); margin: 2.5rem 0 1rem; font-weight: 500; }
+  .prosa-legal :global(.pendiente) { border-left: 3px solid var(--acento); padding: 1rem 1.25rem; background: var(--papel-2); }
+</style>

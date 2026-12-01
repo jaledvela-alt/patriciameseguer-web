@@ -1,0 +1,45 @@
+name: Publicar en Hostinger
+
+# main  -> producción  (FTP_DIR_PRODUCCION, se indexa)
+# otras ramas -> pruebas (FTP_DIR_PRUEBAS, noindex)
+# Secretos del repositorio (Settings > Secrets and variables > Actions):
+#   FTP_SERVIDOR, FTP_USUARIO, FTP_CLAVE, FTP_DIR_PRODUCCION (p. ej. public_html/), FTP_DIR_PRUEBAS
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      HAY_FTP: ${{ secrets.FTP_SERVIDOR != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compilar
+        run: npm run build
+        env:
+          ENTORNO: ${{ github.ref == 'refs/heads/main' && 'produccion' || 'pruebas' }}
+          PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
+      - name: Marcar pruebas como no indexable
+        if: github.ref != 'refs/heads/main'
+        run: printf '\n<IfModule mod_headers.c>\nHeader always set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' >> dist/.htaccess
+      - name: Subir por FTP
+        if: env.HAY_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_CLAVE }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ github.ref == 'refs/heads/main' && secrets.FTP_DIR_PRODUCCION || secrets.FTP_DIR_PRUEBAS }}

@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CONTACTO } from '../../data/sitio';
+---
+<Base titulo="Mensaje recibido" descripcion="Gracias por escribir a Patricia Meseguer. Te responderé lo antes posible." noindex sinLlamada>
+  <div class="contenedor seccion">
+    <h1 class="titulo-1">Gracias, he recibido tu mensaje</h1>
+    <p class="entradilla" style="margin-top:1.5rem">Te responderé lo antes posible. Si es urgente, llámame al <a href={CONTACTO.telefonoHref}>{CONTACTO.telefono}</a>.</p>
+    <p><a class="enlace-flecha" href="/lo-que-proyecto/">Mientras tanto, mira mis proyectos</a></p>
+  </div>
+</Base>

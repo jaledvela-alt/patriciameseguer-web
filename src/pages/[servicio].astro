@@ -1,0 +1,130 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import TarjetaProyecto from '../components/TarjetaProyecto.astro';
+import { servicios, proyectos, urlServicio, type Servicio, type Proyecto } from '../lib/contenido';
+import { GRUPOS_SERVICIO, URL_SERVICIO } from '../data/sitio';
+import { migas } from '../lib/jsonld';
+
+export async function getStaticPaths() {
+  const lista = await servicios();
+  const todos = await proyectos();
+  return lista.map((s) => ({
+    params: { servicio: URL_SERVICIO[s.id].replace(/\//g, '') },
+    props: { s, lista, rel: s.data.relacionados.map((id) => todos.find((p) => p.id === id)).filter(Boolean) as Proyecto[] },
+  }));
+}
+interface Props { s: Servicio; lista: Servicio[]; rel: Proyecto[] }
+const { s, lista, rel } = Astro.props;
+const d = s.data;
+const { Content } = await render(s);
+const hermanos = lista.filter((o) => o.data.grupo === d.grupo && o.id !== s.id);
+---
+<Base
+  titulo={`${d.titulo} en Murcia`}
+  descripcion={d.descripcion}
+  imagen={d.imagen.src}
+  jsonld={[
+    {
+      '@context': 'https://schema.org', '@type': 'Service', name: d.titulo, description: d.descripcion,
+      provider: { '@id': 'https://www.patriciameseguer.es/#negocio' }, areaServed: 'Murcia',
+    },
+    migas([{ nombre: 'Servicios', url: '/lo-que-hago/' }, { nombre: d.titulo, url: urlServicio(s) }]),
+  ]}
+>
+  <header class="contenedor cabeza">
+    <nav aria-label="Migas de pan" class="migas">
+      <a href="/lo-que-hago/">Servicios</a> <span aria-hidden="true">/</span> <span>{GRUPOS_SERVICIO[d.grupo]}</span>
+    </nav>
+    <div class="cabeza__rejilla">
+      <div>
+        <h1 class="titulo-1">{d.titulo}</h1>
+        <p class="entradilla promesa">{d.promesa}</p>
+        <p><a class="boton" href={`/contacto/?tipo=${s.id}`}>Cuéntame tu proyecto</a></p>
+      </div>
+      <figure class="cabeza__imagen luz">
+        <Foto src={d.imagen.src} alt={d.imagen.alt} prioridad sizes="(min-width: 64rem) 50vw, 100vw" proporcion="3 / 2" anchos={[640, 1000, 1400]} />
+      </figure>
+    </div>
+  </header>
+
+  <div class="contenedor cuerpo">
+    <div class="prosa texto revelar"><Content /></div>
+    <div class="listas">
+    {d.incluye.length > 0 && (
+      <section aria-labelledby="t-incluye" class="bloque revelar">
+        <h2 id="t-incluye" class="titulo-3">Qué incluye</h2>
+        <ul class="lista">{d.incluye.map((x) => <li>{x}</li>)}</ul>
+      </section>
+    )}
+    {d.tipos.length > 0 && (
+      <section aria-labelledby="t-tipos" class="bloque revelar">
+        <h2 id="t-tipos" class="titulo-3">Tipos de proyecto</h2>
+        <ul class="lista">{d.tipos.map((x) => <li>{x}</li>)}</ul>
+      </section>
+    )}
+    {d.comoTrabajo.length > 0 && (
+      <section aria-labelledby="t-como" class="bloque revelar">
+        <h2 id="t-como" class="titulo-3">Cómo trabajo</h2>
+        <ol class="lista lista--pasos">{d.comoTrabajo.map((x) => <li>{x}</li>)}</ol>
+      </section>
+    )}
+    {d.claves.length > 0 && (
+      <section aria-labelledby="t-claves" class="bloque revelar">
+        <h2 id="t-claves" class="titulo-3">Claves</h2>
+        <ul class="lista">{d.claves.map((x) => <li>{x}</li>)}</ul>
+      </section>
+    )}
+    </div>
+  </div>
+
+  {rel.length > 0 && (
+    <section class="contenedor seccion" aria-labelledby="t-rel">
+      <h2 id="t-rel" class="titulo-2 rel__titulo">Proyectos de {d.titulo.toLowerCase()}</h2>
+      <div class="rel">
+        {rel.map((p) => <TarjetaProyecto proyecto={p} sizes="(min-width: 64rem) 30vw, 100vw" />)}
+      </div>
+    </section>
+  )}
+
+  <nav class="contenedor otros" aria-label="Otros servicios">
+    <p class="antetitulo">También en {GRUPOS_SERVICIO[d.grupo].toLowerCase()}</p>
+    <ul>
+      {hermanos.map((h) => <li><a href={urlServicio(h)}>{h.data.titulo}</a></li>)}
+      <li><a href="/lo-que-hago/">Todos los servicios</a></li>
+    </ul>
+  </nav>
+</Base>
+
+<style>
+  .cabeza { padding-top: clamp(1.5rem, 4vw, 3rem); }
+  .migas { font-size: var(--t-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+  .migas a { text-decoration: none; }
+  .cabeza__rejilla { display: grid; gap: 2.5rem; align-items: end; }
+  .promesa { margin: 1.25rem 0 2rem; }
+  .cabeza__imagen { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: var(--papel-2); }
+  .cabeza__imagen :global(picture) { height: 100%; }
+  .cabeza__imagen :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 64rem) { .cabeza__rejilla { grid-template-columns: 5fr 6fr; gap: clamp(3rem, 6vw, 6rem); } }
+  .cuerpo { display: grid; gap: 3rem; padding-block: var(--ritmo); }
+  .listas { display: grid; gap: 3rem; align-content: start; }
+  @media (min-width: 56rem) { .cuerpo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(3rem, 6vw, 7rem); } }
+  .texto :global(h2) { font-family: var(--serif); font-weight: 400; font-size: var(--t-xl); margin: 2.75rem 0 1rem; }
+  .texto :global(h2:first-child) { margin-top: 0; }
+  .texto :global(strong) { font-weight: 500; }
+  .bloque { border-top: 1px solid var(--tinta); padding-top: 1.25rem; }
+  .titulo-3 { margin-bottom: 1.25rem; }
+  .lista { list-style: none; padding: 0; margin: 0; }
+  .lista li { padding: .7rem 0; border-bottom: 1px solid var(--linea); }
+  .lista--pasos { counter-reset: paso; }
+  .lista--pasos li { counter-increment: paso; display: grid; grid-template-columns: 2.5rem 1fr; }
+  .lista--pasos li::before { content: counter(paso, decimal-leading-zero); font-family: var(--serif); color: var(--acento); font-size: 1.15rem; }
+  .rel__titulo { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .rel { display: grid; gap: 3rem clamp(1.5rem, 3vw, 3rem); }
+  @media (min-width: 48rem) { .rel { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .otros { padding-block: 2.5rem var(--ritmo); }
+  .otros ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
+  .otros a { font-family: var(--serif); font-size: 1.5rem; text-decoration: none; border-bottom: 1px solid var(--linea); }
+  .otros a:hover { border-color: currentColor; }
+</style>

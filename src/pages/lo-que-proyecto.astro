@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import TarjetaProyecto from '../components/TarjetaProyecto.astro';
+import { proyectos, claveDisciplina } from '../lib/contenido';
+import { DISCIPLINAS } from '../content.config';
+import { PROYECTOS_INTRO } from '../data/sitio';
+import { migas } from '../lib/jsonld';
+
+const todos = await proyectos();
+// Solo se muestran como filtro las disciplinas que tienen proyectos.
+const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.includes(d))).map((d) => ({
+  nombre: d,
+  clave: claveDisciplina(d),
+  total: todos.filter((p) => p.data.disciplinas.includes(d)).length,
+}));
+---
+<Base
+  titulo="Proyectos de interiorismo, escenografía y diseño efímero"
+  descripcion="Proyectos de Patricia Meseguer: interiorismo, rehabilitación, retail y escaparatismo, diseño efímero y escenografía. Filtra por disciplina."
+  jsonld={[migas([{ nombre: 'Proyectos', url: '/lo-que-proyecto/' }])]}
+>
+  <header class="contenedor cabeza">
+    <h1 class="titulo-1">Proyectos</h1>
+    <p class="entradilla">{PROYECTOS_INTRO}</p>
+  </header>
+
+  <section class="contenedor" aria-label="Lista de proyectos">
+    <div class="filtros" role="group" aria-label="Filtrar por disciplina" hidden>
+      <button type="button" aria-pressed="true" data-filtro="todos">Todos <span>{todos.length}</span></button>
+      {filtros.map((f) => (
+        <button type="button" aria-pressed="false" data-filtro={f.clave}>{f.nombre} <span>{f.total}</span></button>
+      ))}
+    </div>
+    <p class="visualmente-oculto" aria-live="polite" id="estado-filtro"></p>
+    <div class="rejilla">
+      {todos.map((p, i) => (
+        <TarjetaProyecto proyecto={p} nivel="h2" proporcion={i % 3 === 1 ? '4 / 5' : '4 / 3'} sizes="(min-width: 64rem) 46vw, 100vw" />
+      ))}
+    </div>
+  </section>
+  <div class="seccion"></div>
+</Base>
+
+<style>
+  .cabeza { display: grid; gap: 1.5rem; padding-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem); }
+  @media (min-width: 64rem) { .cabeza { grid-template-columns: 5fr 6fr; align-items: end; } }
+  .filtros { display: flex; flex-wrap: wrap; gap: .5rem; padding-block: 1.25rem; border-top: 1px solid var(--tinta); margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .filtros:not([hidden]) { display: flex; }
+  .filtros button {
+    font: 500 var(--t-s) var(--sans); letter-spacing: .03em; color: var(--tinta);
+    background: none; border: 1px solid var(--linea); padding: .55rem 1rem; min-height: 44px; cursor: pointer;
+    transition: background-color .25s, color .25s, border-color .25s;
+  }
+  .filtros button span { color: var(--tinta-2); font-weight: 400; margin-left: .25rem; }
+  .filtros button:hover { border-color: var(--tinta); }
+  .filtros button[aria-pressed='true'] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+  .filtros button[aria-pressed='true'] span { color: #cfc8be; }
+  .rejilla { display: grid; gap: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem); }
+  @media (min-width: 48rem) {
+    .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .rejilla :global(.tarjeta:nth-child(even)) { margin-top: clamp(3rem, 8vw, 8rem); }
+    .rejilla.filtrada :global(.tarjeta:nth-child(even)) { margin-top: 0; }
+  }
+  .rejilla :global(.tarjeta[hidden]) { display: none; }
+</style>
+
+<script>
+  const grupo = document.querySelector<HTMLElement>('.filtros');
+  const rejilla = document.querySelector<HTMLElement>('.rejilla');
+  const estado = document.getElementById('estado-filtro');
+  const tarjetas = [...document.querySelectorAll<HTMLElement>('.rejilla .tarjeta')];
+  const botones = [...document.querySelectorAll<HTMLButtonElement>('.filtros button')];
+  function aplicar(clave: string, actualizarUrl = true) {
+    if (!botones.some((b) => b.dataset.filtro === clave)) clave = 'todos';
+    botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === clave)));
+    let n = 0;
+    tarjetas.forEach((t) => {
+      const visible = clave === 'todos' || (t.dataset.disciplinas ?? '').split(' ').includes(clave);
+      t.hidden = !visible; if (visible) { n++; t.classList.add('visible'); }
+    });
+    rejilla?.classList.toggle('filtrada', clave !== 'todos');
+    if (estado) estado.textContent = `${n} proyecto${n === 1 ? '' : 's'}`;
+    if (actualizarUrl) {
+      const url = new URL(location.href);
+      clave === 'todos' ? url.searchParams.delete('disciplina') : url.searchParams.set('disciplina', clave);
+      history.replaceState(null, '', url);
+    }
+  }
+  if (grupo) {
+    grupo.hidden = false;
+    grupo.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (b?.dataset.filtro) aplicar(b.dataset.filtro);
+    });
+    const inicial = new URLSearchParams(location.search).get('disciplina');
+    if (inicial) aplicar(inicial, false);
+  }
+</script>

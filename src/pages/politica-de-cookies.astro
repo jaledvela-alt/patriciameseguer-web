@@ -1,0 +1,17 @@
+---
+import Legal from '../layouts/Legal.astro';
+const gaId = import.meta.env.PUBLIC_GA_ID;
+---
+<Legal titulo="Política de cookies" descripcion="Qué cookies usa patriciameseguer.es, para qué sirven y cómo aceptar, rechazar o retirar tu consentimiento.">
+  <p class="pendiente">PENDIENTE: migrar el texto de la web actual y que lo revise quien lleve el cumplimiento legal.</p>
+  <h2>Cómo funciona en esta web</h2>
+  <p>Esta web no instala cookies de analítica ni de terceros hasta que las aceptas en el aviso de cookies. Si las rechazas, no se carga ninguna.</p>
+  {gaId && <p>Si las aceptas, se usa Google Analytics para medir de forma agregada qué páginas se visitan.</p>}
+  <p><button type="button" class="boton boton--linea" id="revocar">Cambiar mi elección</button></p>
+  <script is:inline>
+    document.getElementById('revocar')?.addEventListener('click', function () {
+      try { localStorage.removeItem('pm-consentimiento'); } catch (e) {}
+      location.reload();
+    });
+  </script>
+</Legal>

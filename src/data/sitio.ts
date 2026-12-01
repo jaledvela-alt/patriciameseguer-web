@@ -30,7 +30,7 @@ export const CONTACTO = {
 // (los actuales son «Lo que soy / Lo que hago / Lo que proyecto»).
 export const MENU = [
   { texto: 'Proyectos', href: '/lo-que-proyecto/' },
-  { texto: 'Servicios', href: '/servicios/' },
+  { texto: 'Servicios', href: '/lo-que-hago/' },
   { texto: 'Sobre mí', href: '/lo-que-soy/' },
   { texto: 'Contacto', href: '/contacto/' },
 ];

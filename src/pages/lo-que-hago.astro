@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import { servicios, urlServicio } from '../lib/contenido';
+import { GRUPOS_SERVICIO } from '../data/sitio';
+import { migas } from '../lib/jsonld';
+
+const lista = await servicios();
+const grupos = (Object.keys(GRUPOS_SERVICIO) as (keyof typeof GRUPOS_SERVICIO)[]).map((g) => ({
+  clave: g,
+  nombre: GRUPOS_SERVICIO[g],
+  servicios: lista.filter((s) => s.data.grupo === g),
+}));
+---
+<Base
+  titulo="Servicios de interiorismo y diseño de espacios en Murcia"
+  descripcion="Interiorismo, rehabilitación, retail, museografía, escenografía, dirección de arte y diseño efímero: qué hago y cómo trabajo, desde Murcia."
+  jsonld={[migas([{ nombre: 'Servicios', url: '/lo-que-hago/' }])]}
+>
+  <header class="contenedor cabeza">
+    <h1 class="titulo-1">Servicios</h1>
+    <p class="entradilla">Diseño espacios para habitar, vender, exponer y emocionar. Cada encargo parte de escucharte y de entender el lugar.</p>
+  </header>
+
+  {grupos.map((g) => (
+    <section class="contenedor grupo" aria-labelledby={`grupo-${g.clave}`}>
+      <h2 id={`grupo-${g.clave}`} class="antetitulo grupo__titulo">{g.nombre}</h2>
+      <ul class="grupo__lista">
+        {g.servicios.map((s) => (
+          <li class="servicio revelar">
+            <a href={urlServicio(s)}>
+              <div class="servicio__imagen">
+                <Foto src={s.data.imagen.src} alt={s.data.imagen.alt} sizes="(min-width: 64rem) 28vw, 100vw" proporcion="3 / 2" anchos={[480, 800, 1200]} />
+              </div>
+              <div class="servicio__texto">
+                <h3 class="titulo-2">{s.data.titulo}</h3>
+                <p>{s.data.promesa}</p>
+                <span class="enlace-flecha">Ver servicio</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <div class="seccion"></div>
+</Base>
+
+<style>
+  .cabeza { display: grid; gap: 1.5rem; padding-block: clamp(2rem, 6vw, 5rem); }
+  @media (min-width: 64rem) { .cabeza { grid-template-columns: 5fr 6fr; align-items: end; } }
+  .grupo { padding-top: clamp(2rem, 5vw, 4rem); }
+  .grupo__titulo { padding-top: 1.25rem; border-top: 1px solid var(--tinta); margin-bottom: 2rem; }
+  .grupo__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 3rem; }
+  .servicio a { display: grid; gap: 1.25rem; text-decoration: none; color: inherit; }
+  .servicio__imagen { overflow: hidden; aspect-ratio: 3 / 2; background: var(--papel-2); }
+  .servicio__imagen :global(picture) { height: 100%; }
+  .servicio__imagen :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--curva); }
+  .servicio a:hover :global(img) { transform: scale(1.025); }
+  .servicio a:hover h3 { color: var(--acento); }
+  .servicio__texto p { margin: .75rem 0 1rem; color: var(--tinta-2); }
+  @media (min-width: 56rem) {
+    .grupo__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem); }
+  }
+</style>

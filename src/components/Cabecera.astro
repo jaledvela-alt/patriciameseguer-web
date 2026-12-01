@@ -7,7 +7,7 @@ const ruta = Astro.url.pathname;
 const activo = (href: string) =>
   ruta === href ||
   (href === '/lo-que-proyecto/' && ruta.startsWith('/portfolio/')) ||
-  (href === '/servicios/' && ['/interiorismo/', '/rehabilitacion/', '/retail/', '/diseno-efimero/', '/museografia/', '/diseno-de-escenografia/', '/direccion-de-arte/'].includes(ruta));
+  (href === '/lo-que-hago/' && ['/interiorismo/', '/rehabilitacion/', '/retail/', '/diseno-efimero/', '/museografia/', '/diseno-de-escenografia/', '/direccion-de-arte/'].includes(ruta));
 ---
 <header class="cabecera">
   <div class="contenedor cabecera__barra">
