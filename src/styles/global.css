@@ -105,28 +105,29 @@ ul, ol { padding-left: 1.1em; }
 .secundario { color: var(--tinta-2); }
 
 /* Llamadas a la acción */
+/* Botones al estilo Apple: pastilla, relleno sólido, hundimiento al pulsar; el secundario es un enlace con chevron */
 .boton {
-  display: inline-flex; align-items: center; gap: 0.75em;
-  padding: 0.95em 1.6em; min-height: 44px;
-  font: 500 var(--t-s)/1 var(--sans); letter-spacing: 0.04em;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  padding: .72em 1.45em; min-height: 44px;
+  font: 500 var(--t-m)/1.2 var(--sans); letter-spacing: -.01em;
   text-decoration: none; color: var(--papel); background: var(--tinta);
-  border: 1px solid var(--tinta); border-radius: 0;
-  transition: background-color .3s var(--curva), color .3s var(--curva), transform .2s var(--curva);
+  border: 0; border-radius: 980px;
+  transition: background-color .25s var(--curva), color .25s var(--curva), transform .2s var(--curva), box-shadow .25s var(--curva);
   cursor: pointer;
 }
-.boton:hover { background: var(--acento); border-color: var(--acento); color: var(--papel); transform: translateY(-1px); }
-.boton:active { transform: translateY(0) scale(.98); }
-.boton--linea { background: transparent; color: var(--tinta); border-color: var(--tinta); }
-.boton--linea:hover { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.boton:hover { background: var(--acento); color: var(--papel); }
+.boton:active { transform: scale(.97); }
+.boton--linea { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
+.boton--linea:hover { background: var(--tinta); color: var(--papel); }
+.boton:disabled { opacity: .55; cursor: default; }
 .enlace-flecha {
-  display: inline-flex; align-items: center; gap: 0.6em; min-height: 44px;
-  font-size: var(--t-s); font-weight: 500; letter-spacing: 0.03em; text-decoration: none;
-  padding-bottom: 0.1em; min-height: 0;
-  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
-  transition: background-size .35s var(--curva);
+  display: inline-flex; align-items: center; gap: .2em; min-height: 44px;
+  font-size: var(--t-m); font-weight: 500; letter-spacing: -.01em; text-decoration: none; color: var(--tinta);
+  transition: color .25s var(--curva);
 }
-.enlace-flecha:hover { background-size: 0 1px; animation: subrayar .5s .1s var(--curva) forwards; }
-@keyframes subrayar { from { background-size: 0 1px; } to { background-size: 100% 1px; } }
+.enlace-flecha::after { content: 'A' / ''; font-size: 1.35em; line-height: 1; transform: translateY(-.04em); transition: transform .25s var(--curva); }
+.enlace-flecha:hover { color: var(--acento); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.enlace-flecha:hover::after { transform: translate(3px, -.04em); }
 
 /* Formas: arcos y esquinas suaves para que las imágenes no sean siempre rectángulos */
 .forma-arco { border-radius: 999px 999px 0 0; overflow: hidden; }
