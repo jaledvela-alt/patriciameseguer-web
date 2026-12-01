@@ -15,6 +15,9 @@
   --arena: #ffd9c7;
   --texto-claro: #e8eaff;
   --coral: #ff6f59;
+  --coral-tinta: #ee5640;   /* coral algo más oscuro para texto grande sobre papel (contraste 3:1) */
+  --lavanda: #b9c3ff;
+  --borde-campo: #a39b91;
   --sol: #ffc94a;
   --menta: #19a7a1;
   --rojo: #e63b2e;

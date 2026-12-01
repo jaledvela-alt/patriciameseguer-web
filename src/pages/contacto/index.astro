@@ -93,7 +93,7 @@ const lista = await servicios();
   @media (min-width: 64rem) {
     .contacto { grid-template-columns: 5fr 6fr; grid-template-rows: auto 1fr; column-gap: clamp(3rem, 6vw, 6rem); }
     .contacto__intro { grid-column: 1; grid-row: 1; }
-    .contacto__datos { grid-column: 1; grid-row: 2; align-self: end; }
+    .contacto__datos { grid-column: 1; grid-row: 2; align-self: start; margin-top: clamp(2rem, 4vw, 3rem); }
     .formulario { grid-column: 2; grid-row: 1 / span 2; }
   }
   @media (max-width: 63.99rem) { .contacto__datos { order: 3; } }
@@ -114,7 +114,7 @@ const lista = await servicios();
   label { font-size: var(--t-s); font-weight: 500; }
   input[type='text'], input[type='email'], input[type='tel'], select, textarea {
     font: inherit; color: var(--tinta); background: var(--papel); width: 100%;
-    border: 1px solid #a39b91; border-radius: .75rem; padding: .75rem .9rem; min-height: 48px;
+    border: 1px solid var(--borde-campo); border-radius: .75rem; padding: .75rem .9rem; min-height: 48px;
   }
   textarea { resize: vertical; }
   input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; border-color: var(--tinta); }
