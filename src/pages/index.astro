@@ -91,7 +91,6 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
   <section class="propuesta" aria-labelledby="titulo-propuesta">
     <span class="propuesta__arco propuesta__arco--1" aria-hidden="true"></span>
     <span class="propuesta__arco propuesta__arco--2" aria-hidden="true"></span>
-    <span class="propuesta__fantasma" aria-hidden="true">emoción</span>
     <div class="contenedor propuesta__rejilla">
       <h2 id="titulo-propuesta" class="propuesta__cita revelar">{SOBRE_MI.cita}</h2>
       <div class="propuesta__texto revelar">
@@ -229,7 +228,7 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
   .propuesta__texto p { color: #e7ddd2; }
   .propuesta__arco { position: absolute; z-index: -1; border: 1px solid rgba(248, 245, 240, .16); border-radius: 999px 999px 0 0; pointer-events: none; }
   .propuesta__arco--1 { width: clamp(16rem, 34vw, 32rem); aspect-ratio: 1 / 1.4; right: 6%; top: 12%; }
-  .propuesta__fantasma { position: absolute; z-index: -1; left: 50%; bottom: -.18em; translate: -50% 0; font: italic 300 clamp(7rem, 26vw, 26rem)/.8 var(--serif); letter-spacing: -.05em; color: rgba(248, 245, 240, .05); white-space: nowrap; pointer-events: none; }
+  .propuesta::before { content: 'emoción'; position: absolute; z-index: -1; left: 50%; bottom: -.18em; translate: -50% 0; font: italic 300 clamp(7rem, 26vw, 26rem)/.8 var(--serif); letter-spacing: -.05em; color: rgba(248, 245, 240, .05); white-space: nowrap; pointer-events: none; }
   .propuesta__arco--2 { width: clamp(10rem, 20vw, 20rem); aspect-ratio: 1 / 1.4; left: -4%; bottom: -12%; }
   .propuesta__rejilla { display: grid; gap: 2rem; }
   .propuesta__cita { font-family: var(--serif); font-weight: 300; font-size: var(--t-2xl); line-height: 1.1; max-width: 22ch; }
