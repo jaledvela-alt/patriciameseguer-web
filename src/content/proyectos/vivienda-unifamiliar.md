@@ -6,7 +6,7 @@ disciplinas: ["Interiorismo"]
 lugar: null  # PENDIENTE
 anio: null  # PENDIENTE
 alcance: null  # PENDIENTE
-estado: pendiente  # PENDIENTE: ¿construido o propuesta?
+estado: propuesta  # Confirmado por Jaled 2026-12-01: son renders
 destacado: false
 orden: 4
 portada: { src: "proyectos/vivienda-unifamiliar/16-asymetrique-diseno-interiores-housing-exterior-1.jpg", alt: "Render exterior del ático con la terraza ajardinada y el gran ventanal del salón" }

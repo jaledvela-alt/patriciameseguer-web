@@ -6,7 +6,7 @@ disciplinas: ["Escenografía"]
 lugar: "Teatro Circo, Murcia"
 anio: null  # PENDIENTE
 alcance: null  # PENDIENTE
-estado: pendiente  # PENDIENTE: ¿construido o propuesta?
+estado: propuesta  # Confirmado por Jaled 2026-12-01: son renders
 destacado: false
 orden: 1
 portada: { src: "proyectos/juste-la-fin-du-monde/21-asymetrique-escenografia-monde-escena.jpg", alt: "Render de escena: los personajes de la familia entre troncos blancos, ante un fondo rojo" }

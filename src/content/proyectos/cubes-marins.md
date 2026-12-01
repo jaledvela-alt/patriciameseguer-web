@@ -6,7 +6,7 @@ disciplinas: ["Rehabilitación"]
 lugar: "Santiago de la Ribera, Mar Menor (Murcia)"
 anio: null  # PENDIENTE
 alcance: null  # PENDIENTE
-estado: pendiente  # PENDIENTE: ¿construido o propuesta?
+estado: propuesta  # Confirmado por Jaled 2026-12-01: son renders
 destacado: true
 orden: 2
 portada: { src: "proyectos/cubes-marins/15-asymetrique-rehabilitacion-cubes-exterior-sauna.jpg", alt: "Render de la sauna: un cubo de metacrilato rojo translúcido sobre la plataforma, frente al mar" }

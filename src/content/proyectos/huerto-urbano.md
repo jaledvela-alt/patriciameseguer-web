@@ -6,7 +6,7 @@ disciplinas: ["Retail", "Rehabilitación"]
 lugar: "Murcia (antigua farmacia en un jardín céntrico)"
 anio: null  # PENDIENTE
 alcance: null  # PENDIENTE
-estado: pendiente  # PENDIENTE: ¿construido o propuesta?
+estado: propuesta  # Confirmado por Jaled 2026-12-01: son renders
 destacado: false
 orden: 5
 portada: { src: "proyectos/huerto-urbano/12-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg", alt: "Render interior con mostrador blanco, expositores de plantas y chapa perforada" }

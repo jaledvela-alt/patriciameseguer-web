@@ -6,7 +6,7 @@ disciplinas: ["Interiorismo"]
 lugar: null  # PENDIENTE
 anio: null  # PENDIENTE
 alcance: null  # PENDIENTE
-estado: pendiente  # PENDIENTE: ¿construido o propuesta?
+estado: propuesta  # Confirmado por Jaled 2026-12-01: son renders
 destacado: true
 orden: 3
 portada: { src: "proyectos/le-plaisir-de-diner/14-asymetrique-diseno-de-interiores-contract-savoir-dinner-1.jpg", alt: "Render del salón de doble altura: mesas de madera y paneles de vidrio azul que evocan un bosque" }
