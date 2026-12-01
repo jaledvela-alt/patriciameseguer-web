@@ -281,7 +281,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .obra:nth-child(1) { --n: 0; } .obra:nth-child(2) { --n: 1; } .obra:nth-child(3) { --n: 2; } .obra:nth-child(4) { --n: 3; }
   .obra__lienzo { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: min(72svh, 44rem);
     border-radius: clamp(1.1rem, 2vw, 1.75rem); background: var(--noche); color: var(--papel); text-decoration: none;
-    box-shadow: 0 -1.5rem 3rem -2rem rgba(20, 2, 4, .5); }
+    box-shadow: 0 -1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 50%, transparent); }
   .obra__lienzo:hover { color: var(--papel); }
   .obra__fondo, .obra__nitida { position: absolute; inset: 0; }
   .obra__fondo { z-index: -3; }
@@ -299,8 +299,8 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .obra__titulo { margin: 0; font: 400 clamp(1.9rem, 1rem + 2.4vw, 3.6rem)/1 var(--titulos); text-transform: uppercase; letter-spacing: -.01em; color: var(--papel); }
   .obra__sub { margin: 1rem 0 0; color: rgba(246, 244, 240, .88); max-width: 26rem; }
   .obra__meta { margin: .5rem 0 0; font-size: var(--t-xs); color: rgba(246, 244, 240, .7); }
-  .obra__ver { display: inline-flex; align-items: center; margin-top: 1.5rem; padding: .6em 1.2em; border-radius: 999px; background: var(--papel); color: var(--tinta); font-weight: 500; font-size: var(--t-s); transition: background-color .25s var(--curva); }
-  .obra__lienzo:hover .obra__ver { background: #fff; }
+  .obra__ver { display: inline-flex; align-items: center; margin-top: 1.5rem; padding: .6em 1.2em; border-radius: 999px; background: var(--coral); color: var(--tinta); font-weight: 500; font-size: var(--t-s); transition: background-color .25s var(--curva); }
+  .obra__lienzo:hover .obra__ver { background: var(--sol); }
   @media (max-width: 47.99rem) {
     .obra { position: relative; top: auto; }
     .obra__lienzo { min-height: 34rem; }
@@ -349,29 +349,29 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
 
   /* Propuesta: Arquitectura emocional */
   .propuesta { position: relative; overflow: hidden; isolation: isolate; background: var(--vino); color: var(--papel); padding-block: var(--ritmo); }
-  .propuesta .antetitulo { color: #d8b9a6; }
-  .propuesta__texto p { color: #e7ddd2; }
-  .propuesta__arco { position: absolute; z-index: -1; border: 1px solid rgba(248, 245, 240, .16); border-radius: 999px 999px 0 0; pointer-events: none; }
+  .propuesta .antetitulo { color: var(--texto-claro); }
+  .propuesta__texto p { color: var(--texto-claro); }
+  .propuesta__arco { position: absolute; z-index: -1; border: 1px solid color-mix(in srgb, var(--papel) 16%, transparent); border-radius: 999px 999px 0 0; pointer-events: none; }
   .propuesta__arco--1 { width: clamp(16rem, 34vw, 32rem); aspect-ratio: 1 / 1.4; right: 6%; top: 12%; }
-  .propuesta::before { content: none; position: absolute; z-index: -1; left: 50%; bottom: -.18em; translate: -50% 0; font: italic 400 clamp(7rem, 26vw, 26rem)/.8 var(--serif); letter-spacing: -.05em; color: rgba(248, 245, 240, .05); white-space: nowrap; pointer-events: none; }
+  .propuesta::before { content: none; position: absolute; z-index: -1; left: 50%; bottom: -.18em; translate: -50% 0; font: italic 400 clamp(7rem, 26vw, 26rem)/.8 var(--serif); letter-spacing: -.05em; color: color-mix(in srgb, var(--papel) 5%, transparent); white-space: nowrap; pointer-events: none; }
   .propuesta__arco--2 { width: clamp(10rem, 20vw, 20rem); aspect-ratio: 1 / 1.4; left: -4%; bottom: -12%; }
   .propuesta__rejilla { display: grid; gap: 2rem; }
   .propuesta__cita { font-family: var(--titulos); font-weight: 400; font-size: clamp(1.7rem, 1rem + 1.9vw, 2.9rem); line-height: 1.08; max-width: 24ch; text-transform: uppercase; }
   /* Arco numerado: tres palabras de Patricia sobre una línea en arco */
   .valores { margin-top: clamp(1rem, 4vw, 3rem); }
-  .valores__ante { margin: 0 0 1.5rem; font-size: var(--t-s); color: #d8b9a6; }
+  .valores__ante { margin: 0 0 1.5rem; font-size: var(--t-s); color: var(--texto-claro); }
   .valores__arco { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-  .valores__punto { display: flex; align-items: baseline; gap: 1rem; padding-block: .75rem; border-top: 1px solid rgba(248, 245, 240, .18); }
-  .valores__num { font-size: var(--t-s); color: #d8b9a6; font-variant-numeric: tabular-nums; }
+  .valores__punto { display: flex; align-items: baseline; gap: 1rem; padding-block: .75rem; border-top: 1px solid color-mix(in srgb, var(--papel) 18%, transparent); }
+  .valores__num { font-size: var(--t-s); color: var(--texto-claro); font-variant-numeric: tabular-nums; }
   .valores__nombre { font: 400 clamp(1.6rem, 1rem + 2vw, 2.6rem)/1 var(--titulos); text-transform: uppercase; color: var(--papel); }
   @media (min-width: 48rem) {
-    .valores__arco { position: relative; display: block; aspect-ratio: 2.4 / 1; margin-inline: 12%; border: 1px solid rgba(248, 245, 240, .28); border-bottom: 0; border-radius: 999px 999px 0 0; }
+    .valores__arco { position: relative; display: block; aspect-ratio: 2.4 / 1; margin-inline: 12%; border: 1px solid color-mix(in srgb, var(--papel) 28%, transparent); border-bottom: 0; border-radius: 999px 999px 0 0; }
     .valores__punto { position: absolute; display: grid; justify-items: center; gap: .6rem; padding: 0; border: 0; translate: -50% -50%; text-align: center; }
-    .valores__punto::before { content: ''; order: -1; width: .85rem; height: .85rem; border-radius: 50%; background: var(--papel); box-shadow: 0 0 0 .45rem var(--vino), 0 0 0 calc(.45rem + 1px) rgba(248, 245, 240, .28); }
+    .valores__punto::before { content: ''; order: -1; width: .85rem; height: .85rem; border-radius: 50%; background: var(--punto, var(--papel)); box-shadow: 0 0 0 .45rem var(--vino), 0 0 0 calc(.45rem + 1px) color-mix(in srgb, var(--papel) 28%, transparent); }
     /* Puntos sobre la semielipse: 30°, 90° y 150° */
-    .valores__punto--1 { left: 6.7%; top: 50%; }
-    .valores__punto--2 { left: 50%; top: 0; }
-    .valores__punto--3 { left: 93.3%; top: 50%; }
+    .valores__punto--1 { left: 6.7%; top: 50%; --punto: var(--coral); }
+    .valores__punto--2 { left: 50%; top: 0; --punto: var(--sol); }
+    .valores__punto--3 { left: 93.3%; top: 50%; --punto: var(--menta); }
   }
   @media (min-width: 64rem) { .valores { grid-column: 1 / span 12; } }
   .propuesta__texto p { max-width: 34rem; }

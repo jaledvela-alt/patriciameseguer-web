@@ -60,7 +60,7 @@ const grupos = (Object.keys(GRUPOS_SERVICIO) as (keyof typeof GRUPOS_SERVICIO)[]
   .servicio a:hover h3 { color: var(--acento); }
   /* Texto en tarjeta blanca montada sobre la foto */
   .servicio__texto { position: relative; margin: -3rem clamp(.75rem, 2vw, 1.25rem) 0; padding: 1.25rem 1.35rem 1.1rem; background: #fff; border-radius: 1rem;
-    box-shadow: 0 1.25rem 2.5rem -1.5rem rgba(43, 5, 8, .35), 0 0 0 1px rgba(70, 8, 13, .05); transition: transform .4s var(--curva); }
+    box-shadow: 0 1.25rem 2.5rem -1.5rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); transition: transform .4s var(--curva); }
   .servicio a:hover .servicio__texto { transform: translateY(-4px); }
   .servicio__num { display: block; font-size: var(--t-xs); color: var(--tinta-2); margin-bottom: .5rem; font-variant-numeric: tabular-nums; }
   .servicio__texto p { margin: .6rem 0 .5rem; color: var(--tinta-2); font-size: var(--t-s); }

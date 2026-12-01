@@ -139,7 +139,7 @@ const datos: [string, string | null][] = [
 
   .ficha__cuerpo { display: grid; gap: 2.5rem; padding-block: clamp(3rem, 7vw, 6rem); }
   /* Datos en tarjeta blanca */
-  .ficha__datos { background: #fff; border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 1.5rem 3rem -2rem rgba(43, 5, 8, .35), 0 0 0 1px rgba(70, 8, 13, .05); }
+  .ficha__datos { background: #fff; border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); }
   .ficha__datos dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.25rem 1.5rem; }
   .ficha__datos dt { font-size: var(--t-s); letter-spacing: .01em; color: var(--tinta-2); margin-bottom: .2rem; }
   .ficha__datos dd { margin: 0; font-size: var(--t-s); }
@@ -182,7 +182,7 @@ const datos: [string, string | null][] = [
   /* Anterior y siguiente: tarjetas con la flecha en un círculo */
   .contiguos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 2vw, 1.5rem); padding-block: clamp(2.5rem, 5vw, 4rem); }
   .contiguos a { text-decoration: none; display: flex; align-items: center; gap: 1rem; padding: clamp(1rem, 2.5vw, 1.75rem); background: #fff; border-radius: 1.25rem;
-    box-shadow: 0 1.25rem 2.5rem -1.75rem rgba(43, 5, 8, .35), 0 0 0 1px rgba(70, 8, 13, .05); transition: transform .35s var(--curva); }
+    box-shadow: 0 1.25rem 2.5rem -1.75rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); transition: transform .35s var(--curva); }
   .contiguos a:hover { transform: translateY(-3px); color: var(--tinta); }
   .contiguos a > span:not(.contiguos__flecha) { display: grid; gap: .25rem; flex: 1; }
   .contiguos a[rel='next'] { text-align: right; }
