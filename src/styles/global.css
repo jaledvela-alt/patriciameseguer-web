@@ -197,3 +197,7 @@ ul, ol { padding-left: 1.1em; }
 
 /* Sobre las bandas de cobalto, la cola de la frase va en amarillo sol */
 .propuesta .tenue, .cita .tenue { opacity: 1; color: var(--sol); }
+
+@media (max-width: 47.99rem) {
+  .vidrio-acanalado { -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
+}

@@ -39,7 +39,7 @@ const { imagen, alt = '', titulo, tenue, entradilla, migas, frances = false, pie
   .cabpag { padding: .5rem clamp(.5rem, 1.2vw, 1rem) 0; }
   .cabpag__lienzo { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end;
     min-height: min(78svh, 52rem); border-radius: clamp(1.1rem, 2vw, 1.75rem); background: var(--noche); color: var(--papel); }
-  .cabpag--bajo .cabpag__lienzo { min-height: min(62svh, 40rem); }
+  .cabpag--bajo .cabpag__lienzo { min-height: min(46svh, 32rem); }
   .cabpag__imagen { position: absolute; inset: 0; z-index: -2; }
   .cabpag__imagen :global(picture), .cabpag__imagen :global(img), .cabpag__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; }
   .cabpag__vidrio { position: absolute; inset: 0; z-index: -1; clip-path: inset(0 44% 0 0); }
@@ -64,7 +64,7 @@ const { imagen, alt = '', titulo, tenue, entradilla, migas, frances = false, pie
   @media (prefers-reduced-motion: no-preference) {
     .cabpag__vidrio { animation: cabpag-telon 1.4s .05s cubic-bezier(.7, 0, .2, 1) both; }
     .cabpag__imagen :global(img) { animation: cabpag-asentar 2s cubic-bezier(.16, 1, .3, 1) both; }
-    .cabpag__texto { animation: cabpag-texto 1s .7s cubic-bezier(.16, 1, .3, 1) both; }
+    .cabpag__texto { animation: cabpag-texto .65s .2s cubic-bezier(.16, 1, .3, 1) both; }
     @keyframes cabpag-telon { from { clip-path: inset(0 0 0 0); } }
     @keyframes cabpag-asentar { from { scale: 1.1; } }
     @keyframes cabpag-texto { from { opacity: 0; transform: translateY(1.5rem); } }

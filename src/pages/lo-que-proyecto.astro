@@ -8,7 +8,7 @@ import { PROYECTOS_INTRO } from '../data/sitio';
 import { migas } from '../lib/jsonld';
 
 const todos = await proyectos();
-const portada = todos.find((p) => p.id === 'cubes-marins') ?? todos[0];
+const portada = todos.find((p) => p.id === 'le-grand-bleu') ?? todos[0];
 // Solo se muestran como filtro las disciplinas que tienen proyectos.
 const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.includes(d))).map((d) => ({
   nombre: d,
