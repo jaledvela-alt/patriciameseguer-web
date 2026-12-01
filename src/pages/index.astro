@@ -176,7 +176,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
 </Base>
 
 <script>
-  // Portada: cambia de obra al terminar la barra, al pulsar un paso; se pausa con el ratón o el foco encima.
+  // Portada: cambia de obra al terminar la barra o al pulsar un paso; solo se pausa con el foco del teclado dentro.
   const lienzo = document.querySelector<HTMLElement>('.portada__lienzo');
   if (lienzo) {
     const pasos = [...lienzo.querySelectorAll<HTMLButtonElement>('.portada__paso')];
@@ -191,8 +191,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
       b.querySelector('.portada__barra > span')?.addEventListener('animationend', () => ir((i + 1) % pasos.length));
     });
     const parar = (v: boolean) => lienzo.classList.toggle('parado', v);
-    lienzo.addEventListener('pointerenter', () => parar(true));
-    lienzo.addEventListener('pointerleave', () => { parar(false); lienzo.style.setProperty('--mx', '0'); lienzo.style.setProperty('--my', '0'); });
+    lienzo.addEventListener('pointerleave', () => { lienzo.style.setProperty('--mx', '0'); lienzo.style.setProperty('--my', '0'); });
     lienzo.addEventListener('focusin', () => parar(true));
     lienzo.addEventListener('focusout', () => parar(false));
     // Ligera profundidad al mover el ratón: el fondo y la ventana se desplazan en sentidos opuestos
@@ -241,7 +240,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .portada__vidrio { position: absolute; inset: 0; z-index: -2; }
   .portada__ventana { z-index: -1; clip-path: var(--arco); transition: clip-path .9s cubic-bezier(.7, 0, .2, 1); }
   .portada__ventana:focus-visible { outline: 2px solid var(--papel); outline-offset: -6px; }
-  .portada__diapo { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--curva); }
+  .portada__diapo { position: absolute; inset: 0; opacity: 0; transition: opacity .8s var(--curva); }
   .portada__diapo.activa { opacity: 1; }
   .portada__diapo :global(picture), .portada__diapo :global(img), .portada__diapo :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; }
   .portada__ventana .portada__diapo :global(img) { transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -10px)) scale(1.04); transition: transform .8s var(--curva); }
@@ -324,7 +323,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
     .portada__resumen { animation-delay: .95s; }
     .portada__acciones { animation-delay: 1.1s; }
     .portada__pasos { animation-delay: 1.3s; }
-    .portada__paso.activa .portada__barra > span { animation: progreso 6.5s linear both; }
+    .portada__paso.activa .portada__barra > span { animation: progreso 4s linear both; }
     .portada__lienzo.parado .portada__paso.activa .portada__barra > span { animation-play-state: paused; }
     @keyframes abrir-arco { from { clip-path: var(--arco-cerrado); } }
     @keyframes progreso { from { transform: scaleX(0); } }
