@@ -1,0 +1,451 @@
+{
+ "base": "https://www.patriciameseguer.es/wp-content/uploads/",
+ "imagenes": [
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/01-asymetrique-escenografia-mondsse-interior-teatro.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/01-asymetrique-escenografia-mondsse-interior-teatro.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/19-asymetrique-escenografia-monde-escena.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/19-asymetrique-escenografia-monde-escena.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/16-asymetrique-escenografia-monde-escena.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/16-asymetrique-escenografia-monde-escena.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/15-asymetrique-escenografia-monde-escena.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/15-asymetrique-escenografia-monde-escena.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/14-asymetrique-escenografia-monde-escena.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/14-asymetrique-escenografia-monde-escena.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/13-asymetrique-escenografia-monde-escena.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/13-asymetrique-escenografia-monde-escena.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/17-asymetrique-escenografia-monde-escena.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/17-asymetrique-escenografia-monde-escena.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/21-asymetrique-escenografia-monde-escena.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/21-asymetrique-escenografia-monde-escena.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/23-asymetrique-escena-monde.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/23-asymetrique-escena-monde.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/02-asymetrique-escenografia-monde-tabla-escenografia-01.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/02-asymetrique-escenografia-monde-tabla-escenografia-01.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/02-asymetrique-escenografia-monde-tabla-escenografia-02.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/02-asymetrique-escenografia-monde-tabla-escenografia-02.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/02-asymetrique-escenografia-monde-tabla-escenografia-03.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/02-asymetrique-escenografia-monde-tabla-escenografia-03.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/03-asymetrique-escenografia-monde-diagrama-tension.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/03-asymetrique-escenografia-monde-diagrama-tension.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/04-asymetrique-escenografia-monde-boceto.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/04-asymetrique-escenografia-monde-boceto.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/05-asymetrique-escenografia-monde-boceto.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/05-asymetrique-escenografia-monde-boceto.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/08-asymetrique-escenografia-monde-planta.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/08-asymetrique-escenografia-monde-planta.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/09-asymetrique-escenografia-monde-alzado.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/09-asymetrique-escenografia-monde-alzado.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/10-asymetrique-escenografia-monde-seccion-a-a.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/10-asymetrique-escenografia-monde-seccion-a-a.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/11-asymetrique-escenografia-monde-seccion-a-adetallada.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/11-asymetrique-escenografia-monde-seccion-a-adetallada.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/12-asymetrique-escenografia-monde-seccion-b-b.jpg",
+   "dest": "src/assets/proyectos/juste-la-fin-du-monde/12-asymetrique-escenografia-monde-seccion-b-b.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/01-asymetrique-diseno-interiores-housing-vivienda-familia.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/01-asymetrique-diseno-interiores-housing-vivienda-familia.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/17-asymetrique-diseno-interiores-housing-exterior-1.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/17-asymetrique-diseno-interiores-housing-exterior-1.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/15-asymetrique-diseno-interiores-housing-altillo.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/15-asymetrique-diseno-interiores-housing-altillo.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/14-asymetrique-diseno-interiores-housing.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/14-asymetrique-diseno-interiores-housing.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/16-asymetrique-diseno-interiores-housing-exterior-1.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/16-asymetrique-diseno-interiores-housing-exterior-1.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/03-asymetrique-diseno-interiores-housing-vivienda-familia.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/03-asymetrique-diseno-interiores-housing-vivienda-familia.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/05-asymetrique-diseno-interiores-housing-vivienda-plano-estado-actual.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/05-asymetrique-diseno-interiores-housing-vivienda-plano-estado-actual.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/06-asymetrique-diseno-interiores-housing-vivienda-programa-de-necesidades-planta-baja.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/06-asymetrique-diseno-interiores-housing-vivienda-programa-de-necesidades-planta-baja.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/07-asymetrique-diseno-interiores-housing-vivienda-programa-de-necesidades-planta-primera.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/07-asymetrique-diseno-interiores-housing-vivienda-programa-de-necesidades-planta-primera.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/08-asymetrique-diseno-interiores-housing-vivienda-programa-de-necesidades-altillo.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/08-asymetrique-diseno-interiores-housing-vivienda-programa-de-necesidades-altillo.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/09-asymetrique-diseno-interiores-housing-vivienda-distribucion-planta-baja.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/09-asymetrique-diseno-interiores-housing-vivienda-distribucion-planta-baja.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/10-asymetrique-diseno-interiores-housing-vivienda-distribucion-planta-primera.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/10-asymetrique-diseno-interiores-housing-vivienda-distribucion-planta-primera.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/11-asymetrique-diseno-interiores-housing-altillo-distribucion.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/11-asymetrique-diseno-interiores-housing-altillo-distribucion.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/12-asymetrique-diseno-interiores-housing-vivienda-seccion.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/12-asymetrique-diseno-interiores-housing-vivienda-seccion.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/13-asymetrique-diseno-interiores-housing-vivienda.jpg",
+   "dest": "src/assets/proyectos/vivienda-unifamiliar/13-asymetrique-diseno-interiores-housing-vivienda.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/15-asymetrique-rehabilitacion-cubes-exterior-sauna.jpg",
+   "dest": "src/assets/proyectos/cubes-marins/15-asymetrique-rehabilitacion-cubes-exterior-sauna.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/03-asymetrique-rehabilitacion-cubes-foto.jpg",
+   "dest": "src/assets/proyectos/cubes-marins/03-asymetrique-rehabilitacion-cubes-foto.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/02-asymetrique-rehabilitacion-cubes-foto.jpg",
+   "dest": "src/assets/proyectos/cubes-marins/02-asymetrique-rehabilitacion-cubes-foto.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/14-asymetrique-rehabilitacion-cubes-exterior-vestidor.jpg",
+   "dest": "src/assets/proyectos/cubes-marins/14-asymetrique-rehabilitacion-cubes-exterior-vestidor.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/13-asymetrique-rehabiliacion-cubes-exterior-vestidor.jpg",
+   "dest": "src/assets/proyectos/cubes-marins/13-asymetrique-rehabiliacion-cubes-exterior-vestidor.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/09-asymetrique-rehabilitacion-cubes-plano-planta-y-distribucion.jpg",
+   "dest": "src/assets/proyectos/cubes-marins/09-asymetrique-rehabilitacion-cubes-plano-planta-y-distribucion.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/10-asymetrique-rehabilitacion-cubes-estructura-modulos.jpg",
+   "dest": "src/assets/proyectos/cubes-marins/10-asymetrique-rehabilitacion-cubes-estructura-modulos.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/11-asymetrique-rehabilitacion-cubes-organizacion-modulos.jpg",
+   "dest": "src/assets/proyectos/cubes-marins/11-asymetrique-rehabilitacion-cubes-organizacion-modulos.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/12-asymetrique-rehabilitacion-cubes-alzado-derecho.jpg",
+   "dest": "src/assets/proyectos/cubes-marins/12-asymetrique-rehabilitacion-cubes-alzado-derecho.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/06-asymetrique-rehabilitacion-cubes-plano-de-planta.jpg",
+   "dest": "src/assets/proyectos/cubes-marins/06-asymetrique-rehabilitacion-cubes-plano-de-planta.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/07-asymetrique-rehabilitacion-cubes-esquema-persistencia-y-derribos.jpg",
+   "dest": "src/assets/proyectos/cubes-marins/07-asymetrique-rehabilitacion-cubes-esquema-persistencia-y-derribos.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/08-asymetrique-rehabilitacion-cubes-zonificacion.jpg",
+   "dest": "src/assets/proyectos/cubes-marins/08-asymetrique-rehabilitacion-cubes-zonificacion.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/14-asymetrique-diseno-de-interiores-contract-savoir-dinner.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/14-asymetrique-diseno-de-interiores-contract-savoir-dinner.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/16-asymetrique-diseno-de-interiores-contract-savoir-dinner.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/16-asymetrique-diseno-de-interiores-contract-savoir-dinner.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/15-asymetrique-diseno-de-interiores-conttract-savoir-dinner.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/15-asymetrique-diseno-de-interiores-conttract-savoir-dinner.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/04-asymetrique-diseno-de-interiores-contract-savoir-dinner.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/04-asymetrique-diseno-de-interiores-contract-savoir-dinner.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/14-asymetrique-diseno-de-interiores-contract-savoir-dinner-1.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/14-asymetrique-diseno-de-interiores-contract-savoir-dinner-1.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/03-asymetrique-diseno-de-interiores-contract-savoir-dinner.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/03-asymetrique-diseno-de-interiores-contract-savoir-dinner.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/12-asymetrique-diseno-de-ointeriores-contract-savoir-dinner.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/12-asymetrique-diseno-de-ointeriores-contract-savoir-dinner.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/13-asymetrique-diseno-de-interiores-contract-savoir-dinner.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/13-asymetrique-diseno-de-interiores-contract-savoir-dinner.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/02-asymetrique-diseno-de-interiores-contract-savoir-dinner.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/02-asymetrique-diseno-de-interiores-contract-savoir-dinner.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/11-asymetrique-diseno-de-interiores-contract-seccion-c-c.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/11-asymetrique-diseno-de-interiores-contract-seccion-c-c.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/10-asymetrique-diseno-de-interiores-contract-seccion-b-b.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/10-asymetrique-diseno-de-interiores-contract-seccion-b-b.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/09-asymetrique-diseno-de-interiores-contract-seccion-a-a.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/09-asymetrique-diseno-de-interiores-contract-seccion-a-a.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/08-asymetrique-diseno-de-interiores-contract-alzado-fachada-oeste.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/08-asymetrique-diseno-de-interiores-contract-alzado-fachada-oeste.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/07-asymetrique-diseno-de-interiores-contract-alzado-fachada-este.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/07-asymetrique-diseno-de-interiores-contract-alzado-fachada-este.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/05-asymetrique-diseno-de-interiores-contract-planta-baja.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/05-asymetrique-diseno-de-interiores-contract-planta-baja.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/06-asymetrique-diseno-de-interiores-contract-primera-planta.jpg",
+   "dest": "src/assets/proyectos/le-plaisir-de-diner/06-asymetrique-diseno-de-interiores-contract-primera-planta.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/12-asymetrique-diseno-de-interioxxres-espacio-comercial-huerto.jpg",
+   "dest": "src/assets/proyectos/huerto-urbano/12-asymetrique-diseno-de-interioxxres-espacio-comercial-huerto.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/12-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg",
+   "dest": "src/assets/proyectos/huerto-urbano/12-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/11-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg",
+   "dest": "src/assets/proyectos/huerto-urbano/11-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/09-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg",
+   "dest": "src/assets/proyectos/huerto-urbano/09-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/08-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg",
+   "dest": "src/assets/proyectos/huerto-urbano/08-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/07-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg",
+   "dest": "src/assets/proyectos/huerto-urbano/07-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/01-asymetrique-diseno-de-interiores-espacio-comercial-huerto-bocetos-idea.jpg",
+   "dest": "src/assets/proyectos/huerto-urbano/01-asymetrique-diseno-de-interiores-espacio-comercial-huerto-bocetos-idea.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/02-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg",
+   "dest": "src/assets/proyectos/huerto-urbano/02-asymetrique-diseno-de-interiores-espacio-comercial-huerto.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/03-asymetrique-diseno-de-interiores-espacio-comercial-huerto-zonificacion.jpg",
+   "dest": "src/assets/proyectos/huerto-urbano/03-asymetrique-diseno-de-interiores-espacio-comercial-huerto-zonificacion.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/04-asymetrique-diseno-de-interiores-espacio-comercial-huerto-seccion-transversal.jpg",
+   "dest": "src/assets/proyectos/huerto-urbano/04-asymetrique-diseno-de-interiores-espacio-comercial-huerto-seccion-transversal.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/05-asymetrique-diseno-de-interiores-espacio-comercial-huerto-seccion-transversal.jpg",
+   "dest": "src/assets/proyectos/huerto-urbano/05-asymetrique-diseno-de-interiores-espacio-comercial-huerto-seccion-transversal.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/06-asymetrique-diseno-de-interiores-espacio-comercial-huerto-seccion-longitudinal.jpg",
+   "dest": "src/assets/proyectos/huerto-urbano/06-asymetrique-diseno-de-interiores-espacio-comercial-huerto-seccion-longitudinal.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/01-asymetrique-diseno-efimero-stand-comercial-laberinto.jpg",
+   "dest": "src/assets/proyectos/laberinto/01-asymetrique-diseno-efimero-stand-comercial-laberinto.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/08-asymetrique-diseno-efimero-stand-comercial-exterior.jpg",
+   "dest": "src/assets/proyectos/laberinto/08-asymetrique-diseno-efimero-stand-comercial-exterior.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/07-asymetrique-diseno-efimero-stand-comercial-maqueta.jpg",
+   "dest": "src/assets/proyectos/laberinto/07-asymetrique-diseno-efimero-stand-comercial-maqueta.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/02-asymetrique-diseno-efimero-stand-comercial-laberinto-planta.jpg",
+   "dest": "src/assets/proyectos/laberinto/02-asymetrique-diseno-efimero-stand-comercial-laberinto-planta.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/03-asymetrique-diseno-efimero-stand-comercial-laberinto-circulacion.jpg",
+   "dest": "src/assets/proyectos/laberinto/03-asymetrique-diseno-efimero-stand-comercial-laberinto-circulacion.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/04-asymetrique-diseno-efimero-stand-comercial-plano-de-materiales.jpg",
+   "dest": "src/assets/proyectos/laberinto/04-asymetrique-diseno-efimero-stand-comercial-plano-de-materiales.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/05-asymetrique-diseno-efimero-stand-comercial-axonometria.jpg",
+   "dest": "src/assets/proyectos/laberinto/05-asymetrique-diseno-efimero-stand-comercial-axonometria.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/06-asymetrique-diseno-efimero-stand-comercial-laberinto-detalle-constructivo.jpg",
+   "dest": "src/assets/proyectos/laberinto/06-asymetrique-diseno-efimero-stand-comercial-laberinto-detalle-constructivo.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/15-asymetrique-diseno-efimero-pabellon-bleu-vista-exterior.jpg",
+   "dest": "src/assets/proyectos/le-grand-bleu/15-asymetrique-diseno-efimero-pabellon-bleu-vista-exterior.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/14-asymetrique-diseno-efimero-pabellon-bleu-vista-exterior.jpg",
+   "dest": "src/assets/proyectos/le-grand-bleu/14-asymetrique-diseno-efimero-pabellon-bleu-vista-exterior.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/13-asymetrique-diseno-efimero-pabellon-bleu-vista-exterior.jpg",
+   "dest": "src/assets/proyectos/le-grand-bleu/13-asymetrique-diseno-efimero-pabellon-bleu-vista-exterior.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/12-asymetrique-diseno-efimero-pabellon-bleu-vista-aerea.jpg",
+   "dest": "src/assets/proyectos/le-grand-bleu/12-asymetrique-diseno-efimero-pabellon-bleu-vista-aerea.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/04-asymetrique-diseno-efimero-pabellon-bleu-planta-actual.jpg",
+   "dest": "src/assets/proyectos/le-grand-bleu/04-asymetrique-diseno-efimero-pabellon-bleu-planta-actual.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/05-asymetrique-diseno-efimero-pabellon-bleu-planta-cubierta.jpg",
+   "dest": "src/assets/proyectos/le-grand-bleu/05-asymetrique-diseno-efimero-pabellon-bleu-planta-cubierta.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/06-asymetrique-diseno-efimero-pabellon-bleu-planta-seccionada.jpg",
+   "dest": "src/assets/proyectos/le-grand-bleu/06-asymetrique-diseno-efimero-pabellon-bleu-planta-seccionada.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/07-asymetrique-diseno-efimero-pabellon-bleu-alzado-general.jpg",
+   "dest": "src/assets/proyectos/le-grand-bleu/07-asymetrique-diseno-efimero-pabellon-bleu-alzado-general.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/08-asymetrique-diseno-efimero-pabellon-bleu-axonometria.jpg",
+   "dest": "src/assets/proyectos/le-grand-bleu/08-asymetrique-diseno-efimero-pabellon-bleu-axonometria.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/09-asymetrique-diseno-efimero-pabellon-bleu-axonometria-red.jpg",
+   "dest": "src/assets/proyectos/le-grand-bleu/09-asymetrique-diseno-efimero-pabellon-bleu-axonometria-red.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/10-asymetrique-diseno-efimero-pabellon-bleu-axonometria-red.jpg",
+   "dest": "src/assets/proyectos/le-grand-bleu/10-asymetrique-diseno-efimero-pabellon-bleu-axonometria-red.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/06-asymetrique-retail-escaparatismo.jpg",
+   "dest": "src/assets/proyectos/retail/06-asymetrique-retail-escaparatismo.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/05-asymetrique-retail-escaparatismo.jpg",
+   "dest": "src/assets/proyectos/retail/05-asymetrique-retail-escaparatismo.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/06-asymetrique-retail-escaparatismo-1.jpg",
+   "dest": "src/assets/proyectos/retail/06-asymetrique-retail-escaparatismo-1.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/03-asymetrique-retail-escaparatismo-ejecutado-interior.jpg",
+   "dest": "src/assets/proyectos/retail/03-asymetrique-retail-escaparatismo-ejecutado-interior.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/02-asymetrique-retail-escaparatismo-ejecutado.jpg",
+   "dest": "src/assets/proyectos/retail/02-asymetrique-retail-escaparatismo-ejecutado.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/01-asymetrique-retail-escaparatismo-estado-original.jpg",
+   "dest": "src/assets/proyectos/retail/01-asymetrique-retail-escaparatismo-estado-original.jpg"
+  }
+ ],
+ "otras": [
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/Patricia-Meseguer-logo.png",
+   "dest": "src/assets/marca/logo-patricia-meseguer.png"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/cropped-Patricia-Meseguer-logo-270x270.png",
+   "dest": "public/favicon.png"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/04/imagenhome.jpg",
+   "dest": "src/assets/paginas/retrato-inicio.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/04/loquesoy.jpg",
+   "dest": "src/assets/paginas/retrato-lo-que-soy.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/iNTERIORISMO.jpg",
+   "dest": "src/assets/servicios/interiorismo.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/asimetrique-rehabilitacion.jpg",
+   "dest": "src/assets/servicios/rehabilitacion.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/asimetrique-retail-escaparatismo2.jpg",
+   "dest": "src/assets/servicios/retail.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/asimetrique-efimero.jpg",
+   "dest": "src/assets/servicios/diseno-efimero.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/mUSEOGRAFIA2.jpg",
+   "dest": "src/assets/servicios/museografia.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/asimetrique01.jpg",
+   "dest": "src/assets/servicios/diseno-de-escenografia.jpg"
+  },
+  {
+   "url": "https://www.patriciameseguer.es/wp-content/uploads/2024/03/Untitled-1.jpg",
+   "dest": "src/assets/servicios/direccion-de-arte.jpg"
+  }
+ ]
+}

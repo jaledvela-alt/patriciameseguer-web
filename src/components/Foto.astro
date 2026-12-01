@@ -1,0 +1,36 @@
+---
+import { Picture } from 'astro:assets';
+import { cargarImagen } from '../lib/imagenes';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes?: string;
+  anchos?: number[];
+  prioridad?: boolean;
+  proporcion?: string; // solo para el hueco pendiente, p. ej. "4 / 3"
+  class?: string;
+}
+const { src, alt, sizes = '100vw', anchos = [480, 800, 1200, 1600, 2200], prioridad = false, proporcion = '3 / 2', class: clase } = Astro.props;
+const img = await cargarImagen(src);
+const widths = img ? anchos.filter((w) => w <= img.width).concat(img.width < Math.max(...anchos) ? [img.width] : []) : [];
+---
+{img ? (
+  <Picture
+    src={img}
+    alt={alt}
+    widths={[...new Set(widths)]}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    fallbackFormat="jpg"
+    quality={78}
+    loading={prioridad ? 'eager' : 'lazy'}
+    fetchpriority={prioridad ? 'high' : 'auto'}
+    decoding={prioridad ? 'sync' : 'async'}
+    class={clase}
+  />
+) : (
+  <div class:list={['foto-pendiente', clase]} role="img" aria-label={alt} style={`aspect-ratio:${proporcion}`}>
+    <span>{alt}<br />· imagen pendiente ·</span>
+  </div>
+)}

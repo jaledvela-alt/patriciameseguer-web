@@ -1,0 +1,80 @@
+---
+import '@fontsource/montserrat/300.css';
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/500.css';
+import '@fontsource/cormorant-garamond/300.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/300-italic.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import Llamada from '../components/Llamada.astro';
+import Cookies from '../components/Cookies.astro';
+import { SITIO } from '../data/sitio';
+import { cargarImagen } from '../lib/imagenes';
+
+interface Props {
+  titulo: string;           // <title>; se añade « · Patricia Meseguer» salvo en Inicio
+  descripcion: string;
+  imagen?: string;          // ruta en src/assets para og:image
+  tipoOg?: 'website' | 'article';
+  jsonld?: Record<string, unknown>[];
+  sinLlamada?: boolean;
+  noindex?: boolean;
+}
+const { titulo, descripcion, imagen, tipoOg = 'website', jsonld = [], sinLlamada = false, noindex = false } = Astro.props;
+const tituloCompleto = Astro.url.pathname === '/' ? titulo : `${titulo} · ${SITIO.nombre}`;
+const canonica = new URL(Astro.url.pathname, SITIO.url).href;
+
+let ogImagen: string | undefined;
+const fuenteOg = await cargarImagen(imagen ?? 'proyectos/juste-la-fin-du-monde/21-asymetrique-escenografia-monde-escena.jpg');
+if (fuenteOg) {
+  const og = await getImage({ src: fuenteOg, width: 1200, format: 'jpg', quality: 80 });
+  ogImagen = new URL(og.src, SITIO.url).href;
+}
+const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content={tipoOg} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={SITIO.nombre} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    {ogImagen && <meta property="og:image" content={ogImagen} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f8f5f0" />
+    {jsonld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Cabecera />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    {!sinLlamada && <Llamada />}
+    <Pie />
+    {gaId && <Cookies gaId={gaId} />}
+    <script>
+      // Aparición suave al entrar en pantalla (se desactiva con prefers-reduced-motion vía CSS).
+      const io = new IntersectionObserver((entradas) => {
+        for (const e of entradas) if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.revelar').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

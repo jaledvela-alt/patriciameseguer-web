@@ -1,0 +1,183 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import TarjetaProyecto from '../components/TarjetaProyecto.astro';
+import { proyectos, servicios, urlProyecto, urlServicio, tituloFrances } from '../lib/contenido';
+import { CONTACTO, GRUPOS_SERVICIO, INICIO, SITIO, SOBRE_MI } from '../data/sitio';
+import { negocioLocal } from '../lib/jsonld';
+
+const todos = await proyectos();
+// Proyecto de la primera pantalla. Se cambia aquí.
+const heroe = todos.find((p) => p.id === 'juste-la-fin-du-monde')!;
+const destacados = todos.filter((p) => p.data.destacado).slice(0, 4);
+const lista = await servicios();
+const grupos = (Object.keys(GRUPOS_SERVICIO) as (keyof typeof GRUPOS_SERVICIO)[]).map((g) => ({
+  nombre: GRUPOS_SERVICIO[g],
+  servicios: lista.filter((s) => s.data.grupo === g),
+}));
+const frances = tituloFrances(heroe);
+---
+<Base
+  titulo="Patricia Meseguer · Interiorista y diseñadora de espacios en Murcia"
+  descripcion="Interiorista y diseñadora de espacios en Murcia. Viviendas, comercios, restaurantes, escaparates, diseño efímero, museografía y escenografía con arquitectura emocional."
+  imagen={heroe.data.portada.src}
+  jsonld={[negocioLocal()]}
+>
+  <section class="portada contenedor" aria-labelledby="titulo-portada">
+    <div class="portada__texto">
+      <h1 id="titulo-portada" class="portada__titulo">
+        <span class="portada__nombre">Patricia Meseguer</span>
+        <span class="display">Interiorista y diseñadora de espacios en Murcia</span>
+      </h1>
+      <p class="portada__resumen">Interiorismo, rehabilitación, retail, diseño efímero, museografía, escenografía y dirección de arte.</p>
+      <p class="portada__acciones">
+        <a class="boton" href="/contacto/">Cuéntame tu proyecto</a>
+        <a class="enlace-flecha" href="/lo-que-proyecto/">Ver proyectos</a>
+      </p>
+    </div>
+    <figure class="portada__obra luz">
+      <a href={urlProyecto(heroe)} class="portada__imagen" aria-label={`Ver el proyecto ${heroe.data.titulo}`}>
+        <Foto src={heroe.data.portada.src} alt={heroe.data.portada.alt} prioridad sizes="(min-width: 64rem) 62vw, 100vw" proporcion="4 / 3" />
+      </a>
+      <figcaption>
+        <a href={urlProyecto(heroe)}><span class:list={[{ frances }]} lang={frances ? 'fr' : undefined}>{heroe.data.titulo}</span></a>
+        <span class="secundario">{heroe.data.subtitulo}</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="seccion contenedor" aria-labelledby="titulo-destacados">
+    <div class="cabeza-seccion">
+      <h2 id="titulo-destacados" class="titulo-2">Proyectos</h2>
+      <a class="enlace-flecha" href="/lo-que-proyecto/">Todos los proyectos</a>
+    </div>
+    <div class="destacados">
+      {destacados.map((p, i) => (
+        <TarjetaProyecto
+          proyecto={p}
+          class={`destacado destacado--${i + 1}`}
+          proporcion={i % 3 === 0 ? '4 / 3' : '4 / 5'}
+          sizes={i % 3 === 0 ? '(min-width: 64rem) 56vw, 100vw' : '(min-width: 64rem) 36vw, 100vw'}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="propuesta" aria-labelledby="titulo-propuesta">
+    <div class="contenedor propuesta__rejilla">
+      <p class="antetitulo propuesta__ante">{SITIO.lema}</p>
+      <h2 id="titulo-propuesta" class="propuesta__cita revelar">{SOBRE_MI.cita}</h2>
+      <div class="propuesta__texto revelar">
+        <p>{INICIO.parrafos[0]}</p>
+        <p>{INICIO.parrafos[2]}</p>
+        <p>{INICIO.parrafos[3]}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion contenedor" aria-labelledby="titulo-servicios">
+    <div class="cabeza-seccion">
+      <h2 id="titulo-servicios" class="titulo-2">Servicios</h2>
+      <a class="enlace-flecha" href="/servicios/">Cómo trabajo</a>
+    </div>
+    <div class="servicios">
+      {grupos.map((g) => (
+        <div class="servicios__grupo revelar">
+          <h3 class="antetitulo">{g.nombre}</h3>
+          <ul>
+            {g.servicios.map((s) => (
+              <li><a href={urlServicio(s)}><span>{s.data.titulo}</span><span aria-hidden="true">→</span></a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="seccion contenedor sobre" aria-labelledby="titulo-sobre">
+    <div class="sobre__retrato revelar">
+      <Foto src="paginas/retrato-inicio.jpg" alt="Retrato de Patricia Meseguer" sizes="(min-width: 64rem) 34vw, 100vw" proporcion="4 / 5" anchos={[480, 800, 1200]} />
+    </div>
+    <div class="sobre__texto revelar">
+      <p class="antetitulo">Sobre mí</p>
+      <h2 id="titulo-sobre" class="titulo-2">Hola, soy Patricia</h2>
+      <p class="entradilla">Nací en París, de padres españoles. Me formé en piano y ballet, Historia del Arte, museología y diseño de interiores.</p>
+      <p>{SOBRE_MI.parrafos[3]} Trabajo desde {CONTACTO.direccion.ciudad} con una red de profesionales y proveedores de confianza.</p>
+      <a class="enlace-flecha" href="/lo-que-soy/">Conóceme</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Primera pantalla: texto breve y la obra a gran tamaño */
+  .portada { display: grid; gap: 2rem; padding-top: clamp(1.5rem, 4vw, 3.5rem); padding-bottom: var(--ritmo); }
+  .portada__titulo { display: grid; gap: .9rem; }
+  .portada__nombre { font: 500 var(--t-s)/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; order: -1; }
+  .portada__titulo .display { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 5.25rem); line-height: 1.02; }
+  .portada__resumen { margin: 1.5rem 0 0; color: var(--tinta-2); max-width: 30rem; }
+  .portada__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin: 2rem 0 0; }
+  .portada__obra { margin: 0; }
+  .portada__imagen { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--papel-2); }
+  .portada__imagen :global(picture), .portada__imagen :global(img), .portada__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; }
+  .portada__obra figcaption { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; justify-content: space-between; padding-top: .9rem; font-size: var(--t-s); }
+  .portada__obra figcaption a { font-family: var(--serif); font-size: 1.35rem; text-decoration: none; }
+  .frances { font-style: italic; }
+
+  @media (max-width: 47.99rem) {
+    /* En móvil la obra va justo después del titular */
+    .portada { gap: 1.25rem; }
+    .portada__texto { display: contents; }
+    .portada__titulo { order: 1; }
+    .portada__obra { order: 2; margin-inline: calc(var(--margen) * -1); }
+    .portada__obra figcaption { padding-inline: var(--margen); }
+    .portada__resumen { order: 3; margin: .5rem 0 0; }
+    .portada__acciones { order: 4; margin: 0; }
+  }
+  @media (min-width: 64rem) {
+    .portada { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 5rem); align-items: end; min-height: calc(100svh - 4.5rem); padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+    .portada__texto { padding-bottom: 3.5rem; }
+    .portada__imagen { aspect-ratio: auto; height: min(76svh, 54rem); }
+  }
+
+  .cabeza-seccion { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 4rem); padding-top: 1.25rem; border-top: 1px solid var(--linea); }
+
+  /* Destacados: retícula asimétrica */
+  .destacados { display: grid; gap: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem); }
+  @media (min-width: 48rem) {
+    .destacados { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .destacados :global(.destacado--1) { grid-column: 1 / span 7; }
+    .destacados :global(.destacado--2) { grid-column: 9 / span 4; margin-top: clamp(4rem, 12vw, 12rem); }
+    .destacados :global(.destacado--3) { grid-column: 2 / span 4; }
+    .destacados :global(.destacado--4) { grid-column: 7 / span 6; margin-top: clamp(-6rem, -6vw, -2rem); }
+  }
+
+  /* Propuesta: Arquitectura emocional */
+  .propuesta { background: var(--papel-2); padding-block: var(--ritmo); margin-bottom: var(--ritmo); }
+  .propuesta__rejilla { display: grid; gap: 2rem; }
+  .propuesta__cita { font-family: var(--serif); font-weight: 300; font-size: var(--t-2xl); line-height: 1.1; max-width: 22ch; }
+  .propuesta__texto p { max-width: 34rem; }
+  @media (min-width: 64rem) {
+    .propuesta__rejilla { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 3rem; }
+    .propuesta__ante { grid-column: 1 / span 12; margin: 0; }
+    .propuesta__cita { grid-column: 1 / span 7; }
+    .propuesta__texto { grid-column: 8 / span 5; padding-top: .75rem; }
+  }
+
+  /* Servicios: lista tipográfica, sin tarjetas con iconos */
+  .servicios { display: grid; gap: 2.5rem; }
+  .servicios__grupo ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--tinta); }
+  .servicios__grupo li { border-bottom: 1px solid var(--linea); }
+  .servicios__grupo a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 0; text-decoration: none; font-family: var(--serif); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; }
+  .servicios__grupo a span:last-child { font-family: var(--sans); font-size: 1rem; transition: transform .3s var(--curva); }
+  .servicios__grupo a:hover span:last-child { transform: translateX(6px); }
+  @media (min-width: 56rem) { .servicios { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); } }
+
+  /* Sobre Patricia */
+  .sobre { display: grid; gap: 2.5rem; align-items: center; }
+  .sobre__retrato { max-width: 30rem; }
+  .sobre__texto .titulo-2 { margin-bottom: 1.5rem; }
+  .sobre__texto .entradilla { margin-bottom: 1.25rem; }
+  @media (min-width: 56rem) {
+    .sobre { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 7vw, 8rem); }
+  }
+</style>

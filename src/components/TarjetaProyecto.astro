@@ -1,0 +1,32 @@
+---
+import Foto from './Foto.astro';
+import { urlProyecto, claveDisciplina, tituloFrances, type Proyecto } from '../lib/contenido';
+interface Props { proyecto: Proyecto; sizes?: string; proporcion?: string; nivel?: 'h2' | 'h3'; class?: string }
+const { proyecto: p, sizes = '(min-width: 64rem) 50vw, 100vw', proporcion = '4 / 3', nivel = 'h3', class: clase } = Astro.props;
+const Titulo = nivel;
+const frances = tituloFrances(p);
+---
+<article class:list={['tarjeta', 'revelar', clase]} data-disciplinas={p.data.disciplinas.map(claveDisciplina).join(' ')}>
+  <a href={urlProyecto(p)} class="tarjeta__enlace">
+    <div class="tarjeta__imagen" style={`--proporcion:${proporcion}`}>
+      <Foto src={p.data.portada.src} alt={p.data.portada.alt} sizes={sizes} proporcion={proporcion} anchos={[480, 800, 1200, 1600]} />
+    </div>
+    <div class="tarjeta__texto">
+      <Titulo class:list={['tarjeta__titulo', { frances }]} lang={frances ? 'fr' : undefined}>{p.data.titulo}</Titulo>
+      <p class="tarjeta__sub">{p.data.subtitulo}</p>
+      <p class="tarjeta__meta">{p.data.disciplinas.join(' · ')}{p.data.estado === 'propuesta' && ' · Propuesta'}</p>
+    </div>
+  </a>
+</article>
+<style>
+  .tarjeta__enlace { display: block; text-decoration: none; color: inherit; }
+  .tarjeta__imagen { overflow: hidden; background: var(--papel-2); aspect-ratio: var(--proporcion); }
+  .tarjeta__imagen :global(picture) { height: 100%; }
+  .tarjeta__imagen :global(img), .tarjeta__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--curva), filter 1.2s var(--curva); }
+  .tarjeta__enlace:hover .tarjeta__imagen :global(img) { transform: scale(1.025); filter: brightness(1.04); }
+  .tarjeta__texto { padding-top: 1.1rem; }
+  .tarjeta__titulo { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; }
+  .tarjeta__enlace:hover .tarjeta__titulo { color: var(--acento); }
+  .tarjeta__sub { margin: .35rem 0 0; font-size: var(--t-s); }
+  .tarjeta__meta { margin: .5rem 0 0; font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-2); }
+</style>

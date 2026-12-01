@@ -1,0 +1,55 @@
+---
+import { CONTACTO, MENU, SITIO } from '../data/sitio';
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="contenedor pie__rejilla">
+    <div class="pie__marca">
+      <p class="pie__nombre">Patricia Meseguer</p>
+      <p class="pie__lema">{SITIO.lema}</p>
+      <p class="secundario">Interiorista y diseñadora de espacios en {SITIO.ciudad}.</p>
+    </div>
+    <div>
+      <h2 class="antetitulo">Contacto</h2>
+      <ul class="pie__lista">
+        <li><a href={`mailto:${CONTACTO.email}`}>{CONTACTO.email}</a></li>
+        <li><a href={CONTACTO.telefonoHref}>{CONTACTO.telefono}</a></li>
+        {CONTACTO.mostrarDireccion && <li>{CONTACTO.direccion.calle}, {CONTACTO.direccion.cp} {CONTACTO.direccion.ciudad}</li>}
+      </ul>
+    </div>
+    <nav aria-label="Pie de página">
+      <h2 class="antetitulo">Navegación</h2>
+      <ul class="pie__lista">
+        {MENU.map((m) => <li><a href={m.href}>{m.texto}</a></li>)}
+      </ul>
+    </nav>
+    <div>
+      <h2 class="antetitulo">Redes</h2>
+      <ul class="pie__lista">
+        {CONTACTO.redes.map((r) => <li><a href={r.url} rel="me noopener" target="_blank">{r.nombre}<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="contenedor pie__legal">
+    <p>© {anio} Patricia Meseguer</p>
+    <ul>
+      <li><a href="/aviso-legal/">Aviso legal</a></li>
+      <li><a href="/politica-de-privacidad/">Privacidad</a></li>
+      <li><a href="/politica-de-cookies/">Cookies</a></li>
+    </ul>
+  </div>
+</footer>
+<style>
+  .pie { padding-block: clamp(3.5rem, 7vw, 6rem) 2rem; font-size: var(--t-s); }
+  .pie__rejilla { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  .pie__nombre { font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; margin: 0; }
+  .pie__lema { font-size: var(--t-xs); letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-2); margin: .4rem 0 1rem; }
+  .pie__lista { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+  .pie__lista a { text-decoration: none; display: inline-block; padding-block: .2rem; }
+  .pie__lista a:hover { text-decoration: underline; }
+  .pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--linea); color: var(--tinta-2); font-size: var(--t-xs); }
+  .pie__legal p { margin: 0; }
+  .pie__legal ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; }
+  @media (min-width: 40rem) { .pie__rejilla { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) { .pie__rejilla { grid-template-columns: 2fr 1.3fr 1fr 1fr; } }
+</style>

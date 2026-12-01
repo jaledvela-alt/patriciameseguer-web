@@ -1,0 +1,45 @@
+---
+// La analítica solo se carga si la visitante acepta. Sin PUBLIC_GA_ID no se muestra nada.
+interface Props { gaId: string }
+const { gaId } = Astro.props;
+---
+<div class="cookies" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden data-ga={gaId}>
+  <p>Uso cookies de analítica para saber qué partes de la web interesan más. Solo se activan si aceptas. <a href="/politica-de-cookies/">Más información</a></p>
+  <div class="cookies__botones">
+    <button type="button" class="boton boton--linea" data-cookies="rechazar">Rechazar</button>
+    <button type="button" class="boton" data-cookies="aceptar">Aceptar</button>
+  </div>
+</div>
+<style>
+  .cookies { position: fixed; inset: auto 1rem 1rem 1rem; z-index: 60; max-width: 34rem; margin-left: auto; background: var(--papel); border: 1px solid var(--linea); padding: 1.25rem; font-size: var(--t-s); box-shadow: 0 10px 40px rgba(27,25,23,.12); }
+  .cookies p { margin: 0 0 1rem; }
+  .cookies__botones { display: flex; gap: .75rem; justify-content: flex-end; }
+  .cookies .boton { padding: .75em 1.2em; }
+</style>
+<script>
+  const CLAVE = 'pm-consentimiento';
+  const aviso = document.getElementById('aviso-cookies');
+  const ga = aviso?.dataset.ga;
+  const leer = () => { try { return localStorage.getItem(CLAVE); } catch { return null; } };
+  const guardar = (v: string) => { try { localStorage.setItem(CLAVE, v); } catch {} };
+  function cargarAnalitica() {
+    if (!ga) return;
+    const s = document.createElement('script');
+    s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${ga}`;
+    document.head.appendChild(s);
+    const w = window as any;
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag('js', new Date()); w.gtag('config', ga, { anonymize_ip: true });
+  }
+  const estado = leer();
+  if (estado === 'si') cargarAnalitica();
+  else if (estado !== 'no' && aviso) aviso.hidden = false;
+  aviso?.addEventListener('click', (e) => {
+    const accion = (e.target as HTMLElement).closest('[data-cookies]')?.getAttribute('data-cookies');
+    if (!accion) return;
+    guardar(accion === 'aceptar' ? 'si' : 'no');
+    if (accion === 'aceptar') cargarAnalitica();
+    aviso.hidden = true;
+  });
+</script>

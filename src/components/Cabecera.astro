@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import { MENU, SITIO } from '../data/sitio';
+import { cargarImagen } from '../lib/imagenes';
+const logo = await cargarImagen('marca/logo-patricia-meseguer.png');
+const ruta = Astro.url.pathname;
+const activo = (href: string) =>
+  ruta === href ||
+  (href === '/lo-que-proyecto/' && ruta.startsWith('/portfolio/')) ||
+  (href === '/servicios/' && ['/interiorismo/', '/rehabilitacion/', '/retail/', '/diseno-efimero/', '/museografia/', '/diseno-de-escenografia/', '/direccion-de-arte/'].includes(ruta));
+---
+<header class="cabecera">
+  <div class="contenedor cabecera__barra">
+    <a class="marca" href="/" aria-label={`${SITIO.nombre}, ${SITIO.lema}. Ir al inicio`}>
+      {logo ? (
+        <Image src={logo} alt="" height={40} loading="eager" class="marca__logo" />
+      ) : (
+        <span class="marca__texto" aria-hidden="true">
+          <span class="marca__nombre">Patricia Meseguer</span>
+          <span class="marca__lema">{SITIO.lema}</span>
+        </span>
+      )}
+    </a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span class="menu-boton__texto">Menú</span>
+      <span class="menu-boton__icono" aria-hidden="true"></span>
+    </button>
+    <nav class="menu" id="menu-principal" aria-label="Principal">
+      <ul>
+        {MENU.map((m) => (
+          <li>
+            <a href={m.href} aria-current={activo(m.href) ? 'page' : undefined} class:list={[{ 'menu__cta': m.href === '/contacto/' }]}>
+              {m.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <!-- PENDIENTE: decidir si EN/FR serán páginas traducidas y revisadas (con hreflang). Hasta entonces no se muestra selector. -->
+    </nav>
+  </div>
+</header>
+
+<style>
+  .cabecera { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--papel) 94%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  .cabecera__barra { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; }
+  .marca { text-decoration: none; display: inline-flex; align-items: center; }
+  .marca__logo { height: 40px; width: auto; }
+  .marca__texto { display: grid; line-height: 1.1; }
+  .marca__nombre { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; letter-spacing: .01em; }
+  .marca__lema { font-size: .6875rem; letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-2); margin-top: .2rem; }
+  .menu ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(1.25rem, 2.6vw, 2.75rem); align-items: center; }
+  .menu a { text-decoration: none; font-size: var(--t-s); font-weight: 500; letter-spacing: .04em; padding: .6rem 0; display: inline-block; position: relative; }
+  .menu a::after { content: ''; position: absolute; left: 0; right: 0; bottom: .3rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--curva); }
+  .menu a:hover::after, .menu a[aria-current='page']::after { transform: scaleX(1); }
+  .menu a.menu__cta { color: var(--acento); }
+  .menu-boton { display: none; }
+
+  @media (max-width: 47.99rem) {
+    .menu-boton {
+      display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; min-width: 44px; padding: 0 .25rem;
+      background: none; border: 0; font: 500 var(--t-s) var(--sans); letter-spacing: .06em; color: var(--tinta); cursor: pointer;
+    }
+    .menu-boton__icono, .menu-boton__icono::before { display: block; width: 22px; height: 1px; background: currentColor; position: relative; transition: transform .3s var(--curva); }
+    .menu-boton__icono::before { content: ''; position: absolute; top: 6px; }
+    .menu-boton__icono { transform: translateY(-3px); }
+    .menu-boton[aria-expanded='true'] .menu-boton__icono { transform: rotate(45deg); }
+    .menu-boton[aria-expanded='true'] .menu-boton__icono::before { transform: translateY(-6px) rotate(-90deg); }
+    .cabecera__barra { flex-wrap: wrap; gap: 0 1rem; min-height: 4rem; }
+    .marca__logo { height: 32px; }
+    .menu { flex-basis: 100%; }
+    :global(.js) .menu { display: none; }
+    :global(.js) .menu.abierto { display: block; }
+    .menu ul { flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 1.5rem; }
+    .menu li + li { border-top: 1px solid var(--linea); }
+    .menu a { display: block; font-family: var(--serif); font-size: 1.75rem; font-weight: 400; letter-spacing: 0; padding: .85rem 0; }
+    .menu a::after { display: none; }
+  }
+</style>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('.menu-boton');
+  const menu = document.getElementById('menu-principal');
+  const cabecera = document.querySelector('.cabecera') as HTMLElement | null;
+  boton?.addEventListener('click', () => {
+    const abierto = boton.getAttribute('aria-expanded') === 'true';
+    boton.setAttribute('aria-expanded', String(!abierto));
+    menu?.classList.toggle('abierto', !abierto);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && boton?.getAttribute('aria-expanded') === 'true') {
+      boton.setAttribute('aria-expanded', 'false'); menu?.classList.remove('abierto'); boton.focus();
+    }
+  });
+  const marcar = () => cabecera && (cabecera.style.borderBottomColor = scrollY > 8 ? 'var(--linea)' : 'transparent');
+  addEventListener('scroll', marcar, { passive: true }); marcar();
+</script>
