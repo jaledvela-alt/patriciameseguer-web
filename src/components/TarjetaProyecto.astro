@@ -1,14 +1,17 @@
 ---
 import Foto from './Foto.astro';
 import { urlProyecto, claveDisciplina, tituloFrances, type Proyecto } from '../lib/contenido';
-interface Props { proyecto: Proyecto; sizes?: string; proporcion?: string; nivel?: 'h2' | 'h3'; class?: string }
-const { proyecto: p, sizes = '(min-width: 64rem) 50vw, 100vw', proporcion = '4 / 3', nivel = 'h3', class: clase } = Astro.props;
+import { colorProyecto } from '../lib/color';
+type Forma = 'recta' | 'arco' | 'suave' | 'hoja';
+interface Props { proyecto: Proyecto; sizes?: string; proporcion?: string; nivel?: 'h2' | 'h3'; forma?: Forma; class?: string }
+const { proyecto: p, sizes = '(min-width: 64rem) 50vw, 100vw', proporcion = '4 / 3', nivel = 'h3', forma = 'suave', class: clase } = Astro.props;
+const color = await colorProyecto(p);
 const Titulo = nivel;
 const frances = tituloFrances(p);
 ---
-<article class:list={['tarjeta', 'revelar', clase]} data-disciplinas={p.data.disciplinas.map(claveDisciplina).join(' ')}>
+<article class:list={['tarjeta', 'revelar', clase]} style={`--obra:${color}`} data-disciplinas={p.data.disciplinas.map(claveDisciplina).join(' ')}>
   <a href={urlProyecto(p)} class="tarjeta__enlace">
-    <div class="tarjeta__imagen" style={`--proporcion:${proporcion}`}>
+    <div class:list={['tarjeta__imagen', 'con-sombra', 'paralaje', forma !== 'recta' && `forma-${forma}`]} style={`--proporcion:${proporcion}`}>
       <Foto src={p.data.portada.src} alt={p.data.portada.alt} sizes={sizes} proporcion={proporcion} anchos={[480, 800, 1200, 1600]} />
     </div>
     <div class="tarjeta__texto">
@@ -20,13 +23,19 @@ const frances = tituloFrances(p);
 </article>
 <style>
   .tarjeta__enlace { display: block; text-decoration: none; color: inherit; }
-  .tarjeta__imagen { overflow: hidden; background: var(--papel-2); aspect-ratio: var(--proporcion); }
+  .tarjeta__enlace { position: relative; }
+  .tarjeta__imagen { position: relative; overflow: hidden; background: color-mix(in srgb, var(--obra) 25%, var(--papel-2)); aspect-ratio: var(--proporcion); transition: box-shadow .8s var(--curva), transform .8s var(--curva); }
+  /* Velo de color de la obra que se retira al pasar el ratón */
+  .tarjeta__imagen::after { content: ''; position: absolute; inset: 0; background: var(--obra); mix-blend-mode: soft-light; opacity: .35; transition: opacity .8s var(--curva); pointer-events: none; }
+  .tarjeta__enlace:hover .tarjeta__imagen { transform: translateY(-6px); }
+  .tarjeta__enlace:hover .tarjeta__imagen::after { opacity: 0; }
   .tarjeta__imagen :global(picture) { height: 100%; }
   .tarjeta__imagen :global(img), .tarjeta__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--curva), filter 1.2s var(--curva); }
-  .tarjeta__enlace:hover .tarjeta__imagen :global(img) { transform: scale(1.025); filter: brightness(1.04); }
+  .tarjeta__enlace:hover .tarjeta__imagen :global(img) { transform: scale(1.05); filter: brightness(1.04); }
   .tarjeta__texto { padding-top: 1.1rem; }
   .tarjeta__titulo { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; }
   .tarjeta__enlace:hover .tarjeta__titulo { color: var(--acento); }
+  .tarjeta__titulo::before { content: ''; display: inline-block; width: .32em; height: .32em; border-radius: 50%; background: var(--obra); margin-right: .45em; vertical-align: .18em; }
   .tarjeta__sub { margin: .35rem 0 0; font-size: var(--t-s); }
   .tarjeta__meta { margin: .5rem 0 0; font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-2); }
 </style>

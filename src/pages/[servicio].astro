@@ -6,6 +6,7 @@ import TarjetaProyecto from '../components/TarjetaProyecto.astro';
 import { servicios, proyectos, urlServicio, type Servicio, type Proyecto } from '../lib/contenido';
 import { GRUPOS_SERVICIO, URL_SERVICIO } from '../data/sitio';
 import { migas } from '../lib/jsonld';
+import { colorDeObra } from '../lib/color';
 
 export async function getStaticPaths() {
   const lista = await servicios();
@@ -19,6 +20,7 @@ interface Props { s: Servicio; lista: Servicio[]; rel: Proyecto[] }
 const { s, lista, rel } = Astro.props;
 const d = s.data;
 const { Content } = await render(s);
+const color = await colorDeObra(d.imagen.src);
 const hermanos = lista.filter((o) => o.data.grupo === d.grupo && o.id !== s.id);
 ---
 <Base
@@ -43,8 +45,12 @@ const hermanos = lista.filter((o) => o.data.grupo === d.grupo && o.id !== s.id);
         <p class="entradilla promesa">{d.promesa}</p>
         <p><a class="boton" href={`/contacto/?tipo=${s.id}`}>Cuéntame tu proyecto</a></p>
       </div>
-      <figure class="cabeza__imagen luz">
+      <figure class="cabeza__obra" style={`--obra:${color}`}>
+        <span class="cabeza__halo" aria-hidden="true"></span>
+        <span class="cabeza__arco" aria-hidden="true"></span>
+        <div class="cabeza__imagen luz forma-hoja con-sombra paralaje">
         <Foto src={d.imagen.src} alt={d.imagen.alt} prioridad sizes="(min-width: 64rem) 50vw, 100vw" proporcion="3 / 2" anchos={[640, 1000, 1400]} />
+        </div>
       </figure>
     </div>
   </header>
@@ -103,7 +109,10 @@ const hermanos = lista.filter((o) => o.data.grupo === d.grupo && o.id !== s.id);
   .migas a { text-decoration: none; }
   .cabeza__rejilla { display: grid; gap: 2.5rem; align-items: end; }
   .promesa { margin: 1.25rem 0 2rem; }
-  .cabeza__imagen { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: var(--papel-2); }
+  .cabeza__obra { margin: 0; position: relative; isolation: isolate; }
+  .cabeza__halo { position: absolute; z-index: -1; inset: 15% 0 -10% 10%; background: radial-gradient(closest-side, color-mix(in srgb, var(--obra) 50%, transparent), transparent); filter: blur(40px); }
+  .cabeza__arco { position: absolute; z-index: -1; width: 38%; aspect-ratio: 1 / 1.25; right: -4%; top: -10%; border: 1px solid color-mix(in srgb, var(--obra) 70%, var(--tinta)); border-radius: 999px 999px 0 0; }
+  .cabeza__imagen { aspect-ratio: 3 / 2; overflow: hidden; background: var(--papel-2); }
   .cabeza__imagen :global(picture) { height: 100%; }
   .cabeza__imagen :global(img) { width: 100%; height: 100%; object-fit: cover; }
   @media (min-width: 64rem) { .cabeza__rejilla { grid-template-columns: 5fr 6fr; gap: clamp(3rem, 6vw, 6rem); } }

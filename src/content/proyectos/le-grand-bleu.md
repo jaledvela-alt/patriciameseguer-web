@@ -7,6 +7,7 @@ lugar: "Playa de Santiago de la Ribera, San Javier (Mar Menor)"
 anio: null  # PENDIENTE
 alcance: null  # PENDIENTE
 estado: propuesta  # Confirmado por Jaled 2026-12-01: son renders
+color: "#2f6f95"   # azul del Mar Menor
 destacado: true
 orden: 7
 portada: { src: "proyectos/le-grand-bleu/13-asymetrique-diseno-efimero-pabellon-bleu-vista-exterior.jpg", alt: "Fotomontaje desde la playa: la instalación de colores al final de la pasarela, sobre el Mar Menor" }

@@ -26,6 +26,7 @@ const proyectos = defineCollection({
     alcance: z.string().nullable(),
     estado: z.enum(['construido', 'propuesta', 'pendiente']),
     cliente: z.string().optional(),
+    color: z.string().regex(/^#[0-9a-f]{6}$/i).optional(), // tono de la obra; si falta, se saca de la portada
     destacado: z.boolean().default(false),
     orden: z.number(),
     portada: imagen,

@@ -7,6 +7,7 @@ import TarjetaProyecto from '../../components/TarjetaProyecto.astro';
 import { proyectos, urlProyecto, urlServicio, tituloFrances, servicios, ETIQUETA_ESTADO, type Proyecto } from '../../lib/contenido';
 import { cargarImagen } from '../../lib/imagenes';
 import { proyectoLd, migas } from '../../lib/jsonld';
+import { colorProyecto } from '../../lib/color';
 
 export async function getStaticPaths() {
   const todos = await proyectos();
@@ -20,6 +21,7 @@ const { p, anterior, siguiente, todos } = Astro.props;
 const { Content } = await render(p);
 const d = p.data;
 const frances = tituloFrances(p);
+const color = await colorProyecto(p);
 
 // Servicios que enlazan este proyecto
 const serviciosRel = (await servicios()).filter((s) => s.data.relacionados.includes(p.id));
@@ -58,7 +60,9 @@ const datos: [string, string | null][] = [
   tipoOg="article"
   jsonld={[proyectoLd(p), migas([{ nombre: 'Proyectos', url: '/lo-que-proyecto/' }, { nombre: d.titulo, url: urlProyecto(p) }])]}
 >
-  <article class="ficha">
+  <article class="ficha" style={`--obra:${color}`}>
+    <div class="ficha__banda">
+    <span class="ficha__arco" aria-hidden="true"></span>
     <header class="contenedor ficha__cabeza">
       <nav aria-label="Migas de pan" class="migas">
         <a href="/lo-que-proyecto/">Proyectos</a> <span aria-hidden="true">/</span> <span aria-current="page">{d.titulo}</span>
@@ -67,6 +71,7 @@ const datos: [string, string | null][] = [
       <p class="entradilla ficha__sub">{d.subtitulo}</p>
     </header>
 
+    </div>
     <figure class="ficha__principal luz">
       <Foto src={d.portada.src} alt={d.portada.alt} prioridad sizes="(min-width: 92rem) 88rem, 100vw" proporcion="16 / 9" anchos={[640, 1000, 1400, 1800, 2400]} />
     </figure>
@@ -147,6 +152,12 @@ const datos: [string, string | null][] = [
 </Base>
 
 <style>
+  /* Banda del color de la obra: la imagen principal se monta encima y crea profundidad */
+  .ficha__banda { position: relative; overflow: hidden; isolation: isolate; color: var(--papel);
+    background: radial-gradient(80% 120% at 85% 0%, color-mix(in oklab, var(--obra) 70%, #120e0c) 0%, color-mix(in oklab, var(--obra) 38%, #120e0c) 70%);
+    padding-bottom: clamp(7rem, 16vw, 14rem); }
+  .ficha__arco { position: absolute; z-index: -1; right: 5%; top: 18%; width: clamp(12rem, 26vw, 24rem); aspect-ratio: 1 / 1.35; border: 1px solid rgba(248, 245, 240, .18); border-radius: 999px 999px 0 0; }
+  .ficha__banda .migas, .ficha__banda .ficha__sub { color: #e9dfd5; }
   .ficha__cabeza { padding-top: clamp(1.5rem, 4vw, 3rem); padding-bottom: clamp(1.5rem, 4vw, 3rem); }
   .migas { font-size: var(--t-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: clamp(1.5rem, 4vw, 3rem); }
   .migas a { text-decoration: none; }
@@ -155,9 +166,8 @@ const datos: [string, string | null][] = [
   .frances { font-style: italic; }
   .ficha__sub { margin-top: 1rem; color: var(--tinta-2); display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 
-  .ficha__principal { margin: 0 auto; max-width: var(--ancho); padding-inline: var(--margen); }
-  .ficha__principal :global(img) { width: auto; margin-inline: auto; max-height: 88svh; object-fit: contain; }
-  @media (max-width: 47.99rem) { .ficha__principal { padding-inline: 0; } }
+  .ficha__principal { position: relative; margin: calc(clamp(7rem, 16vw, 14rem) * -1 + 1rem) auto 0; max-width: var(--ancho); padding-inline: var(--margen); }
+  .ficha__principal :global(img) { width: auto; margin-inline: auto; max-height: 88svh; object-fit: contain; border-radius: clamp(.75rem, 2vw, 1.5rem); box-shadow: 0 3rem 5rem -2.5rem color-mix(in srgb, var(--obra) 60%, transparent), 0 1.5rem 3rem -2rem rgba(18, 14, 12, .5); }
 
   .ficha__cuerpo { display: grid; gap: 2.5rem; padding-block: clamp(3rem, 7vw, 6rem); }
   .ficha__datos dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.25rem 1.5rem; border-top: 1px solid var(--tinta); padding-top: 1.25rem; }
@@ -182,9 +192,9 @@ const datos: [string, string | null][] = [
   .galeria { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2.5vw, 2rem); }
   .galeria li { margin: 0; }
   /* Fotos: misma proporción para que la rejilla cierre limpia; con número impar, la primera va a todo el ancho */
-  .galeria--fotos .galeria__item :global(img) { aspect-ratio: 3 / 2; object-fit: cover; }
+  .galeria--fotos .galeria__item :global(img) { aspect-ratio: 3 / 2; object-fit: cover; border-radius: clamp(.75rem, 2vw, 1.5rem); }
   .galeria--planos { gap: clamp(1rem, 2vw, 1.5rem); }
-  .planos .galeria__item { background: #fff; aspect-ratio: 4 / 3; display: grid; place-items: center; padding: clamp(.75rem, 2vw, 1.5rem); }
+  .planos .galeria__item { border-radius: clamp(.5rem, 1.5vw, 1rem); background: #fff; aspect-ratio: 4 / 3; display: grid; place-items: center; padding: clamp(.75rem, 2vw, 1.5rem); }
   .planos .galeria__item :global(picture) { display: contents; }
   .planos .galeria__item :global(img) { width: 100%; height: 100%; object-fit: contain; }
   @media (min-width: 40rem) {
@@ -197,7 +207,7 @@ const datos: [string, string | null][] = [
   .galeria__item:disabled { cursor: default; }
   .galeria__item :global(img) { width: 100%; transition: filter .6s var(--curva); }
   .galeria__item:hover :global(img) { filter: brightness(1.05); }
-  .planos { background: var(--papel-2); padding-block: clamp(3rem, 7vw, 6rem); }
+  .planos { background: color-mix(in srgb, var(--obra) 12%, var(--papel-2)); padding-block: clamp(3rem, 7vw, 6rem); }
 
   .contiguos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-block: 2.5rem; border-bottom: 1px solid var(--linea); }
   .contiguos a { text-decoration: none; display: grid; gap: .25rem; }
