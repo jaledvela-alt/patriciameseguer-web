@@ -2,7 +2,7 @@
 
 export const SITIO = {
   nombre: 'Patricia Meseguer',
-  lema: 'Arquitectura emocional',
+  lema: 'Espacios que emocionan',
   url: 'https://www.patriciameseguer.es',
   descripcion:
     'Patricia Meseguer, interiorista y diseñadora de espacios en Murcia. Interiorismo, rehabilitación, retail, diseño efímero, museografía, escenografía y dirección de arte.',
