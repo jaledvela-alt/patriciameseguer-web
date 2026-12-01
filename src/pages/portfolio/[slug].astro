@@ -96,10 +96,10 @@ const datos: [string, string | null][] = [
       <section class="contenedor galeria-bloque" aria-labelledby="titulo-imagenes">
         <h2 id="titulo-imagenes" class="antetitulo">Imágenes</h2>
         <ul class="galeria galeria--tira">
-          {fotos.map((i, n) => (
-            <li class={`tira__item tira__item--${['lado', 'centro', 'lado'][n % 3]}`}>
+          {fotos.map((i) => (
+            <li>
               <button type="button" class="galeria__item" data-grande={grandes[i.src]} data-alt={i.alt} disabled={!grandes[i.src]}>
-                <Foto src={i.src} alt={i.alt} sizes={n % 3 === 1 ? '(min-width: 64rem) 46vw, 100vw' : '(min-width: 64rem) 24vw, 100vw'} proporcion="3 / 2" anchos={[480, 800, 1200, 1600]} />
+                <Foto src={i.src} alt={i.alt} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 100vw" proporcion="3 / 2" anchos={[480, 800, 1200, 1600]} />
                 <span class="visualmente-oculto">Ampliar imagen</span>
               </button>
             </li>
@@ -159,19 +159,11 @@ const datos: [string, string | null][] = [
   .prosa :global(li::marker) { color: var(--acento); }
 
   .galeria-bloque { padding-bottom: clamp(3rem, 7vw, 6rem); }
-  /* Tira de fotos escalonada: la central más grande y las de los lados a media altura */
-  .galeria--tira { gap: clamp(1rem, 2vw, 1.75rem); }
+  /* Galería: todas las fotos del mismo tamaño, en rejilla de tres */
+  .galeria--tira { gap: clamp(1rem, 2vw, 1.5rem); }
   .galeria--tira .galeria__item :global(img) { aspect-ratio: 3 / 2; object-fit: cover; border-radius: clamp(.75rem, 1.5vw, 1.25rem); }
-  @media (min-width: 48rem) {
-    .galeria--tira { grid-template-columns: 1fr 2fr 1fr; align-items: center; }
-    .galeria--tira .tira__item--lado .galeria__item :global(img) { aspect-ratio: 4 / 5; }
-    .galeria--tira .tira__item--centro .galeria__item :global(img) { aspect-ratio: 4 / 3; }
-    .galeria--tira .tira__item:nth-child(6n+4), .galeria--tira .tira__item:nth-child(6n+6) { translate: 0 2.5rem; }
-    .galeria--tira .tira__item:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
-    .galeria--tira .tira__item:last-child:nth-child(3n+1) .galeria__item :global(img) { aspect-ratio: 21 / 9; }
-    .galeria--tira .tira__item:last-child:nth-child(3n+2) { grid-column: span 2; }
-    .galeria--tira .tira__item:last-child:nth-child(3n+2) .galeria__item :global(img) { aspect-ratio: 16 / 9; }
-  }
+  @media (min-width: 40rem) { .galeria--tira { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .galeria--tira { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .galeria { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2.5vw, 2rem); }
   .galeria li { margin: 0; }
   .galeria__item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }

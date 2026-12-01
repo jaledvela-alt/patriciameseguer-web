@@ -16,11 +16,13 @@ const citaB = corte > 0 ? SOBRE_MI.cita.slice(corte) : '';
   <div class="contenedor sobre">
     <figure class="sobre__retrato luz">
       <span class="sobre__fondo" aria-hidden="true"></span>
+      <span class="sobre__circulo sobre__circulo--1" aria-hidden="true"></span>
+      <span class="sobre__circulo sobre__circulo--2" aria-hidden="true"></span>
       <Foto src="paginas/retrato-lo-que-soy.jpg" alt="Patricia Meseguer, de pie y con los brazos cruzados, con un vestido azul" prioridad sizes="(min-width: 64rem) 36vw, 100vw" proporcion="2 / 3" anchos={[480, 800, 1000]} />
     </figure>
     <div class="sobre__texto">
       <p class="antetitulo">Sobre mí</p>
-      <h1 class="titulo-1">Hola, soy <span class="tenue">Patricia Meseguer</span></h1>
+      <h1 class="titulo-1">Hola, soy <span class="sobre__nombre">Patricia Meseguer</span></h1>
       <p class="entradilla">{SOBRE_MI.titular}</p>
       <div class="historia">
         {SOBRE_MI.parrafos.map((p) => <p>{p}</p>)}
@@ -39,7 +41,7 @@ const citaB = corte > 0 ? SOBRE_MI.cita.slice(corte) : '';
     </div>
   </section>
 
-  <section class="contenedor seccion enfoque" aria-labelledby="t-enfoque">
+  <section class="enfoque" aria-labelledby="t-enfoque">
     <h2 id="t-enfoque" class="titulo-2">Diseño social y sostenible</h2>
     <div class="enfoque__tarjeta">
       <p>Trabajo con una red de profesionales y proveedores de confianza. En mis proyectos el diseño social adquiere cada vez más peso: crear diseños coherentes, conscientes y responsables, y espacios y procesos de colaboración a favor de nuestra sociedad.</p>
@@ -54,8 +56,13 @@ const citaB = corte > 0 ? SOBRE_MI.cita.slice(corte) : '';
   .sobre__retrato { margin: 0; max-width: 32rem; position: relative; isolation: isolate; padding: 0 0 1.75rem 1.75rem; }
   .sobre__retrato :global(picture) { border-radius: 999px 999px 0 0; overflow: hidden; }
   /* Arco de color detrás del retrato: el fondo blanco de la foto se funde con él */
-  .sobre__fondo { position: absolute; z-index: -1; inset: 1.75rem 1.75rem 0 0; border-radius: 999px 999px 0 0; background: var(--arena); }
+  .sobre__fondo { position: absolute; z-index: -1; inset: 1.75rem 1.75rem 0 0; border-radius: 999px 999px 0 0; background: var(--sol); }
   .sobre__retrato :global(img) { mix-blend-mode: multiply; }
+  /* Círculos de color alrededor del retrato */
+  .sobre__circulo { position: absolute; z-index: -2; border-radius: 50%; }
+  .sobre__circulo--1 { width: 34%; aspect-ratio: 1; left: -4%; top: 38%; background: var(--coral); }
+  .sobre__circulo--2 { width: 18%; aspect-ratio: 1; right: -2%; bottom: 14%; background: var(--menta); z-index: 1; }
+  .sobre__nombre { color: var(--acento); }
   .sobre__texto .titulo-1 { margin-bottom: 1.5rem; }
   .entradilla { margin-bottom: 2.5rem; }
   /* Formación en tarjeta blanca con pasos numerados */
@@ -64,7 +71,12 @@ const citaB = corte > 0 ? SOBRE_MI.cita.slice(corte) : '';
   .formacion ol { list-style: none; padding: 0; margin: 0; }
   .formacion li { display: grid; grid-template-columns: 2.5rem 1fr; padding: .7rem 0; border-bottom: 1px solid var(--linea); }
   .formacion li:last-child { border-bottom: 0; }
-  .formacion__num { font-size: var(--t-xs); color: var(--tinta-2); padding-top: .2em; font-variant-numeric: tabular-nums; }
+  .formacion li { align-items: center; }
+  .formacion__num { display: grid; place-items: center; width: 1.9rem; aspect-ratio: 1; border-radius: 50%; font-size: var(--t-xs); font-weight: 500; color: var(--tinta); background: var(--c); font-variant-numeric: tabular-nums; }
+  .formacion li:nth-child(4n+1) { --c: var(--coral); }
+  .formacion li:nth-child(4n+2) { --c: var(--sol); }
+  .formacion li:nth-child(4n+3) { --c: var(--menta); }
+  .formacion li:nth-child(4n+4) { --c: #b9c3ff; }
   @media (min-width: 64rem) {
     .sobre { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 7vw, 8rem); align-items: start; }
     .sobre__retrato { position: sticky; top: 6.5rem; }
@@ -72,7 +84,9 @@ const citaB = corte > 0 ? SOBRE_MI.cita.slice(corte) : '';
   .cita { position: relative; overflow: hidden; isolation: isolate; color: var(--papel); background: var(--vino); padding-block: var(--ritmo); }
   .cita__arco { position: absolute; z-index: -1; left: 50%; top: 8%; width: clamp(16rem, 40vw, 36rem); aspect-ratio: 1 / 1.3; margin-left: calc(clamp(16rem, 40vw, 36rem) / -2); border: 1px solid color-mix(in srgb, var(--papel) 18%, transparent); border-radius: 999px 999px 0 0; }
   .cita__texto { font-family: var(--serif); font-weight: 400; font-size: var(--t-2xl); line-height: 1.12; max-width: 26ch; margin: 0 auto; text-align: center; }
-  .enfoque { display: grid; gap: 2rem; align-items: start; }
+  /* Diseño social y sostenible sobre una banda amarillo sol */
+  .enfoque { display: grid; gap: 2rem; align-items: start; background: var(--sol); border-radius: clamp(1.1rem, 2vw, 1.75rem); margin: var(--ritmo) clamp(.5rem, 1.2vw, 1rem); max-width: none; padding: clamp(2.5rem, 6vw, 5.5rem) var(--margen); }
+  .enfoque .titulo-2 { --color-titulo: var(--tinta); }
   .enfoque__tarjeta { background: #fff; border-radius: 1.25rem; padding: clamp(1.5rem, 3.5vw, 2.5rem); box-shadow: 0 1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); }
   .enfoque__tarjeta p:last-of-type { margin-bottom: 1rem; }
   @media (min-width: 64rem) { .enfoque { grid-template-columns: 5fr 6fr; gap: clamp(3rem, 7vw, 8rem); } }
