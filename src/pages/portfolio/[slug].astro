@@ -36,7 +36,7 @@ const relacionados = [
 const visibles = d.imagenes.filter((i) => !i.oculta && i.src !== d.portada.src);
 const portadaImg = d.imagenes.find((i) => i.src === d.portada.src) ?? { src: d.portada.src, alt: d.portada.alt, tipo: 'foto' as const };
 const fotos = [portadaImg, ...visibles.filter((i) => i.tipo === 'foto')];
-const planos = visibles.filter((i) => i.tipo === 'plano').sort((a, b) => a.src.localeCompare(b.src));
+// Los planos y bocetos no se muestran en la web (decisión de Jaled, 2026-12-01)
 
 // Versión grande para el visor
 async function grande(src: string) {
@@ -44,7 +44,7 @@ async function grande(src: string) {
   if (!img) return undefined;
   return (await getImage({ src: img, width: Math.min(img.width, 2000), format: 'webp', quality: 80 })).src;
 }
-const grandes = Object.fromEntries(await Promise.all([portadaImg, ...visibles].map(async (i) => [i.src, await grande(i.src)])));
+const grandes = Object.fromEntries(await Promise.all(fotos.map(async (i) => [i.src, await grande(i.src)])));
 
 const datos: [string, string | null][] = [
   ...(d.cliente ? [['Cliente', d.cliente] as [string, string]] : []),
@@ -105,24 +105,6 @@ const datos: [string, string | null][] = [
             </li>
           ))}
         </ul>
-      </section>
-    )}
-
-    {planos.length > 0 && (
-      <section class="planos" aria-labelledby="titulo-planos">
-        <div class="contenedor">
-          <h2 id="titulo-planos" class="antetitulo">Planos, bocetos y documentación</h2>
-          <ul class="galeria galeria--planos">
-            {planos.map((i) => (
-              <li>
-                <button type="button" class="galeria__item" data-grande={grandes[i.src]} data-alt={i.alt} disabled={!grandes[i.src]}>
-                  <Foto src={i.src} alt={i.alt} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 50vw, 100vw" proporcion="4 / 3" anchos={[480, 800, 1200]} />
-                  <span class="visualmente-oculto">Ampliar imagen</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
     )}
 
@@ -192,20 +174,10 @@ const datos: [string, string | null][] = [
   }
   .galeria { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2.5vw, 2rem); }
   .galeria li { margin: 0; }
-  /* Fotos: misma proporción para que la rejilla cierre limpia; con número impar, la primera va a todo el ancho */
-  .galeria--planos { gap: clamp(1rem, 2vw, 1.5rem); }
-  .planos .galeria__item { border-radius: clamp(.5rem, 1.5vw, 1rem); background: #fff; aspect-ratio: 4 / 3; display: grid; place-items: center; padding: clamp(.75rem, 2vw, 1.5rem); }
-  .planos .galeria__item :global(picture) { display: contents; }
-  .planos .galeria__item :global(img) { width: 100%; height: 100%; object-fit: contain; }
-  @media (min-width: 40rem) {
-    .galeria--planos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (min-width: 64rem) { .galeria--planos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .galeria__item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .galeria__item:disabled { cursor: default; }
   .galeria__item :global(img) { width: 100%; transition: filter .6s var(--curva); }
   .galeria__item:hover :global(img) { filter: brightness(1.05); }
-  .planos { background: color-mix(in srgb, var(--obra) 12%, var(--papel-2)); padding-block: clamp(3rem, 7vw, 6rem); }
 
   /* Anterior y siguiente: tarjetas con la flecha en un círculo */
   .contiguos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 2vw, 1.5rem); padding-block: clamp(2.5rem, 5vw, 4rem); }
