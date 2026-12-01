@@ -246,6 +246,8 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .portada__ventana .portada__diapo :global(img) { transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -10px)) scale(1.04); transition: transform .8s var(--curva); }
   .portada__fondo .portada__diapo :global(img) { transform: translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 8px)) scale(1.06); transition: transform 1s var(--curva); }
   .portada__texto { position: relative; z-index: 1; padding: clamp(1.5rem, 4.5vw, 4.5rem); max-width: 56%; }
+  /* En escritorio el titular va centrado en vertical */
+  @media (min-width: 48rem) { .portada__lienzo { align-items: center; } }
   .portada__titulo { display: grid; gap: 1.25rem; margin: 0; }
   .portada__antetitulo { font: 500 var(--t-s)/1.4 var(--sans); letter-spacing: .01em; color: rgba(246, 244, 240, .85); max-width: 28rem; }
   .portada__titulo .display { font-size: clamp(2.3rem, .9rem + 3.4vw, 5rem); line-height: .98; letter-spacing: -.015em; --color-titulo: var(--papel); }
