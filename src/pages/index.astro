@@ -406,7 +406,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .servicios { display: grid; gap: 2.5rem; }
   .servicios__grupo ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--tinta); }
   .servicios__grupo li { border-bottom: 1px solid var(--linea); }
-  .servicios__grupo a { display: flex; align-items: center; gap: 1rem; padding: .85rem .5rem .85rem 0; text-decoration: none; font-family: var(--serif); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; transition: background-color .4s var(--curva), padding .4s var(--curva); }
+  .servicios__grupo a { display: flex; align-items: center; gap: 1rem; padding: .85rem .5rem .85rem 0; text-decoration: none; font-family: var(--serif); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; }
   .servicios__nombre { flex: 1; }
   /* Un círculo de color sólido por servicio, en los colores de la paleta */
   .servicios__punto { flex: none; width: 2.25rem; aspect-ratio: 1; border-radius: 50%; background: var(--c, var(--coral)); transition: transform .5s var(--curva); }
@@ -419,7 +419,6 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .servicios__grupo:nth-child(2) li:nth-child(4n+3) .servicios__punto { --c: var(--sol); }
   .servicios__grupo:nth-child(3) li:nth-child(4n+1) .servicios__punto { --c: var(--menta); }
   .servicios__grupo a:hover .servicios__punto { transform: scale(1.18); }
-  .servicios__grupo a:hover { background: color-mix(in srgb, var(--arena) 60%, transparent); padding-left: .5rem; }
   @media (min-width: 56rem) { .servicios { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); } }
 
   /* Sobre Patricia */
