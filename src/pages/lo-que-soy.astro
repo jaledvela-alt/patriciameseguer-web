@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import { SOBRE_MI } from '../data/sitio';
 import { persona, migas } from '../lib/jsonld';
+const corte = SOBRE_MI.cita.indexOf(' buscan');
+const citaA = corte > 0 ? SOBRE_MI.cita.slice(0, corte) : SOBRE_MI.cita;
+const citaB = corte > 0 ? SOBRE_MI.cita.slice(corte) : '';
 ---
 <Base
   titulo="Sobre mí: de París a Murcia"
@@ -17,14 +20,14 @@ import { persona, migas } from '../lib/jsonld';
     </figure>
     <div class="sobre__texto">
       <p class="antetitulo">Sobre mí</p>
-      <h1 class="titulo-1">Hola, soy Patricia Meseguer</h1>
+      <h1 class="titulo-1">Hola, soy <span class="tenue">Patricia Meseguer</span></h1>
       <p class="entradilla">{SOBRE_MI.titular}</p>
       <div class="historia">
         {SOBRE_MI.parrafos.map((p) => <p>{p}</p>)}
       </div>
       <section class="formacion" aria-labelledby="t-formacion">
         <h2 id="t-formacion" class="titulo-3">Formación</h2>
-        <ul>{SOBRE_MI.formacion.map((f) => <li>{f}</li>)}</ul>
+        <ol>{SOBRE_MI.formacion.map((f, i) => <li><span class="formacion__num">{String(i + 1).padStart(2, '0')}</span>{f}</li>)}</ol>
       </section>
     </div>
   </div>
@@ -32,13 +35,13 @@ import { persona, migas } from '../lib/jsonld';
   <section class="cita" aria-label="Arquitectura emocional">
     <span class="cita__arco" aria-hidden="true"></span>
     <div class="contenedor">
-      <p class="cita__texto revelar">«{SOBRE_MI.cita}»</p>
+      <p class="cita__texto">«{citaA}<span class="tenue">{citaB}»</span></p>
     </div>
   </section>
 
   <section class="contenedor seccion enfoque" aria-labelledby="t-enfoque">
     <h2 id="t-enfoque" class="titulo-2">Diseño social y sostenible</h2>
-    <div class="revelar">
+    <div class="enfoque__tarjeta">
       <p>Trabajo con una red de profesionales y proveedores de confianza. En mis proyectos el diseño social adquiere cada vez más peso: crear diseños coherentes, conscientes y responsables, y espacios y procesos de colaboración a favor de nuestra sociedad.</p>
       <p>Busco materiales resistentes, de fácil montaje y sostenibles, para que cada espacio se integre de forma armónica en su entorno.</p>
       <a class="enlace-flecha" href="/lo-que-proyecto/">Ver mis proyectos</a>
@@ -55,10 +58,13 @@ import { persona, migas } from '../lib/jsonld';
   .sobre__retrato :global(img) { mix-blend-mode: multiply; }
   .sobre__texto .titulo-1 { margin-bottom: 1.5rem; }
   .entradilla { margin-bottom: 2.5rem; }
-  .formacion { margin-top: 3rem; border-top: 1px solid var(--tinta); padding-top: 1.25rem; max-width: var(--texto); }
+  /* Formación en tarjeta blanca con pasos numerados */
+  .formacion { margin-top: 3rem; max-width: var(--texto); background: #fff; border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 1.5rem 3rem -2rem rgba(43, 5, 8, .35), 0 0 0 1px rgba(70, 8, 13, .05); }
   .formacion h2 { margin-bottom: 1rem; }
-  .formacion ul { list-style: none; padding: 0; margin: 0; }
-  .formacion li { padding: .6rem 0; border-bottom: 1px solid var(--linea); }
+  .formacion ol { list-style: none; padding: 0; margin: 0; }
+  .formacion li { display: grid; grid-template-columns: 2.5rem 1fr; padding: .7rem 0; border-bottom: 1px solid var(--linea); }
+  .formacion li:last-child { border-bottom: 0; }
+  .formacion__num { font-size: var(--t-xs); color: var(--tinta-2); padding-top: .2em; font-variant-numeric: tabular-nums; }
   @media (min-width: 64rem) {
     .sobre { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 7vw, 8rem); align-items: start; }
     .sobre__retrato { position: sticky; top: 6.5rem; }
@@ -66,6 +72,8 @@ import { persona, migas } from '../lib/jsonld';
   .cita { position: relative; overflow: hidden; isolation: isolate; color: var(--papel); background: var(--vino); padding-block: var(--ritmo); }
   .cita__arco { position: absolute; z-index: -1; left: 50%; top: 8%; width: clamp(16rem, 40vw, 36rem); aspect-ratio: 1 / 1.3; margin-left: calc(clamp(16rem, 40vw, 36rem) / -2); border: 1px solid rgba(248, 245, 240, .18); border-radius: 999px 999px 0 0; }
   .cita__texto { font-family: var(--serif); font-weight: 400; font-size: var(--t-2xl); line-height: 1.12; max-width: 26ch; margin: 0 auto; text-align: center; }
-  .enfoque { display: grid; gap: 2rem; }
+  .enfoque { display: grid; gap: 2rem; align-items: start; }
+  .enfoque__tarjeta { background: #fff; border-radius: 1.25rem; padding: clamp(1.5rem, 3.5vw, 2.5rem); box-shadow: 0 1.5rem 3rem -2rem rgba(43, 5, 8, .35), 0 0 0 1px rgba(70, 8, 13, .05); }
+  .enfoque__tarjeta p:last-of-type { margin-bottom: 1rem; }
   @media (min-width: 64rem) { .enfoque { grid-template-columns: 5fr 6fr; gap: clamp(3rem, 7vw, 8rem); } }
 </style>

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
 import { CONTACTO } from '../../data/sitio';
 import { servicios } from '../../lib/contenido';
 import { negocioLocal, migas } from '../../lib/jsonld';
@@ -11,9 +12,13 @@ const lista = await servicios();
   jsonld={[negocioLocal(), migas([{ nombre: 'Contacto', url: '/contacto/' }])]}
   sinLlamada
 >
-  <div class="contenedor contacto">
+  <div class="contacto">
+    <div class="contacto__foto" aria-hidden="true">
+      <Foto src="proyectos/le-plaisir-de-diner/14-asymetrique-diseno-de-interiores-contract-savoir-dinner-1.jpg" alt="" prioridad sizes="100vw" anchos={[800, 1200, 1600, 2200]} />
+    </div>
+    <span class="contacto__vidrio vidrio-acanalado" aria-hidden="true"></span>
     <div class="contacto__intro">
-      <h1 class="titulo-1">Hablemos de tu proyecto</h1>
+      <h1 class="titulo-1">Hablemos de <span class="tenue">tu proyecto</span></h1>
       <p class="entradilla">{CONTACTO.texto}</p>
     </div>
     <div class="contacto__datos">
@@ -77,23 +82,31 @@ const lista = await servicios();
 </Base>
 
 <style>
-  .contacto { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 6vw, 5rem); }
+  /* Formulario en tarjeta sobre una obra vista a través de cristal acanalado */
+  .contacto { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 2rem; margin: .5rem clamp(.5rem, 1.2vw, 1rem) var(--ritmo);
+    padding: clamp(1.5rem, 4.5vw, 4.5rem); border-radius: clamp(1.1rem, 2vw, 1.75rem); background: var(--noche); color: var(--papel); }
+  .contacto__foto { position: absolute; inset: 0; z-index: -2; }
+  .contacto__foto :global(picture), .contacto__foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .contacto__vidrio { position: absolute; inset: 0; z-index: -1; }
+  .contacto__intro .titulo-1 { --color-titulo: var(--papel); }
+  .contacto__intro .entradilla { margin: 1.5rem 0 0; color: rgba(246, 244, 240, .85); }
   @media (min-width: 64rem) {
-    .contacto { grid-template-columns: 5fr 6fr; grid-template-rows: auto 1fr; column-gap: clamp(3rem, 7vw, 8rem); }
+    .contacto { grid-template-columns: 5fr 6fr; grid-template-rows: auto 1fr; column-gap: clamp(3rem, 6vw, 6rem); }
     .contacto__intro { grid-column: 1; grid-row: 1; }
-    .contacto__datos { grid-column: 1; grid-row: 2; }
+    .contacto__datos { grid-column: 1; grid-row: 2; align-self: end; }
     .formulario { grid-column: 2; grid-row: 1 / span 2; }
   }
   @media (max-width: 63.99rem) { .contacto__datos { order: 3; } }
-  .contacto__intro .entradilla { margin: 1.5rem 0 0; }
-  .datos { margin: 0; display: grid; gap: 1.25rem; border-top: 1px solid var(--tinta); padding-top: 1.25rem; }
-  .datos dt { font-size: var(--t-xs); letter-spacing: .01em; color: var(--tinta-2); }
-  .datos dd { margin: .2rem 0 0; font-size: var(--t-l); font-family: var(--serif); color: var(--tinta); }
-  .datos a { text-decoration: none; border-bottom: 1px solid var(--linea); }
-  .datos a:hover { border-color: currentColor; }
-  .redes { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  /* Datos en rejilla 2 × 2 de baldosas de cristal */
+  .datos { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; }
+  .datos > div { padding: 1rem 1.15rem; border-radius: 1rem; background: rgba(246, 244, 240, .1); box-shadow: inset 0 0 0 1px rgba(246, 244, 240, .18); }
+  .datos dt { font-size: var(--t-xs); letter-spacing: .01em; color: rgba(246, 244, 240, .75); }
+  .datos dd { margin: .3rem 0 0; font-size: var(--t-m); color: var(--papel); overflow-wrap: anywhere; }
+  .datos a { color: var(--papel); text-decoration: none; border-bottom: 1px solid rgba(246, 244, 240, .4); }
+  .datos a:hover { color: #fff; border-color: #fff; }
+  .redes { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 
-  .formulario { background: #fff; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--linea); align-self: start; border-radius: clamp(1rem, 2.5vw, 2rem); box-shadow: 0 2.5rem 4rem -2.5rem rgba(127, 59, 49, .45), 0 1rem 2rem -1.5rem rgba(22, 18, 15, .25); }
+  .formulario { color: var(--tinta); background: #fff; padding: clamp(1.5rem, 4vw, 3rem); border: 0; align-self: start; border-radius: clamp(1rem, 2.5vw, 2rem); box-shadow: 0 2.5rem 4rem -2.5rem rgba(127, 59, 49, .45), 0 1rem 2rem -1.5rem rgba(22, 18, 15, .25); }
   .nota { font-size: var(--t-s); margin: .5rem 0 1.5rem; }
   .campo { display: grid; gap: .4rem; margin-bottom: 1.25rem; }
   .campo-doble { display: grid; gap: 0 1.25rem; }
@@ -101,7 +114,7 @@ const lista = await servicios();
   label { font-size: var(--t-s); font-weight: 500; }
   input[type='text'], input[type='email'], input[type='tel'], select, textarea {
     font: inherit; color: var(--tinta); background: var(--papel); width: 100%;
-    border: 1px solid #a39b91; border-radius: 0; padding: .75rem .9rem; min-height: 48px;
+    border: 1px solid #a39b91; border-radius: .75rem; padding: .75rem .9rem; min-height: 48px;
   }
   textarea { resize: vertical; }
   input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; border-color: var(--tinta); }

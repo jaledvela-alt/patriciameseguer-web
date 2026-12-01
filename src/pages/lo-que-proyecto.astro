@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import TarjetaProyecto from '../components/TarjetaProyecto.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
 import { proyectos, claveDisciplina } from '../lib/contenido';
 import { DISCIPLINAS } from '../content.config';
 import { PROYECTOS_INTRO } from '../data/sitio';
 import { migas } from '../lib/jsonld';
 
 const todos = await proyectos();
+const portada = todos.find((p) => p.id === 'cubes-marins') ?? todos[0];
 // Solo se muestran como filtro las disciplinas que tienen proyectos.
 const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.includes(d))).map((d) => ({
   nombre: d,
@@ -19,10 +21,7 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
   descripcion="Proyectos de Patricia Meseguer: interiorismo, rehabilitación, retail y escaparatismo, diseño efímero y escenografía. Filtra por disciplina."
   jsonld={[migas([{ nombre: 'Proyectos', url: '/lo-que-proyecto/' }])]}
 >
-  <header class="contenedor cabeza">
-    <h1 class="titulo-1">Proyectos</h1>
-    <p class="entradilla">{PROYECTOS_INTRO}</p>
-  </header>
+  <CabeceraPagina bajo imagen={portada.data.portada.src} titulo="Proyectos" entradilla={PROYECTOS_INTRO} pie={{ texto: portada.data.titulo, href: `/portfolio/${portada.id}/` }} />
 
   <section class="contenedor" aria-label="Lista de proyectos">
     <div class="filtros" role="group" aria-label="Filtrar por disciplina" hidden>
@@ -42,17 +41,18 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
 </Base>
 
 <style>
-  .cabeza { display: grid; gap: 1.5rem; padding-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem); }
-  @media (min-width: 64rem) { .cabeza { grid-template-columns: 5fr 6fr; align-items: end; } }
-  .filtros { display: flex; flex-wrap: wrap; gap: .5rem; padding-block: 1.25rem; border-top: 1px solid var(--tinta); margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  /* Filtros en una píldora de cristal que se queda a mano al bajar */
+  .filtros { display: flex; flex-wrap: wrap; gap: .35rem; width: fit-content; max-width: 100%; padding: .35rem; margin: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+    border-radius: 1.75rem; background: color-mix(in srgb, #fff 70%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    box-shadow: 0 1rem 2rem -1.5rem rgba(43, 5, 8, .35), 0 0 0 1px rgba(70, 8, 13, .06); position: sticky; top: 5.25rem; z-index: 5; }
   .filtros:not([hidden]) { display: flex; }
   .filtros button {
     font: 500 var(--t-s) var(--sans); letter-spacing: .03em; color: var(--tinta);
-    background: none; border: 1px solid var(--linea); padding: .55rem 1rem; min-height: 44px; cursor: pointer;
+    background: none; border: 0; padding: .55rem 1rem; min-height: 44px; cursor: pointer;
     transition: background-color .25s, color .25s, border-color .25s;
   }
   .filtros button span { color: var(--tinta-2); font-weight: 400; margin-left: .25rem; }
-  .filtros button:hover { border-color: var(--tinta); }
+  .filtros button:hover { background: var(--papel-2); }
   .filtros button { border-radius: 999px; }
   .filtros button[aria-pressed='true'] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
   .filtros button[aria-pressed='true'] span { color: #cfc8be; }

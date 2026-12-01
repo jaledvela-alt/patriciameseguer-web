@@ -189,7 +189,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
 
   @media (max-width: 47.99rem) {
     .portada__lienzo { min-height: calc(100svh - 5.5rem); }
-    .portada__vidrio { clip-path: inset(0 0 0 0); }
+    .portada__vidrio { clip-path: inset(0 0 0 0); -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34%); mask-image: linear-gradient(to bottom, transparent 0, #000 34%); }
     .portada__texto { max-width: none; padding-bottom: 4.5rem; }
     .portada__pie { left: 1.5rem; right: auto; }
   }
