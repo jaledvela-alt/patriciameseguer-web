@@ -69,12 +69,5 @@ const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
     {!sinLlamada && <Llamada />}
     <Pie />
     {gaId && <Cookies gaId={gaId} />}
-    <script>
-      // Aparición suave al entrar en pantalla (se desactiva con prefers-reduced-motion vía CSS).
-      const io = new IntersectionObserver((entradas) => {
-        for (const e of entradas) if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-      }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('.revelar').forEach((el) => io.observe(el));
-    </script>
   </body>
 </html>

@@ -24,14 +24,12 @@ const frances = tituloFrances(p);
 <style>
   .tarjeta__enlace { display: block; text-decoration: none; color: inherit; }
   .tarjeta__enlace { position: relative; }
-  .tarjeta__imagen { position: relative; overflow: hidden; background: color-mix(in srgb, var(--obra) 25%, var(--papel-2)); aspect-ratio: var(--proporcion); transition: box-shadow .8s var(--curva), transform .8s var(--curva); }
+  .tarjeta__imagen { position: relative; overflow: hidden; background: color-mix(in srgb, var(--obra) 25%, var(--papel-2)); aspect-ratio: var(--proporcion); transition: box-shadow .4s var(--curva), transform .4s var(--curva); }
   /* Velo de color de la obra que se retira al pasar el ratón */
-  .tarjeta__imagen::after { content: ''; position: absolute; inset: 0; background: var(--obra); mix-blend-mode: soft-light; opacity: .35; transition: opacity .8s var(--curva); pointer-events: none; }
-  .tarjeta__enlace:hover .tarjeta__imagen { transform: translateY(-6px); }
-  .tarjeta__enlace:hover .tarjeta__imagen::after { opacity: 0; }
+  .tarjeta__enlace:hover .tarjeta__imagen { transform: translateY(-2px); }
   .tarjeta__imagen :global(picture) { height: 100%; }
-  .tarjeta__imagen :global(img), .tarjeta__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--curva), filter 1.2s var(--curva); }
-  .tarjeta__enlace:hover .tarjeta__imagen :global(img) { transform: scale(1.05); filter: brightness(1.04); }
+  .tarjeta__imagen :global(img), .tarjeta__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--curva); }
+  .tarjeta__enlace:hover .tarjeta__imagen :global(img) { transform: scale(1.03); }
   .tarjeta__texto { padding-top: 1.1rem; }
   .tarjeta__titulo { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; }
   .tarjeta__enlace:hover .tarjeta__titulo { color: var(--acento); }

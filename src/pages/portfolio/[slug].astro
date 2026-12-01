@@ -154,7 +154,7 @@ const datos: [string, string | null][] = [
 <style>
   /* Banda del color de la obra: la imagen principal se monta encima y crea profundidad */
   .ficha__banda { position: relative; overflow: hidden; isolation: isolate; color: var(--papel);
-    background: radial-gradient(80% 120% at 85% 0%, color-mix(in oklab, var(--obra) 70%, #120e0c) 0%, color-mix(in oklab, var(--obra) 38%, #120e0c) 70%);
+    background: color-mix(in oklab, var(--obra) 48%, #120e0c);
     padding-bottom: clamp(7rem, 16vw, 14rem); }
   .ficha__arco { position: absolute; z-index: -1; right: 5%; top: 18%; width: clamp(12rem, 26vw, 24rem); aspect-ratio: 1 / 1.35; border: 1px solid rgba(248, 245, 240, .18); border-radius: 999px 999px 0 0; }
   .ficha__banda .migas, .ficha__banda .ficha__sub { color: #e9dfd5; }

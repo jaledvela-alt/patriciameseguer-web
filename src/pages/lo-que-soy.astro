@@ -30,7 +30,7 @@ import { persona, migas } from '../lib/jsonld';
   </div>
 
   <section class="cita" aria-label="Arquitectura emocional">
-    <span class="cita__arco flotar" aria-hidden="true"></span>
+    <span class="cita__arco" aria-hidden="true"></span>
     <div class="contenedor">
       <p class="cita__texto revelar">«{SOBRE_MI.cita}»</p>
     </div>
@@ -51,7 +51,7 @@ import { persona, migas } from '../lib/jsonld';
   .sobre__retrato { margin: 0; max-width: 32rem; position: relative; isolation: isolate; padding: 0 0 1.75rem 1.75rem; }
   .sobre__retrato :global(picture) { border-radius: 999px 999px 0 0; overflow: hidden; }
   /* Arco de color detrás del retrato: el fondo blanco de la foto se funde con él */
-  .sobre__fondo { position: absolute; z-index: -1; inset: 1.75rem 1.75rem 0 0; border-radius: 999px 999px 0 0; background: linear-gradient(165deg, #f1e6d6, #d9b9a3 70%, #c99a85); }
+  .sobre__fondo { position: absolute; z-index: -1; inset: 1.75rem 1.75rem 0 0; border-radius: 999px 999px 0 0; background: #dcbfa9; }
   .sobre__retrato :global(img) { mix-blend-mode: multiply; }
   .sobre__texto .titulo-1 { margin-bottom: 1.5rem; }
   .entradilla { margin-bottom: 2.5rem; }
@@ -63,8 +63,8 @@ import { persona, migas } from '../lib/jsonld';
     .sobre { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 7vw, 8rem); align-items: start; }
     .sobre__retrato { position: sticky; top: 6.5rem; }
   }
-  .cita { position: relative; overflow: hidden; isolation: isolate; color: var(--papel); background: radial-gradient(100% 120% at 50% 0%, #5a2620 0%, var(--vino) 55%, var(--noche) 100%); padding-block: var(--ritmo); }
-  .cita__arco { position: absolute; z-index: -1; left: 50%; top: 8%; width: clamp(16rem, 40vw, 36rem); aspect-ratio: 1 / 1.3; margin-left: calc(clamp(16rem, 40vw, 36rem) / -2); border: 1px solid rgba(248, 245, 240, .18); border-radius: 999px 999px 0 0; background: linear-gradient(180deg, rgba(162, 78, 66, .3), transparent 70%); }
+  .cita { position: relative; overflow: hidden; isolation: isolate; color: var(--papel); background: var(--vino); padding-block: var(--ritmo); }
+  .cita__arco { position: absolute; z-index: -1; left: 50%; top: 8%; width: clamp(16rem, 40vw, 36rem); aspect-ratio: 1 / 1.3; margin-left: calc(clamp(16rem, 40vw, 36rem) / -2); border: 1px solid rgba(248, 245, 240, .18); border-radius: 999px 999px 0 0; }
   .cita__texto { font-family: var(--serif); font-weight: 300; font-size: var(--t-2xl); line-height: 1.12; max-width: 26ch; margin: 0 auto; text-align: center; }
   .enfoque { display: grid; gap: 2rem; }
   @media (min-width: 64rem) { .enfoque { grid-template-columns: 5fr 6fr; gap: clamp(3rem, 7vw, 8rem); } }

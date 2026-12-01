@@ -49,11 +49,6 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
-/* Grano de papel: da materia al fondo sin pesar (SVG en línea, 1 KB) */
-body::before {
-  content: ''; position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: .045; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 img, picture, svg { display: block; max-width: 100%; height: auto; }
 picture { width: 100%; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
@@ -105,17 +100,22 @@ ul, ol { padding-left: 1.1em; }
   font: 500 var(--t-s)/1 var(--sans); letter-spacing: 0.04em;
   text-decoration: none; color: #fff; background: var(--acento);
   border: 1px solid var(--acento); border-radius: 0;
-  transition: background-color .3s var(--curva), color .3s var(--curva);
+  transition: background-color .3s var(--curva), color .3s var(--curva), transform .2s var(--curva);
   cursor: pointer;
 }
-.boton:hover { background: var(--acento-tinta); border-color: var(--acento-tinta); color: #fff; }
+.boton:hover { background: var(--acento-tinta); border-color: var(--acento-tinta); color: #fff; transform: translateY(-1px); }
+.boton:active { transform: translateY(0) scale(.98); }
 .boton--linea { background: transparent; color: var(--tinta); border-color: var(--tinta); }
 .boton--linea:hover { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
 .enlace-flecha {
   display: inline-flex; align-items: center; gap: 0.6em; min-height: 44px;
   font-size: var(--t-s); font-weight: 500; letter-spacing: 0.03em; text-decoration: none;
-  border-bottom: 1px solid currentColor; padding-bottom: 0.1em; min-height: 0;
+  padding-bottom: 0.1em; min-height: 0;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition: background-size .35s var(--curva);
 }
+.enlace-flecha:hover { background-size: 0 1px; animation: subrayar .5s .1s var(--curva) forwards; }
+@keyframes subrayar { from { background-size: 0 1px; } to { background-size: 100% 1px; } }
 .enlace-flecha::after { content: '→'; transition: transform .3s var(--curva); }
 .enlace-flecha:hover::after { transform: translateX(4px); }
 
@@ -142,33 +142,39 @@ ul, ol { padding-left: 1.1em; }
 
 /* Movimiento: un cambio de luz al aparecer */
 @media (prefers-reduced-motion: no-preference) {
-  .js .revelar { opacity: 0; transform: translateY(10px); transition: opacity .6s var(--curva), transform .6s var(--curva); }
-  .js .revelar.visible { opacity: 1; transform: none; }
   .luz img, .luz .foto-pendiente { animation: luz 1.6s var(--curva) both; }
   @keyframes luz { from { filter: brightness(1.18) saturate(.85); opacity: .2; } to { filter: none; opacity: 1; } }
 }
-/* Desplazamiento: las imágenes se mueven algo más despacio que la página (parallax)
-   y se abren como una persiana al entrar. Solo en navegadores con animaciones ligadas al scroll. */
+/* Lo único que se mueve con el scroll es el momento a pantalla completa de Inicio (dentro de su sección):
+   la obra se abre como una persiana y se desplaza algo más despacio que la página. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .paralaje { overflow: hidden; }
-    .paralaje img { scale: 1.14; animation: paralaje linear both; animation-timeline: view(); }
+    .momento .paralaje { overflow: hidden; }
+    .momento .paralaje img { scale: 1.14; animation: paralaje linear both; animation-timeline: view(); }
     @keyframes paralaje { from { translate: 0 -6%; } to { translate: 0 6%; } }
-    .abrir { animation: abrir linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-    @keyframes abrir { from { clip-path: inset(18% 8% 0 8% round 1rem); opacity: .3; } to { clip-path: inset(0 0 0 0 round 0); opacity: 1; } }
-    .flotar { animation: flotar linear both; animation-timeline: view(); }
-    @keyframes flotar { from { translate: 0 3rem; } to { translate: 0 -3rem; } }
+    .momento .abrir { animation: abrir linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    @keyframes abrir { from { clip-path: inset(18% 8% 0 8% round 1rem); } to { clip-path: inset(0 0 0 0 round 0); } }
   }
 }
 
 /* Cinta de disciplinas */
-.cinta { overflow: hidden; white-space: nowrap; border-block: 1px solid var(--linea); padding-block: clamp(1rem, 2.5vw, 1.75rem); }
+.cinta__pausa {
+  position: absolute; right: var(--margen); top: 50%; translate: 0 -50%; z-index: 1;
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linea); background: var(--papel); color: var(--tinta);
+  font-size: 0; cursor: pointer; display: grid; place-items: center; transition: transform .2s var(--curva);
+}
+.cinta__pausa::before { content: ''; width: 10px; height: 12px; border-inline: 3px solid currentColor; box-sizing: border-box; }
+.cinta__pausa[aria-pressed='true']::before { width: 0; height: 0; border-inline: 0; border-left: 10px solid currentColor; border-block: 6px solid transparent; }
+.cinta__pausa:hover { transform: translateY(-1px); }
+.cinta__pausa:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) { .cinta__pausa { display: none; } }
+.cinta { position: relative; overflow: hidden; white-space: nowrap; border-block: 1px solid var(--linea); padding-block: clamp(1rem, 2.5vw, 1.75rem); }
 .cinta__pista { display: inline-flex; gap: 2.5rem; padding-right: 2.5rem; font: italic 300 clamp(2rem, 1.2rem + 3.5vw, 4.5rem)/1 var(--serif); color: var(--tinta); }
 .cinta__pista span { display: inline-flex; align-items: center; gap: 2.5rem; }
 .cinta__pista span::after { content: ''; width: .35em; height: .35em; border-radius: 50%; background: var(--acento); flex: none; }
 @media (prefers-reduced-motion: no-preference) {
   .cinta__mover { display: inline-flex; animation: cinta 45s linear infinite; }
-  .cinta:hover .cinta__mover { animation-play-state: paused; }
+  .cinta:hover .cinta__mover, .cinta.pausada .cinta__mover { animation-play-state: paused; }
   @keyframes cinta { to { transform: translateX(-50%); } }
 }
 

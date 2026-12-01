@@ -43,20 +43,16 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
       </p>
     </div>
     <figure class="portada__obra luz">
-      <span class="portada__halo" aria-hidden="true"></span>
       <span class="portada__arco" aria-hidden="true"></span>
       <a href={urlProyecto(heroe)} class="portada__imagen forma-hoja con-sombra paralaje" aria-label={`Ver el proyecto ${heroe.data.titulo}`}>
         <Foto src={heroe.data.portada.src} alt={heroe.data.portada.alt} prioridad sizes="(min-width: 64rem) 62vw, 100vw" proporcion="4 / 3" />
       </a>
-      <figcaption>
-        <a href={urlProyecto(heroe)}><span class:list={[{ frances }]} lang={frances ? 'fr' : undefined}>{heroe.data.titulo}</span></a>
-        <span class="secundario">{heroe.data.subtitulo}</span>
-      </figcaption>
     </figure>
   </section>
 
-  <div class="cinta" aria-hidden="true">
-    <div class="cinta__mover">
+  <div class="cinta">
+    <button type="button" class="cinta__pausa" aria-pressed="false">Pausar la cinta de disciplinas</button>
+    <div class="cinta__mover" aria-hidden="true">
       {[0, 1].map(() => (
         <div class="cinta__pista">{DISCIPLINAS.map((d) => <span>{d}</span>)}</div>
       ))}
@@ -85,12 +81,11 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
     <div class="momento__imagen abrir paralaje">
       <Foto src={momento.data.portada.src} alt="" sizes="100vw" anchos={[800, 1200, 1600, 2200]} />
     </div>
-    <p class="momento__lema" aria-hidden="true"><span>Arquitectura</span> <span>emocional</span></p>
-    <p class="momento__pie"><span class="frances" lang="fr">{momento.data.titulo}</span> · {momento.data.subtitulo}</p>
+    <p class="momento__lema"><span>Arquitectura</span> <span>emocional</span><span class="visualmente-oculto">: ver el proyecto {momento.data.titulo}</span></p>
   </a>
 
   <section class="propuesta" aria-labelledby="titulo-propuesta">
-    <span class="propuesta__arco propuesta__arco--1 flotar" aria-hidden="true"></span>
+    <span class="propuesta__arco propuesta__arco--1" aria-hidden="true"></span>
     <span class="propuesta__arco propuesta__arco--2" aria-hidden="true"></span>
     <div class="contenedor propuesta__rejilla">
       <h2 id="titulo-propuesta" class="propuesta__cita revelar">{SOBRE_MI.cita}</h2>
@@ -139,6 +134,17 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
   </section>
 </Base>
 
+<script>
+  // La cinta de disciplinas se mueve más de 5 s: se puede pausar.
+  const cinta = document.querySelector('.cinta');
+  const pausa = cinta?.querySelector<HTMLButtonElement>('.cinta__pausa');
+  pausa?.addEventListener('click', () => {
+    const pausada = cinta!.classList.toggle('pausada');
+    pausa.setAttribute('aria-pressed', String(pausada));
+    pausa.textContent = pausada ? 'Reanudar la cinta de disciplinas' : 'Pausar la cinta de disciplinas';
+  });
+</script>
+
 <style>
   /* Primera pantalla: texto breve y la obra a gran tamaño */
   .portada { display: grid; gap: 2rem; padding-top: clamp(1.5rem, 4vw, 3.5rem); padding-bottom: var(--ritmo); }
@@ -149,12 +155,9 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
   .portada__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin: 2rem 0 0; }
   .portada__obra { margin: 0; position: relative; isolation: isolate; }
   .portada__imagen { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--papel-2); position: relative; }
-  /* Profundidad: un halo del color de la obra y un arco de línea detrás de la imagen */
-  .portada__halo { position: absolute; z-index: -1; inset: 10% 0 -8% 12%; background: radial-gradient(closest-side, color-mix(in srgb, var(--obra) 55%, transparent), transparent); filter: blur(40px); }
+  /* Profundidad: un arco de línea detrás de la imagen */
   .portada__arco { position: absolute; z-index: -1; width: 44%; aspect-ratio: 1 / 1.25; left: -9%; top: -7%; border: 1px solid color-mix(in srgb, var(--obra) 70%, var(--tinta)); border-radius: 999px 999px 0 0; }
   .portada__imagen :global(picture), .portada__imagen :global(img), .portada__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; }
-  .portada__obra figcaption { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; justify-content: space-between; padding-top: .9rem; font-size: var(--t-s); }
-  .portada__obra figcaption a { font-family: var(--serif); font-size: 1.35rem; text-decoration: none; }
   .frances { font-style: italic; }
 
   @media (max-width: 47.99rem) {
@@ -163,8 +166,7 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
     .portada__texto { display: contents; }
     .portada__titulo { order: 1; }
     .portada__obra { order: 2; margin-inline: calc(var(--margen) * -1); }
-    .portada__obra figcaption { padding-inline: var(--margen); }
-    .portada__resumen { order: 3; margin: .5rem 0 0; }
+      .portada__resumen { order: 3; margin: .5rem 0 0; }
     .portada__acciones { order: 4; margin: 0; }
   }
   @media (min-width: 64rem) {
@@ -203,19 +205,16 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
   .momento:hover { color: var(--papel); }
   .momento__imagen { position: absolute; inset: 0; z-index: -2; }
   .momento__imagen :global(picture), .momento__imagen :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .momento::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(22, 18, 15, .15) 0%, rgba(22, 18, 15, .55) 100%); }
+  .momento::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(22, 18, 15, .38); }
   .momento__lema { margin: 0; max-width: none; display: grid; text-align: center; font: 300 clamp(3.5rem, 1rem + 11vw, 12rem)/.9 var(--serif); letter-spacing: -.02em; text-shadow: 0 .1em .6em rgba(0, 0, 0, .35); }
-  .momento__lema span:last-child { font-style: italic; padding-left: 1.2em; }
-  .momento__pie { position: absolute; left: var(--margen); bottom: clamp(1rem, 3vw, 2rem); margin: 0; font-size: var(--t-s); color: #efe7de; }
-  .momento__pie .frances { font-family: var(--serif); font-size: 1.25em; }
-  .momento:hover .momento__pie { text-decoration: underline; }
+  .momento__lema span:nth-child(2) { font-style: italic; padding-left: 1.2em; }
 
   /* Propuesta: Arquitectura emocional */
-  .propuesta { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(120% 90% at 85% 10%, #5a2620 0%, var(--vino) 55%, var(--noche) 100%); color: var(--papel); padding-block: var(--ritmo); }
+  .propuesta { position: relative; overflow: hidden; isolation: isolate; background: var(--vino); color: var(--papel); padding-block: var(--ritmo); }
   .propuesta .antetitulo { color: #d8b9a6; }
   .propuesta__texto p { color: #e7ddd2; }
   .propuesta__arco { position: absolute; z-index: -1; border: 1px solid rgba(248, 245, 240, .16); border-radius: 999px 999px 0 0; pointer-events: none; }
-  .propuesta__arco--1 { width: clamp(16rem, 34vw, 32rem); aspect-ratio: 1 / 1.4; right: 6%; top: 12%; background: linear-gradient(180deg, rgba(162, 78, 66, .28), transparent 70%); }
+  .propuesta__arco--1 { width: clamp(16rem, 34vw, 32rem); aspect-ratio: 1 / 1.4; right: 6%; top: 12%; }
   .propuesta__arco--2 { width: clamp(10rem, 20vw, 20rem); aspect-ratio: 1 / 1.4; left: -4%; bottom: -12%; }
   .propuesta__rejilla { display: grid; gap: 2rem; }
   .propuesta__cita { font-family: var(--serif); font-weight: 300; font-size: var(--t-2xl); line-height: 1.1; max-width: 22ch; }
@@ -246,7 +245,7 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
   .sobre { display: grid; gap: 2.5rem; align-items: center; }
   .sobre__retrato { max-width: 30rem; position: relative; isolation: isolate; padding: 0 0 1.5rem 1.5rem; }
   .sobre__retrato :global(picture) { border-radius: 999px 999px 0 0; overflow: hidden; }
-  .sobre__fondo { position: absolute; z-index: -1; inset: 1.5rem 1.5rem 0 0; background: linear-gradient(160deg, var(--arena), #d7b8a2); }
+  .sobre__fondo { position: absolute; z-index: -1; inset: 1.5rem 1.5rem 0 0; background: var(--arena); }
   /* El fondo blanco del estudio se funde con el papel */
   .sobre__retrato :global(img) { mix-blend-mode: multiply; }
   .sobre__texto .titulo-2 { margin-bottom: 1.5rem; }
