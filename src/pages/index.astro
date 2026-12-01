@@ -236,8 +236,8 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
     const arco = ancho ? 'inset(12% 34% 10% 34% round 999px 999px 0px 0px)' : 'inset(22% 12% 20% 12% round 999px 999px 0px 0px)';
     tl.fromTo('.momento__imagen', { clipPath: arco }, { clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none' }, 0)
       .fromTo('.momento__imagen img', { scale: 1.18 }, { scale: 1, ease: 'none' }, 0)
-      .to('.momento__lema span:nth-child(1)', ancho ? { xPercent: -45, color: '#fff', ease: 'none' } : { yPercent: -120, opacity: 0, ease: 'none' }, 0)
-      .to('.momento__lema span:nth-child(2)', ancho ? { xPercent: 45, color: '#fff', ease: 'none' } : { yPercent: 120, opacity: 0, ease: 'none' }, 0);
+      .to('.momento__lema span:nth-child(1)', ancho ? { color: '#fff', ease: 'none' } : { yPercent: -120, opacity: 0, ease: 'none' }, 0)
+      .to('.momento__lema span:nth-child(2)', ancho ? { color: '#fff', ease: 'none' } : { yPercent: 120, opacity: 0, ease: 'none' }, 0);
   });
 
 </script>
