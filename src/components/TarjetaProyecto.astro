@@ -14,7 +14,7 @@ const frances = tituloFrances(p);
     <div class="tarjeta__texto">
       <Titulo class:list={['tarjeta__titulo', { frances }]} lang={frances ? 'fr' : undefined}>{p.data.titulo}</Titulo>
       <p class="tarjeta__sub">{p.data.subtitulo}</p>
-      <p class="tarjeta__meta">{p.data.disciplinas.join(' · ')}{p.data.estado === 'propuesta' && ' · Propuesta'}</p>
+      <p class="tarjeta__meta">{p.data.disciplinas.join(' · ')}</p>
     </div>
   </a>
 </article>

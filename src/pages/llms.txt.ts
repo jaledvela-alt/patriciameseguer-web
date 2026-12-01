@@ -16,7 +16,7 @@ Contacto: ${CONTACTO.email} · ${CONTACTO.telefono} · ${CONTACTO.direccion.ciud
 ${s.map((x) => `- [${x.data.titulo}](${u(urlServicio(x))}): ${x.data.descripcion}`).join('\n')}
 
 ## Proyectos
-${p.map((x) => `- [${x.data.titulo}](${u(urlProyecto(x))}): ${x.data.subtitulo}. ${x.data.estado === 'propuesta' ? 'Propuesta (render). ' : ''}${x.data.disciplinas.join(', ')}.`).join('\n')}
+${p.map((x) => `- [${x.data.titulo}](${u(urlProyecto(x))}): ${x.data.subtitulo}. ${x.data.disciplinas.join(', ')}.`).join('\n')}
 
 ## Páginas
 - [Sobre mí](${u('/lo-que-soy/')}): trayectoria, de París a Murcia, y formación.

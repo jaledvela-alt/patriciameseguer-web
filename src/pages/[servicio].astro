@@ -107,7 +107,7 @@ const hermanos = lista.filter((o) => o.data.grupo === d.grupo && o.id !== s.id);
   .cabeza__imagen :global(picture) { height: 100%; }
   .cabeza__imagen :global(img) { width: 100%; height: 100%; object-fit: cover; }
   @media (min-width: 64rem) { .cabeza__rejilla { grid-template-columns: 5fr 6fr; gap: clamp(3rem, 6vw, 6rem); } }
-  .cuerpo { display: grid; gap: 3rem; padding-block: var(--ritmo); }
+  .cuerpo { display: grid; gap: 3rem; padding-block: var(--ritmo) 0; }
   .listas { display: grid; gap: 3rem; align-content: start; }
   @media (min-width: 56rem) { .cuerpo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(3rem, 6vw, 7rem); } }
   .texto :global(h2) { font-family: var(--serif); font-weight: 400; font-size: var(--t-xl); margin: 2.75rem 0 1rem; }

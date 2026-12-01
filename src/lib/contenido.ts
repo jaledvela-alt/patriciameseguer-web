@@ -14,7 +14,7 @@ export async function servicios() {
   return (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
 }
 
-export const ETIQUETA_ESTADO = { construido: 'Construido', propuesta: 'Propuesta', pendiente: null } as const;
+export const ETIQUETA_ESTADO = { construido: 'Construido', propuesta: null, pendiente: null } as const;
 
 // Normaliza una disciplina para usarla en filtros y atributos.
 export const claveDisciplina = (d: string) =>

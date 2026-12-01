@@ -121,7 +121,7 @@ ul, ol { padding-left: 1.1em; }
 
 /* Movimiento: un cambio de luz al aparecer */
 @media (prefers-reduced-motion: no-preference) {
-  .js .revelar { opacity: 0; transform: translateY(14px); transition: opacity 1s var(--curva), transform 1s var(--curva); }
+  .js .revelar { opacity: 0; transform: translateY(10px); transition: opacity .6s var(--curva), transform .6s var(--curva); }
   .js .revelar.visible { opacity: 1; transform: none; }
   .luz img, .luz .foto-pendiente { animation: luz 1.6s var(--curva) both; }
   @keyframes luz { from { filter: brightness(1.18) saturate(.85); opacity: .2; } to { filter: none; opacity: 1; } }

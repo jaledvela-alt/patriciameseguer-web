@@ -148,11 +148,11 @@ const frances = tituloFrances(heroe);
     .destacados :global(.destacado--1) { grid-column: 1 / span 7; }
     .destacados :global(.destacado--2) { grid-column: 9 / span 4; margin-top: clamp(4rem, 12vw, 12rem); }
     .destacados :global(.destacado--3) { grid-column: 2 / span 4; }
-    .destacados :global(.destacado--4) { grid-column: 7 / span 6; margin-top: clamp(-6rem, -6vw, -2rem); }
+    .destacados :global(.destacado--4) { grid-column: 7 / span 6; }
   }
 
   /* Propuesta: Arquitectura emocional */
-  .propuesta { background: var(--papel-2); padding-block: var(--ritmo); margin-bottom: var(--ritmo); }
+  .propuesta { background: var(--papel-2); padding-block: var(--ritmo); }
   .propuesta__rejilla { display: grid; gap: 2rem; }
   .propuesta__cita { font-family: var(--serif); font-weight: 300; font-size: var(--t-2xl); line-height: 1.1; max-width: 22ch; }
   .propuesta__texto p { max-width: 34rem; }
@@ -175,6 +175,8 @@ const frances = tituloFrances(heroe);
   /* Sobre Patricia */
   .sobre { display: grid; gap: 2.5rem; align-items: center; }
   .sobre__retrato { max-width: 30rem; }
+  /* El fondo blanco del estudio se funde con el papel */
+  .sobre__retrato :global(img) { mix-blend-mode: multiply; }
   .sobre__texto .titulo-2 { margin-bottom: 1.5rem; }
   .sobre__texto .entradilla { margin-bottom: 1.25rem; }
   @media (min-width: 56rem) {

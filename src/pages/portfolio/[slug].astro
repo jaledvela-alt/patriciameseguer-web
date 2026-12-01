@@ -64,7 +64,7 @@ const datos: [string, string | null][] = [
         <a href="/lo-que-proyecto/">Proyectos</a> <span aria-hidden="true">/</span> <span aria-current="page">{d.titulo}</span>
       </nav>
       <h1 class:list={['titulo-1', 'ficha__titulo', { frances }]} lang={frances ? 'fr' : undefined}>{d.titulo}</h1>
-      <p class="entradilla ficha__sub">{d.subtitulo}{d.estado === 'propuesta' && <span class="sello">Propuesta</span>}</p>
+      <p class="entradilla ficha__sub">{d.subtitulo}</p>
     </header>
 
     <figure class="ficha__principal luz">
@@ -95,11 +95,11 @@ const datos: [string, string | null][] = [
     {fotos.length > 0 && (
       <section class="contenedor galeria-bloque" aria-labelledby="titulo-imagenes">
         <h2 id="titulo-imagenes" class="antetitulo">Imágenes</h2>
-        <ul class="galeria galeria--fotos">
+        <ul class:list={['galeria galeria--fotos', { 'galeria--impar': fotos.length % 2 === 1 && fotos.length > 1 }]}>
           {fotos.map((i) => (
             <li class="revelar">
               <button type="button" class="galeria__item" data-grande={grandes[i.src]} data-alt={i.alt} disabled={!grandes[i.src]}>
-                <Foto src={i.src} alt={i.alt} sizes="(min-width: 64rem) 44vw, 100vw" proporcion="4 / 3" anchos={[480, 800, 1200, 1600]} />
+                <Foto src={i.src} alt={i.alt} sizes={fotos.length % 2 === 1 && i === fotos[0] ? '(min-width: 64rem) 88vw, 100vw' : '(min-width: 64rem) 44vw, 100vw'} proporcion="3 / 2" anchos={[480, 800, 1200, 1600]} />
                 <span class="visualmente-oculto">Ampliar imagen</span>
               </button>
             </li>
@@ -154,7 +154,6 @@ const datos: [string, string | null][] = [
   .ficha__titulo { max-width: 16ch; }
   .frances { font-style: italic; }
   .ficha__sub { margin-top: 1rem; color: var(--tinta-2); display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
-  .sello { font: 500 var(--t-xs)/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--acento); color: var(--acento); padding: .45em .7em; }
 
   .ficha__principal { margin: 0 auto; max-width: calc(var(--ancho) - 2 * var(--margen)); }
   .ficha__principal :global(img) { width: auto; margin-inline: auto; max-height: 88svh; object-fit: contain; }
@@ -180,19 +179,25 @@ const datos: [string, string | null][] = [
   .prosa :global(li::marker) { color: var(--acento); }
 
   .galeria-bloque { padding-bottom: clamp(3rem, 7vw, 6rem); }
-  .galeria { list-style: none; margin: 0; padding: 0; }
-  .galeria li { break-inside: avoid; margin-bottom: clamp(1rem, 2.5vw, 2rem); }
-  .galeria--fotos { columns: 1; column-gap: clamp(1rem, 2.5vw, 2rem); }
-  .galeria--planos { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
-  .galeria--planos li { margin: 0; }
-  @media (min-width: 40rem) { .galeria--fotos { columns: 2; } .galeria--planos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .galeria { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2.5vw, 2rem); }
+  .galeria li { margin: 0; }
+  /* Fotos: misma proporción para que la rejilla cierre limpia; con número impar, la primera va a todo el ancho */
+  .galeria--fotos .galeria__item :global(img) { aspect-ratio: 3 / 2; object-fit: cover; }
+  .galeria--planos { gap: clamp(1rem, 2vw, 1.5rem); }
+  .planos .galeria__item { background: #fff; aspect-ratio: 4 / 3; display: grid; place-items: center; padding: clamp(.75rem, 2vw, 1.5rem); }
+  .planos .galeria__item :global(picture) { display: contents; }
+  .planos .galeria__item :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  @media (min-width: 40rem) {
+    .galeria--fotos, .galeria--planos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .galeria--impar li:first-child { grid-column: 1 / -1; }
+    .galeria--impar li:first-child .galeria__item :global(img) { aspect-ratio: 16 / 9; }
+  }
   @media (min-width: 64rem) { .galeria--planos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .galeria__item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .galeria__item:disabled { cursor: default; }
   .galeria__item :global(img) { width: 100%; transition: filter .6s var(--curva); }
   .galeria__item:hover :global(img) { filter: brightness(1.05); }
   .planos { background: var(--papel-2); padding-block: clamp(3rem, 7vw, 6rem); }
-  .planos .galeria__item :global(img) { background: #fff; }
 
   .contiguos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-block: 2.5rem; border-bottom: 1px solid var(--linea); }
   .contiguos a { text-decoration: none; display: grid; gap: .25rem; }
