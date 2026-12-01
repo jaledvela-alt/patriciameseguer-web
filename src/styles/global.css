@@ -49,6 +49,11 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
+/* Grano de papel muy suave: unifica fotos y fondo y da materia */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 img, picture, svg { display: block; max-width: 100%; height: auto; }
 picture { width: 100%; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
@@ -167,6 +172,16 @@ ul, ol { padding-left: 1.1em; }
 .cinta__pausa[aria-pressed='true']::before { width: 0; height: 0; border-inline: 0; border-left: 10px solid currentColor; border-block: 6px solid transparent; }
 .cinta__pausa:hover { transform: translateY(-1px); }
 .cinta__pausa:active { transform: scale(.96); }
+/* Apariciones al entrar en pantalla (una sola vez): títulos suben, imágenes se abren.
+   Sin JavaScript o con movimiento reducido todo está visible desde el principio. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .revelar:not(.visible) { opacity: 0; transform: translateY(28px); }
+  .js .revelar { transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--retardo, 0s); }
+  .js .revelar.visible { transition-property: opacity, transform; }
+  .js .revelar-img:not(.visible) { clip-path: inset(14% 0 0 0 round 999px 999px 0 0); }
+  .js .revelar-img { transition: clip-path 1.2s cubic-bezier(.16, 1, .3, 1); }
+}
+
 @media (prefers-reduced-motion: reduce) { .cinta__pausa { display: none; } }
 .cinta { position: relative; overflow: hidden; white-space: nowrap; border-block: 1px solid var(--linea); padding-block: clamp(1rem, 2.5vw, 1.75rem); }
 .cinta__pista { display: inline-flex; gap: 2.5rem; padding-right: 2.5rem; font: italic 300 clamp(2rem, 1.2rem + 3.5vw, 4.5rem)/1 var(--serif); color: var(--tinta); }
@@ -176,6 +191,16 @@ ul, ol { padding-left: 1.1em; }
   .cinta__mover { display: inline-flex; animation: cinta 45s linear infinite; }
   .cinta:hover .cinta__mover, .cinta.pausada .cinta__mover { animation-play-state: paused; }
   @keyframes cinta { to { transform: translateX(-50%); } }
+}
+
+/* Apariciones al entrar en pantalla (una sola vez): títulos suben, imágenes se abren.
+   Sin JavaScript o con movimiento reducido todo está visible desde el principio. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .revelar:not(.visible) { opacity: 0; transform: translateY(28px); }
+  .js .revelar { transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--retardo, 0s); }
+  .js .revelar.visible { transition-property: opacity, transform; }
+  .js .revelar-img:not(.visible) { clip-path: inset(14% 0 0 0 round 999px 999px 0 0); }
+  .js .revelar-img { transition: clip-path 1.2s cubic-bezier(.16, 1, .3, 1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
