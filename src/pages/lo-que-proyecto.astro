@@ -46,6 +46,12 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
     border-radius: 1.75rem; background: color-mix(in srgb, #fff 70%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     box-shadow: 0 1rem 2rem -1.5rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 6%, transparent); position: sticky; top: 5.25rem; z-index: 5; }
   .filtros:not([hidden]) { display: flex; }
+  @media (max-width: 47.99rem) {
+    /* En móvil los filtros van en una sola fila que se desliza con el dedo */
+    .filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-radius: 999px; -webkit-overflow-scrolling: touch; }
+    .filtros::-webkit-scrollbar { display: none; }
+    .filtros button { flex: none; white-space: nowrap; }
+  }
   .filtros button {
     font: 500 var(--t-s) var(--sans); letter-spacing: .03em; color: var(--tinta);
     background: none; border: 0; padding: .55rem 1rem; min-height: 44px; cursor: pointer;

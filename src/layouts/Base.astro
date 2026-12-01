@@ -5,6 +5,8 @@ import '@fontsource/poppins/latin-500.css';
 import '@fontsource/bodoni-moda/latin-400.css';
 import '@fontsource/bodoni-moda/latin-500.css';
 import '@fontsource/bodoni-moda/latin-400-italic.css';
+// Se precarga la Bodoni de los titulares para que no salte el diseño al llegar la fuente
+import bodoni400 from '@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2?url';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Cabecera from '../components/Cabecera.astro';
@@ -41,6 +43,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
     <meta charset="utf-8" />
     <script is:inline>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={bodoni400} as="font" type="font/woff2" crossorigin />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />

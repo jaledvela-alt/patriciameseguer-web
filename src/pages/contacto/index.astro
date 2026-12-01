@@ -89,7 +89,7 @@ const lista = await servicios();
   .contacto__foto :global(picture), .contacto__foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .contacto__vidrio { position: absolute; inset: 0; z-index: -1; }
   .contacto__intro .titulo-1 { --color-titulo: var(--papel); }
-  .contacto__intro .entradilla { margin: 1.5rem 0 0; color: rgba(246, 244, 240, .85); }
+  .contacto__intro .entradilla { margin: 1.5rem 0 0; color: color-mix(in srgb, var(--papel) 85%, transparent); }
   @media (min-width: 64rem) {
     .contacto { grid-template-columns: 5fr 6fr; grid-template-rows: auto 1fr; column-gap: clamp(3rem, 6vw, 6rem); }
     .contacto__intro { grid-column: 1; grid-row: 1; }
@@ -98,11 +98,11 @@ const lista = await servicios();
   }
   @media (max-width: 63.99rem) { .contacto__datos { order: 3; } }
   /* Datos en rejilla 2 × 2 de baldosas de cristal */
-  .datos { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; }
-  .datos > div { padding: 1rem 1.15rem; border-radius: 1rem; background: rgba(246, 244, 240, .1); box-shadow: inset 0 0 0 1px rgba(246, 244, 240, .18); }
-  .datos dt { font-size: var(--t-xs); letter-spacing: .01em; color: rgba(246, 244, 240, .75); }
+  .datos { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); column-gap: 1.5rem; row-gap: .4rem; }
+  .datos > div { padding: .9rem 0 .2rem; border-top: 1px solid color-mix(in srgb, var(--papel) 25%, transparent); }
+  .datos dt { font-size: var(--t-xs); letter-spacing: .01em; color: color-mix(in srgb, var(--papel) 75%, transparent); }
   .datos dd { margin: .3rem 0 0; font-size: var(--t-m); color: var(--papel); overflow-wrap: anywhere; }
-  .datos a { color: var(--papel); text-decoration: none; border-bottom: 1px solid rgba(246, 244, 240, .4); }
+  .datos a { color: var(--papel); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--papel) 40%, transparent); }
   .datos a:hover { color: #fff; border-color: #fff; }
   .redes { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 
