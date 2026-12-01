@@ -71,7 +71,7 @@ export const SOBRE_MI = {
     'De sangre española, queríamos vivir en España y aquí cursé Historia del Arte, cuyos recuerdos son maravillosos: cada día descubría obras de arte de todos los países de nuestra tierra. Como había crecido entre museos, cogida de la mano de mi madre, pensé que un máster de museología y de gestión de espacios expositivos era lo más idóneo para completar mi formación. Con el tiempo, mi pasión por la arquitectura y el diseño me llevó a estudiar de nuevo, esta vez el Grado en Diseño de Interiores.',
     'Mis proyectos están íntimamente ligados al arte, la sensibilidad por la belleza y los detalles.',
   ],
-  cita: 'La luz, la materia, el vacío, el sonido, lo natural, lo artificial buscan unirse para que la arquitectura te emocione.',
+  cita: 'La luz, la materia, el vacío, el sonido, lo natural, lo artificial buscan unirse para que el espacio te emocione.',
   formacion: [
     'Conservatorio de piano y ballet',
     'Historia del Arte',
