@@ -25,6 +25,7 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
 
   <section class="contenedor" aria-label="Lista de proyectos">
     <div class="filtros" role="group" aria-label="Filtrar por disciplina" hidden>
+      <span class="filtros__pastilla" aria-hidden="true"></span>
       <button type="button" aria-pressed="true" data-filtro="todos">Todos</button>
       {filtros.map((f) => (
         <button type="button" aria-pressed="false" data-filtro={f.clave}>{f.nombre}</button>
@@ -64,6 +65,13 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
   }
   .filtros button span { color: var(--tinta-2); font-weight: 400; margin-left: .25rem; }
   .filtros button:hover { background: var(--papel-2); }
+  /* Pastilla que se desliza en horizontal hasta la categoría bajo el cursor */
+  .filtros button { position: relative; z-index: 1; }
+  .filtros__pastilla { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 999px; background: var(--papel-2);
+    opacity: 0; pointer-events: none; transition: transform .45s var(--curva), width .45s var(--curva), opacity .25s; }
+  .filtros.con-pastilla button:hover { background: none; }
+  .filtros.con-pastilla button[aria-pressed='true']:hover { background: var(--tinta); }
+  @media (prefers-reduced-motion: reduce) { .filtros__pastilla { transition: opacity .2s; } }
   .filtros button:active { transform: scale(.97); }
   .filtros button { border-radius: 999px; }
   .filtros button[aria-pressed='true'] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
@@ -115,6 +123,25 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
   }
   if (grupo) {
     grupo.hidden = false;
+    const pastilla = grupo.querySelector<HTMLElement>('.filtros__pastilla');
+    if (pastilla && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      grupo.classList.add('con-pastilla');
+      let visible = false;
+      const mover = (b: HTMLElement) => {
+        // Si estaba oculta, aparece en su sitio sin deslizarse desde la posición anterior
+        if (!visible) pastilla.style.transition = 'opacity .25s';
+        pastilla.style.width = `${b.offsetWidth}px`;
+        pastilla.style.height = `${b.offsetHeight}px`;
+        pastilla.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
+        pastilla.style.opacity = '1';
+        if (!visible) { void pastilla.offsetWidth; pastilla.style.transition = ''; visible = true; }
+      };
+      grupo.addEventListener('pointerover', (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (b) mover(b);
+      });
+      grupo.addEventListener('pointerleave', () => { pastilla.style.opacity = '0'; visible = false; });
+    }
     grupo.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest('button');
       if (b?.dataset.filtro) aplicar(b.dataset.filtro);
