@@ -70,12 +70,12 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
   .filtros__pastilla { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 999px; background: var(--papel-2);
     opacity: 0; pointer-events: none; transition: transform .45s var(--curva), width .45s var(--curva), opacity .25s; }
   .filtros.con-pastilla button:hover { background: none; }
-  .filtros.con-pastilla button[aria-pressed='true']:hover { background: var(--tinta); }
+  .filtros.con-pastilla button[aria-pressed='true']:hover { background: var(--coral); }
   @media (prefers-reduced-motion: reduce) { .filtros__pastilla { transition: opacity .2s; } }
   .filtros button:active { transform: scale(.97); }
   .filtros button { border-radius: 999px; }
-  .filtros button[aria-pressed='true'] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
-  .filtros button[aria-pressed='true'] span { color: var(--texto-claro); }
+  .filtros button[aria-pressed='true'] { background: var(--coral); color: var(--sobre-coral); border-color: var(--coral); }
+  .filtros button[aria-pressed='true'] span { color: var(--sobre-coral); }
   .rejilla { display: grid; gap: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem); }
   @media (min-width: 48rem) {
     .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }

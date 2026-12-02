@@ -5,13 +5,14 @@
   /* Paleta alegre sacada de las obras: cobalto (Le plaisir de dîner), coral y sol (Mar Menor), menta (Le grand bleu) */
   --papel: #f7f4ee;
   --papel-2: #efe9df;
-  --tinta: #1c1a33;      /* casi negro azulado, 15:1 sobre papel */
-  --tinta-2: #55536c;    /* texto secundario, 7:1 sobre papel */
+  --tinta: #3a3841;      /* gris oscuro cálido, 10:1 sobre papel */
+  --sobre-coral: #2f2d36; /* texto sobre coral (5:1) */
+  --tinta-2: #6b6770;    /* texto secundario, 5:1 sobre papel */
   --linea: #dcd7d0;
   --acento: #2f4bff;     /* cobalto: enlaces, estados y bandas */
   --acento-tinta: #1a2bb8;
   --vino: #2f4bff;       /* bandas de color */
-  --noche: #191736;      /* fondos oscuros y tinte del cristal */
+  --noche: #3a3841;      /* fondos oscuros suaves y tinte del cristal */
   --arena: #ffd9c7;
   --texto-claro: #e8eaff;
   --coral: #ff6f59;
@@ -90,7 +91,7 @@ ul, ol { padding-left: 1.1em; }
 }
 .saltar {
   position: absolute; left: var(--margen); top: -4rem; z-index: 100;
-  background: var(--tinta); color: var(--papel); padding: 0.75rem 1rem; font-size: var(--t-s);
+  background: var(--coral); color: var(--sobre-coral); padding: 0.75rem 1rem; font-size: var(--t-s);
 }
 .saltar:focus { top: 1rem; color: var(--papel); }
 
@@ -121,15 +122,15 @@ ul, ol { padding-left: 1.1em; }
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;
   padding: .72em 1.45em; min-height: 44px;
   font: 400 var(--t-m)/1.2 var(--sans); letter-spacing: -.01em;
-  text-decoration: none; color: var(--tinta); background: var(--coral);
+  text-decoration: none; color: var(--sobre-coral); background: var(--coral);
   border: 0; border-radius: 980px;
   transition: background-color .25s var(--curva), color .25s var(--curva), transform .2s var(--curva), box-shadow .25s var(--curva);
   cursor: pointer;
 }
-.boton:hover { background: var(--sol); color: var(--tinta); }
+.boton:hover { background: transparent; color: var(--coral-tinta); box-shadow: inset 0 0 0 1.5px var(--coral); }
 .boton:active { transform: scale(.97); }
 .boton--linea { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
-.boton--linea:hover { background: var(--tinta); color: var(--papel); }
+.boton--linea:hover { background: var(--coral); color: var(--sobre-coral); box-shadow: none; }
 .boton:disabled { opacity: .55; cursor: default; }
 .enlace-flecha {
   display: inline-flex; align-items: center; gap: .2em; min-height: 44px;
