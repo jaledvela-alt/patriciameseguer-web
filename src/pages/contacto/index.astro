@@ -84,7 +84,7 @@ const lista = await servicios();
 <style>
   /* Formulario en tarjeta sobre una obra vista a través de cristal acanalado */
   .contacto { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 2rem; margin: .5rem clamp(.5rem, 1.2vw, 1rem) var(--ritmo);
-    padding: clamp(1.5rem, 4.5vw, 4.5rem); border-radius: clamp(1.1rem, 2vw, 1.75rem); background: var(--noche); color: var(--papel); }
+    padding: clamp(1.5rem, 4.5vw, 4.5rem); border-radius: var(--radio); background: var(--noche); color: var(--papel); }
   .contacto__foto { position: absolute; inset: 0; z-index: -2; }
   .contacto__foto :global(picture), .contacto__foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .contacto__vidrio { position: absolute; inset: 0; z-index: -1; }
@@ -106,7 +106,7 @@ const lista = await servicios();
   .datos a:hover { color: #fff; border-color: #fff; }
   .redes { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 
-  .formulario { color: var(--tinta); background: #fff; padding: clamp(1.5rem, 4vw, 3rem); border: 0; align-self: start; border-radius: clamp(1rem, 2.5vw, 2rem); box-shadow: 0 2.5rem 4rem -2.5rem color-mix(in srgb, var(--acento) 45%, transparent), 0 1rem 2rem -1.5rem rgba(22, 18, 15, .25); }
+  .formulario { color: var(--tinta); background: #fff; padding: clamp(1.5rem, 4vw, 3rem); border: 0; align-self: start; border-radius: var(--radio); box-shadow: 0 2.5rem 4rem -2.5rem color-mix(in srgb, var(--acento) 45%, transparent), 0 1rem 2rem -1.5rem rgba(22, 18, 15, .25); }
   .nota { font-size: var(--t-s); margin: .5rem 0 1.5rem; }
   .campo { display: grid; gap: .4rem; margin-bottom: 1.25rem; }
   .campo-doble { display: grid; gap: 0 1.25rem; }
@@ -114,7 +114,7 @@ const lista = await servicios();
   label { font-size: var(--t-s); font-weight: 500; }
   input[type='text'], input[type='email'], input[type='tel'], select, textarea {
     font: inherit; color: var(--tinta); background: var(--papel); width: 100%;
-    border: 1px solid var(--borde-campo); border-radius: .75rem; padding: .75rem .9rem; min-height: 48px;
+    border: 1px solid var(--borde-campo); border-radius: var(--radio-peque); padding: .75rem .9rem; min-height: 48px;
   }
   textarea { resize: vertical; }
   input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; border-color: var(--tinta); }

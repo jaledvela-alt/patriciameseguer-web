@@ -102,7 +102,7 @@ const hermanos = lista.filter((o) => o.data.grupo === d.grupo && o.id !== s.id);
   .texto :global(h2:first-child) { margin-top: 0; }
   .texto :global(strong) { font-weight: 500; }
   /* Cada lista en una tarjeta blanca */
-  .bloque { background: #fff; border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); }
+  .bloque { background: #fff; border-radius: var(--radio); padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); }
   .lista li:last-child { border-bottom: 0; }
   .titulo-3 { margin-bottom: 1.25rem; }
   .lista { list-style: none; padding: 0; margin: 0; }

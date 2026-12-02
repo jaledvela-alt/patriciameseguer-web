@@ -65,10 +65,7 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
   .filtros button[aria-pressed='true'] span { color: var(--texto-claro); }
   .rejilla { display: grid; gap: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem); }
   @media (min-width: 48rem) {
-    .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-    .rejilla :global(.tarjeta:nth-child(even)) { margin-top: clamp(3rem, 8vw, 8rem); }
-    .rejilla :global(.tarjeta:nth-child(even)) { padding-inline: clamp(0rem, 4vw, 4rem); }
-    .rejilla.filtrada :global(.tarjeta:nth-child(even)) { margin-top: 0; padding-inline: 0; }
+    .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
   }
   .rejilla :global(.tarjeta[hidden]) { display: none; }
 </style>

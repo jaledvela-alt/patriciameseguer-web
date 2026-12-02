@@ -22,11 +22,11 @@ import { CONTACTO } from '../data/sitio';
 <style>
   .llamada { padding: 0 clamp(.5rem, 1.2vw, 1rem); }
   .llamada__lienzo { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; justify-items: end;
-    min-height: clamp(30rem, 80svh, 46rem); padding: clamp(1rem, 4vw, 4rem); border-radius: clamp(1.1rem, 2vw, 1.75rem); background: var(--noche); }
+    min-height: clamp(30rem, 80svh, 46rem); padding: clamp(1rem, 4vw, 4rem); border-radius: var(--radio); background: var(--noche); }
   .llamada__foto { position: absolute; inset: 0; z-index: -2; }
   .llamada__foto :global(picture), .llamada__foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .llamada__vidrio { position: absolute; inset: 0; z-index: -1; clip-path: inset(0 0 0 52%); }
-  .llamada__tarjeta { width: min(100%, 34rem); padding: clamp(1.75rem, 4vw, 3rem); border-radius: clamp(1rem, 1.6vw, 1.5rem); background: var(--papel);
+  .llamada__tarjeta { width: min(100%, 34rem); padding: clamp(1.75rem, 4vw, 3rem); border-radius: var(--radio); background: var(--papel);
     box-shadow: 0 2rem 4rem -2rem color-mix(in srgb, var(--noche) 60%, transparent); }
   .llamada__tarjeta .titulo-1 { font-size: clamp(1.8rem, 1.1rem + 1.8vw, 2.8rem); margin: 0 0 1.25rem; }
   .llamada__tarjeta p { color: var(--tinta-2); margin: 0; }

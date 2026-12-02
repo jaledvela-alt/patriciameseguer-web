@@ -40,7 +40,7 @@ const { imagen, alt = '', titulo, tenue, entradilla, migas, frances = false, pie
 <style>
   .cabpag { padding: .5rem clamp(.5rem, 1.2vw, 1rem) 0; }
   .cabpag__lienzo { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end;
-    min-height: min(78svh, 52rem); border-radius: clamp(1.1rem, 2vw, 1.75rem); background: var(--noche); color: var(--papel); }
+    min-height: min(78svh, 52rem); border-radius: var(--radio); background: var(--noche); color: var(--papel); }
   .cabpag--bajo .cabpag__lienzo { min-height: min(46svh, 32rem); }
   .cabpag__imagen { position: absolute; inset: 0; z-index: -2; }
   .cabpag__imagen :global(picture), .cabpag__imagen :global(img), .cabpag__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; }

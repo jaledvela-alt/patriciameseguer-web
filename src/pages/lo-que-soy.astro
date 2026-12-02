@@ -66,7 +66,7 @@ const citaB = corte > 0 ? SOBRE_MI.cita.slice(corte) : '';
   .sobre__texto .titulo-1 { margin-bottom: 1.5rem; }
   .entradilla { margin-bottom: 2.5rem; }
   /* Formación en tarjeta blanca con pasos numerados */
-  .formacion { margin-top: 3rem; max-width: var(--texto); background: #fff; border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); }
+  .formacion { margin-top: 3rem; max-width: var(--texto); background: #fff; border-radius: var(--radio); padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); }
   .formacion h2 { margin-bottom: 1rem; }
   .formacion ol { list-style: none; padding: 0; margin: 0; }
   .formacion li { display: grid; grid-template-columns: 2.5rem 1fr; padding: .7rem 0; border-bottom: 1px solid var(--linea); }
@@ -85,9 +85,9 @@ const citaB = corte > 0 ? SOBRE_MI.cita.slice(corte) : '';
   .cita__arco { position: absolute; z-index: -1; left: 50%; top: 8%; width: clamp(16rem, 40vw, 36rem); aspect-ratio: 1 / 1.3; margin-left: calc(clamp(16rem, 40vw, 36rem) / -2); border: 1px solid color-mix(in srgb, var(--papel) 18%, transparent); border-radius: 999px 999px 0 0; }
   .cita__texto { font-family: var(--serif); font-weight: 400; font-size: var(--t-2xl); line-height: 1.12; max-width: 26ch; margin: 0 auto; text-align: center; }
   /* Diseño social y sostenible sobre una banda amarillo sol */
-  .enfoque { display: grid; gap: 2rem; align-items: start; background: var(--sol); border-radius: clamp(1.1rem, 2vw, 1.75rem); margin: var(--ritmo) clamp(.5rem, 1.2vw, 1rem); max-width: none; padding: clamp(2.5rem, 6vw, 5.5rem) var(--margen); }
+  .enfoque { display: grid; gap: 2rem; align-items: start; background: var(--sol); border-radius: var(--radio); margin: var(--ritmo) clamp(.5rem, 1.2vw, 1rem); max-width: none; padding: clamp(2.5rem, 6vw, 5.5rem) var(--margen); }
   .enfoque .titulo-2 { --color-titulo: var(--tinta); }
-  .enfoque__tarjeta { background: #fff; border-radius: 1.25rem; padding: clamp(1.5rem, 3.5vw, 2.5rem); box-shadow: 0 1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); }
+  .enfoque__tarjeta { background: #fff; border-radius: var(--radio); padding: clamp(1.5rem, 3.5vw, 2.5rem); box-shadow: 0 1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); }
   .enfoque__tarjeta p:last-of-type { margin-bottom: 1rem; }
   @media (min-width: 64rem) { .enfoque { grid-template-columns: 5fr 6fr; gap: clamp(3rem, 7vw, 8rem); } }
 </style>

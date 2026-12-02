@@ -289,7 +289,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .portada { padding: .5rem clamp(.5rem, 1.2vw, 1rem) var(--ritmo); }
   .portada__lienzo { --arco: inset(0 0 0 54%); --arco-cerrado: inset(0 0 0 100%);
     position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end;
-    min-height: max(36rem, calc(100svh - 6rem)); border-radius: clamp(1.1rem, 2vw, 1.75rem); background: var(--noche); color: var(--papel); }
+    min-height: max(36rem, calc(100svh - 6rem)); border-radius: var(--radio); background: var(--noche); color: var(--papel); }
   .portada__fondo, .portada__ventana { position: absolute; inset: 0; }
   .portada__fondo { z-index: -3; }
   .portada__vidrio { position: absolute; inset: 0; z-index: -2; }
@@ -347,7 +347,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .obras--horizontal .obra { flex: 0 0 min(78vw, 68rem); }
   .obras--horizontal .obra__lienzo { min-height: min(62svh, 40rem); }
   .obra__lienzo { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: min(72svh, 44rem);
-    border-radius: clamp(1.1rem, 2vw, 1.75rem); background: var(--noche); color: var(--papel); text-decoration: none;
+    border-radius: var(--radio); background: var(--noche); color: var(--papel); text-decoration: none;
     box-shadow: 0 -1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 50%, transparent); }
   .obra__lienzo:hover { color: var(--papel); }
   .obra__fondo, .obra__nitida { position: absolute; inset: 0; }

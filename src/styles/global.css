@@ -15,6 +15,8 @@
   --arena: #ffd9c7;
   --texto-claro: #e8eaff;
   --coral: #ff6f59;
+  --radio: 8px;         /* esquinas de tarjetas, imágenes y lienzos */
+  --radio-peque: 6px;   /* campos de formulario y textos superpuestos */
   --coral-tinta: #ee5640;   /* coral algo más oscuro para texto grande sobre papel (contraste 3:1) */
   --lavanda: #b9c3ff;
   --borde-campo: #a39b91;
@@ -140,8 +142,8 @@ ul, ol { padding-left: 1.1em; }
 /* Formas: arcos y esquinas suaves para que las imágenes no sean siempre rectángulos */
 .forma-arco { border-radius: 999px 999px 0 0; overflow: hidden; }
 .forma-arco-inv { border-radius: 0 0 999px 999px; overflow: hidden; }
-.forma-suave { border-radius: clamp(1rem, 3vw, 2.5rem); overflow: hidden; }
-.forma-hoja { border-radius: clamp(3rem, 9vw, 8rem) 0 clamp(3rem, 9vw, 8rem) 0; overflow: hidden; }
+.forma-suave { border-radius: var(--radio); overflow: hidden; }
+.forma-hoja { border-radius: var(--radio); overflow: hidden; }
 .forma-circulo { border-radius: 50%; overflow: hidden; aspect-ratio: 1; }
 
 /* Profundidad: sombra teñida con el color de la obra */

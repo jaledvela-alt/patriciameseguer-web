@@ -140,7 +140,7 @@ const datos: [string, string | null][] = [
 
   .ficha__cuerpo { display: grid; gap: 2.5rem; padding-block: clamp(3rem, 7vw, 6rem); }
   /* Datos en tarjeta blanca */
-  .ficha__datos { background: #fff; border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); }
+  .ficha__datos { background: #fff; border-radius: var(--radio); padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); }
   .ficha__datos dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.25rem 1.5rem; }
   .ficha__datos dt { font-size: var(--t-s); letter-spacing: .01em; color: var(--tinta-2); margin-bottom: .2rem; }
   .ficha__datos dd { margin: 0; font-size: var(--t-s); }
@@ -162,7 +162,7 @@ const datos: [string, string | null][] = [
   .galeria-bloque { padding-bottom: clamp(3rem, 7vw, 6rem); }
   /* Galería: todas las fotos del mismo tamaño, en rejilla de tres */
   .galeria--tira { gap: clamp(1rem, 2vw, 1.5rem); }
-  .galeria--tira .galeria__item :global(img) { aspect-ratio: 3 / 2; object-fit: cover; border-radius: clamp(.75rem, 1.5vw, 1.25rem); }
+  .galeria--tira .galeria__item :global(img) { aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio); }
   @media (min-width: 40rem) { .galeria--tira { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 64rem) { .galeria--tira { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .galeria { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2.5vw, 2rem); }
@@ -174,7 +174,7 @@ const datos: [string, string | null][] = [
 
   /* Anterior y siguiente: tarjetas con la flecha en un círculo */
   .contiguos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 2vw, 1.5rem); padding-block: clamp(2.5rem, 5vw, 4rem); }
-  .contiguos a { text-decoration: none; display: flex; align-items: center; gap: 1rem; padding: clamp(1rem, 2.5vw, 1.75rem); background: #fff; border-radius: 1.25rem;
+  .contiguos a { text-decoration: none; display: flex; align-items: center; gap: 1rem; padding: clamp(1rem, 2.5vw, 1.75rem); background: #fff; border-radius: var(--radio);
     box-shadow: 0 1.25rem 2.5rem -1.75rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); transition: transform .35s var(--curva); }
   .contiguos a:hover { transform: translateY(-3px); color: var(--tinta); }
   .contiguos a > span:not(.contiguos__flecha) { display: grid; gap: .25rem; flex: 1; }

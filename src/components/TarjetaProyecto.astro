@@ -4,7 +4,7 @@ import { urlProyecto, claveDisciplina, tituloFrances, type Proyecto } from '../l
 import { colorProyecto } from '../lib/color';
 type Forma = 'recta' | 'arco' | 'suave' | 'hoja';
 interface Props { proyecto: Proyecto; sizes?: string; proporcion?: string; nivel?: 'h2' | 'h3'; forma?: Forma; class?: string }
-const { proyecto: p, sizes = '(min-width: 64rem) 50vw, 100vw', proporcion = '4 / 3', nivel = 'h3', forma = 'suave', class: clase } = Astro.props;
+const { proyecto: p, sizes = '(min-width: 64rem) 50vw, 100vw', proporcion = '3 / 2', nivel = 'h3', forma = 'suave', class: clase } = Astro.props;
 const color = await colorProyecto(p);
 const Titulo = nivel;
 const frances = tituloFrances(p);
@@ -22,7 +22,8 @@ const frances = tituloFrances(p);
   </a>
 </article>
 <style>
-  .tarjeta__enlace { display: block; text-decoration: none; color: inherit; }
+  .tarjeta { height: 100%; }
+  .tarjeta__enlace { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
   .tarjeta__enlace { position: relative; }
   .tarjeta__imagen { position: relative; overflow: hidden; background: color-mix(in srgb, var(--obra) 25%, var(--papel-2)); aspect-ratio: var(--proporcion); transition: box-shadow .4s var(--curva), transform .4s var(--curva); }
   /* Velo de color de la obra que se retira al pasar el ratón */
@@ -31,7 +32,7 @@ const frances = tituloFrances(p);
   .tarjeta__imagen :global(img), .tarjeta__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--curva); }
   .tarjeta__enlace:hover .tarjeta__imagen :global(img) { transform: scale(1.03); }
   /* Tarjeta blanca superpuesta sobre la parte baja de la foto */
-  .tarjeta__texto { position: relative; margin: -2.75rem clamp(.75rem, 2vw, 1.25rem) 0; padding: 1.1rem 1.25rem 1.2rem; background: #fff; border-radius: 1rem;
+  .tarjeta__texto { flex: 1; position: relative; margin: -2.75rem clamp(.75rem, 2vw, 1.25rem) 0; padding: 1.1rem 1.25rem 1.2rem; background: #fff; border-radius: var(--radio-peque);
     box-shadow: 0 1.25rem 2.5rem -1.5rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); transition: transform .4s var(--curva), box-shadow .4s var(--curva); }
   .tarjeta__enlace:hover .tarjeta__texto { transform: translateY(-4px); box-shadow: 0 1.75rem 3rem -1.5rem color-mix(in srgb, var(--noche) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 6%, transparent); }
   .tarjeta__titulo { font-family: var(--titulos); font-weight: 400; font-style: normal; color: var(--ciruela); font-size: clamp(1.35rem, 1.05rem + .9vw, 1.9rem); line-height: 1.1; }
