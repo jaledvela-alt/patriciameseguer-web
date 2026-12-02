@@ -35,7 +35,7 @@ const grupos = (Object.keys(GRUPOS_SERVICIO) as (keyof typeof GRUPOS_SERVICIO)[]
               </div>
               <div class="servicio__texto">
                 <span class="servicio__num">{String(++n).padStart(2, '0')}</span>
-                <h3 class="titulo-2">{s.data.titulo}</h3>
+                <h3 class="titulo-2 servicio__titulo">{s.data.titulo}</h3>
                 <p>{s.data.promesa}</p>
                 <span class="enlace-flecha">Ver servicio</span>
               </div>
@@ -65,6 +65,7 @@ const grupos = (Object.keys(GRUPOS_SERVICIO) as (keyof typeof GRUPOS_SERVICIO)[]
   .servicio a:hover .servicio__texto { transform: translateY(-4px); }
   .servicio__num { display: block; font-size: var(--t-xs); color: var(--tinta-2); margin-bottom: .5rem; font-variant-numeric: tabular-nums; }
   .servicio__texto p { margin: .6rem 0 .5rem; color: var(--tinta-2); font-size: var(--t-s); }
+  .servicio__texto :global(.servicio__titulo) { font-size: var(--t-titulo-tarjeta); line-height: 1.1; }
   @media (min-width: 56rem) {
     .grupo__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem); }
   }

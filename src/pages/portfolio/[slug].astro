@@ -152,7 +152,7 @@ const datos: [string, string | null][] = [
     .ficha__datos dl { grid-template-columns: 1fr; }
   }
 
-  .prosa :global(h2) { font-family: var(--serif); font-weight: 400; font-size: var(--t-xl); margin: 3rem 0 1.25rem; }
+  .prosa :global(h2) { font-family: var(--serif); font-weight: 400; font-size: var(--t-titulo-seccion); margin: 3rem 0 1.25rem; }
   .prosa :global(h2:first-child) { margin-top: 0; }
   .prosa :global(h3) { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: var(--t-l); margin: 2.25rem 0 1rem; }
   .prosa :global(ul) { max-width: var(--texto); margin: 0 0 1.25em; padding-left: 1.1em; }
@@ -183,7 +183,7 @@ const datos: [string, string | null][] = [
   .contiguos a:hover .contiguos__flecha { background: var(--coral); color: var(--sobre-coral); }
   .contiguos__ante { font-size: var(--t-xs); color: var(--tinta-2); }
   @media (max-width: 39.99rem) { .contiguos__flecha { display: none; } }
-  .contiguos__t { font-family: var(--serif); font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); line-height: 1.15; }
+  .contiguos__t { font-family: var(--serif); font-size: var(--t-titulo-tarjeta); line-height: 1.15; }
 
   .rel__titulo { margin-bottom: clamp(2rem, 4vw, 3rem); }
   .rel { display: grid; gap: 3rem clamp(1.5rem, 3vw, 3rem); }

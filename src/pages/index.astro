@@ -372,7 +372,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .obra__texto { padding: clamp(1.5rem, 4vw, 3.5rem); max-width: 42%; }
   .obra--derecha .obra__texto { justify-self: end; }
   .obra__num { display: block; font-size: var(--t-xs); color: color-mix(in srgb, var(--papel) 70%, transparent); margin-bottom: 1rem; font-variant-numeric: tabular-nums; }
-  .obra__titulo { margin: 0; font: 400 clamp(1.9rem, 1rem + 2.4vw, 3.6rem)/1 var(--titulos); letter-spacing: -.01em; color: var(--papel); }
+  .obra__titulo { margin: 0; font: 400 var(--t-titulo-tarjeta)/1.1 var(--titulos); letter-spacing: -.01em; color: var(--papel); }
   .obra__sub { margin: 1rem 0 0; color: color-mix(in srgb, var(--papel) 88%, transparent); max-width: 26rem; }
   .obra__meta { margin: .5rem 0 0; font-size: var(--t-xs); color: color-mix(in srgb, var(--papel) 70%, transparent); }
   .obra__ver { display: inline-flex; align-items: center; margin-top: 1.5rem; padding: .6em 1.2em; border-radius: 999px; background: var(--coral); color: var(--sobre-coral); font-weight: 400; font-size: var(--t-s); transition: background-color .25s var(--curva); }
@@ -437,7 +437,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .valores__arco { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
   .valores__punto { display: flex; align-items: baseline; gap: 1rem; padding-block: .75rem; border-top: 1px solid color-mix(in srgb, var(--papel) 18%, transparent); }
   .valores__num { font-size: var(--t-s); color: var(--texto-claro); font-variant-numeric: tabular-nums; }
-  .valores__nombre { font: 400 clamp(1.6rem, 1rem + 2vw, 2.6rem)/1 var(--titulos); color: var(--papel); }
+  .valores__nombre { font: 400 var(--t-titulo-tarjeta)/1.1 var(--titulos); color: var(--papel); }
   @media (min-width: 48rem) {
     .valores__arco { position: relative; display: block; aspect-ratio: 2.4 / 1; margin-inline: 12%; }
     .valores__arco::after { content: ''; position: absolute; inset: 0; z-index: -1; border: 1px solid color-mix(in srgb, var(--papel) 28%, transparent); border-bottom: 0; border-radius: 999px 999px 0 0; }
@@ -484,7 +484,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .servicios { display: grid; gap: 2.5rem; }
   .servicios__grupo ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--tinta); }
   .servicios__grupo li { border-bottom: 1px solid var(--linea); }
-  .servicios__grupo a { display: flex; align-items: center; gap: 1rem; padding: .85rem .5rem .85rem 0; text-decoration: none; font-family: var(--serif); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; }
+  .servicios__grupo a { display: flex; align-items: center; gap: 1rem; padding: .85rem .5rem .85rem 0; text-decoration: none; font-family: var(--serif); font-size: var(--t-titulo-tarjeta); line-height: 1.15; }
   .servicios__nombre { flex: 1; }
   /* Un círculo de color sólido por servicio, en los colores de la paleta */
   .servicios__punto { flex: none; width: 2.25rem; aspect-ratio: 1; border-radius: 50%; background: var(--c, var(--coral)); transition: transform .5s var(--curva); }
