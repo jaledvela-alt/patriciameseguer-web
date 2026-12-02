@@ -42,7 +42,7 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
 
 <style>
   /* Filtros en una píldora de cristal que se queda a mano al bajar */
-  .filtros { display: flex; flex-wrap: wrap; gap: .35rem; width: fit-content; max-width: 100%; padding: .35rem; margin: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+  .filtros { display: flex; flex-wrap: wrap; gap: .35rem; width: 100%; padding: .35rem; margin: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem);
     border-radius: 1.75rem; background: color-mix(in srgb, #fff 70%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     box-shadow: 0 1rem 2rem -1.5rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 6%, transparent); position: sticky; top: 5.25rem; z-index: 5; }
   .filtros:not([hidden]) { display: flex; }
@@ -51,6 +51,11 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
     .filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-radius: 999px; -webkit-overflow-scrolling: touch; }
     .filtros::-webkit-scrollbar { display: none; }
     .filtros button { flex: none; white-space: nowrap; }
+  }
+  @media (min-width: 48rem) {
+    /* En escritorio la barra ocupa todo el ancho y las categorías se reparten el espacio */
+    .filtros { flex-wrap: nowrap; border-radius: 999px; }
+    .filtros button { flex: 1 1 auto; white-space: nowrap; }
   }
   .filtros button {
     font: 500 var(--t-s) var(--sans); letter-spacing: .03em; color: var(--tinta);
