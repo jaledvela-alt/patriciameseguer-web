@@ -54,7 +54,7 @@ const activo = (href: string) =>
   .marca__nombre { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; letter-spacing: .01em; }
   .marca__lema { font-size: .6875rem; letter-spacing: .01em; color: var(--tinta-2); margin-top: .2rem; }
   .menu ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(1.25rem, 2.6vw, 2.75rem); align-items: center; }
-  .menu a { text-decoration: none; font-size: var(--t-s); font-weight: 500; letter-spacing: .04em; padding: .6rem 0; display: inline-block; position: relative; }
+  .menu a { text-decoration: none; font-size: var(--t-s); font-weight: 300; letter-spacing: .06em; padding: .6rem 0; display: inline-block; position: relative; }
   .menu a::after { content: ''; position: absolute; left: 0; right: 0; bottom: .3rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--curva); }
   .menu a:hover::after, .menu a[aria-current='page']::after { transform: scaleX(1); }
   .menu a.menu__cta { color: var(--tinta); background: var(--coral); padding: .62rem 1.15rem; border-radius: 999px; letter-spacing: .01em; transition: background-color .25s var(--curva); }
@@ -68,7 +68,7 @@ const activo = (href: string) =>
   @media (max-width: 47.99rem) {
     .menu-boton {
       display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; min-width: 44px; padding: 0 .25rem;
-      background: none; border: 0; font: 500 var(--t-s) var(--sans); letter-spacing: .06em; color: var(--tinta); cursor: pointer;
+      background: none; border: 0; font: 300 var(--t-s) var(--sans); letter-spacing: .06em; color: var(--tinta); cursor: pointer;
     }
     .menu-boton__icono, .menu-boton__icono::before { display: block; width: 22px; height: 1px; background: currentColor; position: relative; transition: transform .3s var(--curva); }
     .menu-boton__icono::before { content: ''; position: absolute; top: 6px; }
