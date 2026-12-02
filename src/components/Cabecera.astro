@@ -54,10 +54,10 @@ const activo = (href: string) =>
   .marca__nombre { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; letter-spacing: .01em; }
   .marca__lema { font-size: .6875rem; letter-spacing: .01em; color: var(--tinta-2); margin-top: .2rem; }
   .menu ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(1.25rem, 2.6vw, 2.75rem); align-items: center; }
-  .menu a { text-decoration: none; font-size: var(--t-s); font-weight: 300; letter-spacing: .06em; padding: .6rem 0; display: inline-block; position: relative; }
+  .menu a { text-decoration: none; font-size: .875rem; font-weight: 400; letter-spacing: .06em; padding: .6rem 0; display: inline-block; position: relative; }
   .menu a::after { content: ''; position: absolute; left: 0; right: 0; bottom: .3rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--curva); }
   .menu a:hover::after, .menu a[aria-current='page']::after { transform: scaleX(1); }
-  .menu a.menu__cta { color: var(--tinta); background: var(--coral); padding: .62rem 1.15rem; border-radius: 999px; letter-spacing: .01em; transition: background-color .25s var(--curva); }
+  .menu a.menu__cta { color: var(--tinta); background: var(--coral); padding: .55rem 1.05rem; border-radius: 999px; letter-spacing: .01em; transition: background-color .25s var(--curva); }
   .menu a.menu__cta::after { display: none; }
   /* Al pasar el cursor, Contacto se invierte: fondo transparente con borde y texto en coral */
   .menu a.menu__cta { box-shadow: inset 0 0 0 1.5px var(--coral); transition: background-color .25s var(--curva), color .25s var(--curva); }
