@@ -21,7 +21,7 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
   descripcion="Proyectos de Patricia Meseguer: interiorismo, rehabilitación, retail y escaparatismo, diseño efímero y escenografía. Filtra por disciplina."
   jsonld={[migas([{ nombre: 'Proyectos', url: '/lo-que-proyecto/' }])]}
 >
-  <CabeceraPagina bajo imagen={portada.data.portada.src} titulo="Proyectos" entradilla={PROYECTOS_INTRO} pie={{ texto: portada.data.titulo, href: `/portfolio/${portada.id}/` }} />
+  <CabeceraPagina bajo liso imagen={portada.data.portada.src} titulo="Proyectos" entradilla={PROYECTOS_INTRO} pie={{ texto: portada.data.titulo, href: `/portfolio/${portada.id}/` }} />
 
   <section class="contenedor" aria-label="Lista de proyectos">
     <div class="filtros" role="group" aria-label="Filtrar por disciplina" hidden>

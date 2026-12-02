@@ -3,7 +3,7 @@
 import Foto from './Foto.astro';
 interface Miga { texto: string; href?: string }
 interface Props {
-  imagen: string;
+  imagen?: string;
   alt?: string;            // si la imagen aporta información; si no, decorativa
   titulo: string;
   tenue?: string;          // cola del título en tono tenue
@@ -14,15 +14,18 @@ interface Props {
   bajo?: boolean;          // cabecera más baja
   transicion?: string;     // nombre de la transición compartida con la tarjeta del proyecto
   vidrio?: boolean;        // con cristal acanalado; por defecto la obra se ve nítida
+  liso?: boolean;          // sin imagen: fondo liso en coral
 }
-const { imagen, alt = '', titulo, tenue, entradilla, migas, frances = false, pie, bajo = false, vidrio = false, transicion } = Astro.props;
+const { imagen, alt = '', titulo, tenue, entradilla, migas, frances = false, pie, bajo = false, vidrio = false, liso = false, transicion } = Astro.props;
 ---
-<header class:list={['cabpag', { 'cabpag--bajo': bajo, 'cabpag--nitida': !vidrio }]}>
+<header class:list={['cabpag', { 'cabpag--bajo': bajo, 'cabpag--nitida': !vidrio, 'cabpag--liso': liso }]}>
   <div class="cabpag__lienzo">
-    <div class="cabpag__imagen" aria-hidden={alt ? undefined : 'true'} style={transicion ? `view-transition-name: ${transicion}` : undefined}>
-      <Foto src={imagen} alt={alt} prioridad sizes="100vw" anchos={[800, 1200, 1600, 2200]} />
-    </div>
-    <span class={vidrio ? "cabpag__vidrio vidrio-acanalado" : "cabpag__velo"} aria-hidden="true"></span>
+    {!liso && imagen && (
+      <div class="cabpag__imagen" aria-hidden={alt ? undefined : 'true'} style={transicion ? `view-transition-name: ${transicion}` : undefined}>
+        <Foto src={imagen} alt={alt} prioridad sizes="100vw" anchos={[800, 1200, 1600, 2200]} />
+      </div>
+    )}
+    {!liso && <span class={vidrio ? "cabpag__vidrio vidrio-acanalado" : "cabpag__velo"} aria-hidden="true"></span>}
     <div class="cabpag__texto">
       {migas && (
         <nav aria-label="Migas de pan" class="cabpag__migas">
@@ -33,7 +36,7 @@ const { imagen, alt = '', titulo, tenue, entradilla, migas, frances = false, pie
       {entradilla && <p class="cabpag__entradilla">{entradilla}</p>}
       <slot />
     </div>
-    {pie && <a class="cabpag__pie" href={pie.href}>{pie.texto}</a>}
+    {pie && !liso && <a class="cabpag__pie" href={pie.href}>{pie.texto}</a>}
   </div>
 </header>
 
@@ -42,6 +45,10 @@ const { imagen, alt = '', titulo, tenue, entradilla, migas, frances = false, pie
   .cabpag__lienzo { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end;
     min-height: min(78svh, 52rem); border-radius: var(--radio); background: var(--noche); color: var(--papel); }
   .cabpag--bajo .cabpag__lienzo { min-height: min(46svh, 32rem); }
+  /* Fondo liso en coral, con el texto en gris oscuro (5:1) */
+  .cabpag--liso .cabpag__lienzo { background: var(--coral); color: var(--sobre-coral); }
+  .cabpag--liso .cabpag__titulo { --color-titulo: var(--sobre-coral); }
+  .cabpag--liso .cabpag__entradilla, .cabpag--liso .cabpag__migas { color: var(--sobre-coral); }
   .cabpag__imagen { position: absolute; inset: 0; z-index: -2; }
   .cabpag__imagen :global(picture), .cabpag__imagen :global(img), .cabpag__imagen :global(.foto-pendiente) { width: 100%; height: 100%; object-fit: cover; }
   .cabpag__vidrio { position: absolute; inset: 0; z-index: -1; clip-path: inset(0 44% 0 0); }

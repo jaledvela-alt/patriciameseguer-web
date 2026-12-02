@@ -21,7 +21,7 @@ const grupos = (Object.keys(GRUPOS_SERVICIO) as (keyof typeof GRUPOS_SERVICIO)[]
   descripcion="Interiorismo, rehabilitación, retail, museografía, escenografía, dirección de arte y diseño efímero: qué hago y cómo trabajo, desde Murcia."
   jsonld={[migas([{ nombre: 'Servicios', url: '/lo-que-hago/' }])]}
 >
-  <CabeceraPagina bajo imagen={obra.data.portada.src} titulo="Servicios" entradilla="Diseño espacios para habitar, vender, exponer y emocionar. Cada encargo parte de escucharte y de entender el lugar." pie={{ texto: obra.data.titulo, href: `/portfolio/${obra.id}/` }} />
+  <CabeceraPagina bajo liso imagen={obra.data.portada.src} titulo="Servicios" entradilla="Diseño espacios para habitar, vender, exponer y emocionar. Cada encargo parte de escucharte y de entender el lugar." pie={{ texto: obra.data.titulo, href: `/portfolio/${obra.id}/` }} />
 
   {grupos.map((g) => (
     <section class="contenedor grupo" aria-labelledby={`grupo-${g.clave}`}>
