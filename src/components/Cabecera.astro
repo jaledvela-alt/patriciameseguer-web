@@ -59,8 +59,10 @@ const activo = (href: string) =>
   .menu a:hover::after, .menu a[aria-current='page']::after { transform: scaleX(1); }
   .menu a.menu__cta { color: var(--tinta); background: var(--coral); padding: .62rem 1.15rem; border-radius: 999px; letter-spacing: .01em; transition: background-color .25s var(--curva); }
   .menu a.menu__cta::after { display: none; }
-  .menu a.menu__cta:hover { background: var(--sol); color: var(--tinta); }
-  .menu a.menu__cta[aria-current='page'] { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--tinta); }
+  /* Al pasar el cursor, Contacto se invierte: fondo transparente con borde y texto en coral */
+  .menu a.menu__cta { box-shadow: inset 0 0 0 1.5px var(--coral); transition: background-color .25s var(--curva), color .25s var(--curva); }
+  .menu a.menu__cta:hover { background: transparent; color: var(--coral-tinta); }
+  .menu a.menu__cta[aria-current='page'] { box-shadow: inset 0 0 0 1.5px var(--coral), 0 0 0 2px var(--papel), 0 0 0 4px var(--tinta); }
   .menu-boton { display: none; }
 
   @media (max-width: 47.99rem) {
