@@ -25,9 +25,9 @@ const filtros = DISCIPLINAS.filter((d) => todos.some((p) => p.data.disciplinas.i
 
   <section class="contenedor" aria-label="Lista de proyectos">
     <div class="filtros" role="group" aria-label="Filtrar por disciplina" hidden>
-      <button type="button" aria-pressed="true" data-filtro="todos">Todos <span>{todos.length}</span></button>
+      <button type="button" aria-pressed="true" data-filtro="todos">Todos</button>
       {filtros.map((f) => (
-        <button type="button" aria-pressed="false" data-filtro={f.clave}>{f.nombre} <span>{f.total}</span></button>
+        <button type="button" aria-pressed="false" data-filtro={f.clave}>{f.nombre}</button>
       ))}
     </div>
     <p class="visualmente-oculto" aria-live="polite" id="estado-filtro"></p>
