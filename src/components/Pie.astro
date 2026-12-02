@@ -1,12 +1,12 @@
 ---
 import { CONTACTO, MENU, SITIO } from '../data/sitio';
+import logo from '../assets/marca/logo.svg?raw';
 const anio = new Date().getFullYear();
 ---
 <footer class="pie">
   <div class="contenedor pie__rejilla">
     <div class="pie__marca">
-      <p class="pie__nombre">Patricia Meseguer</p>
-      <p class="pie__lema">{SITIO.lema}</p>
+      <p class="pie__logo"><span class="visualmente-oculto">Patricia Meseguer, arquitectura emocional</span><span aria-hidden="true" set:html={logo} /></p>
       <p class="secundario">Interiorista y diseñadora de espacios en {SITIO.ciudad}.</p>
     </div>
     <div>
@@ -46,8 +46,8 @@ const anio = new Date().getFullYear();
   .pie__gigante { margin: clamp(2rem, 5vw, 4rem) 0 0; max-width: none; text-align: center; white-space: nowrap; user-select: none;
     font: 400 6.2vw/.78 var(--titulos); text-transform: uppercase; letter-spacing: -.01em; translate: 0 .2em; color: var(--coral-tinta); }
   .pie__rejilla { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
-  .pie__nombre { font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; margin: 0; }
-  .pie__lema { font-size: var(--t-xs); letter-spacing: .01em; font-style: italic; color: var(--tinta-2); margin: .4rem 0 1rem; }
+  .pie__logo { margin: 0 0 1.25rem; --logo-simbolo: var(--coral); }
+  .pie__logo :global(svg) { display: block; height: 56px; width: auto; max-width: 100%; }
   .pie__lista { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
   .pie__lista a { text-decoration: none; display: inline-block; padding-block: .2rem; }
   .pie__lista a:hover { text-decoration: underline; }

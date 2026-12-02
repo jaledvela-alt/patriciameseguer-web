@@ -1,8 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import { MENU, SITIO } from '../data/sitio';
-import { cargarImagen } from '../lib/imagenes';
-const logo = await cargarImagen('marca/logo-patricia-meseguer.png');
+import logo from '../assets/marca/logo.svg?raw';
 const ruta = Astro.url.pathname;
 const activo = (href: string) =>
   ruta === href ||
@@ -12,14 +10,7 @@ const activo = (href: string) =>
 <header class="cabecera">
   <div class="cabecera__barra">
     <a class="marca" href="/" aria-label={`${SITIO.nombre}, ${SITIO.lema}. Ir al inicio`}>
-      {logo ? (
-        <Image src={logo} alt="" height={40} loading="eager" class="marca__logo" />
-      ) : (
-        <span class="marca__texto" aria-hidden="true">
-          <span class="marca__nombre">Patricia Meseguer</span>
-          <span class="marca__lema">{SITIO.lema}</span>
-        </span>
-      )}
+      <span class="marca__logo" aria-hidden="true" set:html={logo} />
     </a>
     <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal">
       <span class="menu-boton__texto">Menú</span>
@@ -48,11 +39,9 @@ const activo = (href: string) =>
     background: color-mix(in srgb, var(--papel) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
     box-shadow: 0 .75rem 2.5rem -1.25rem color-mix(in srgb, var(--noche) 35%, transparent), inset 0 0 0 1px rgba(255, 255, 255, .55), 0 0 0 1px color-mix(in srgb, var(--tinta) 6%, transparent); transition: box-shadow .3s var(--curva), background-color .3s var(--curva); }
   .cabecera.flotando .cabecera__barra { background: color-mix(in srgb, var(--papel) 62%, transparent); box-shadow: 0 1rem 3rem -1rem color-mix(in srgb, var(--noche) 45%, transparent), inset 0 0 0 1px rgba(255, 255, 255, .55), 0 0 0 1px color-mix(in srgb, var(--tinta) 8%, transparent); }
-  .marca { text-decoration: none; display: inline-flex; align-items: center; }
-  .marca__logo { height: 40px; width: auto; }
-  .marca__texto { display: grid; line-height: 1.1; }
-  .marca__nombre { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; letter-spacing: .01em; }
-  .marca__lema { font-size: .6875rem; letter-spacing: .01em; color: var(--tinta-2); margin-top: .2rem; }
+  .marca { text-decoration: none; display: inline-flex; align-items: center; --logo-simbolo: var(--coral); }
+  .marca__logo { display: block; }
+  .marca__logo :global(svg) { display: block; height: 40px; width: auto; }
   .menu ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(1.25rem, 2.6vw, 2.75rem); align-items: center; }
   .menu a { text-decoration: none; font-size: .875rem; font-weight: 400; letter-spacing: .06em; padding: .6rem 0; display: inline-block; position: relative; }
   .menu a::after { content: ''; position: absolute; left: 0; right: 0; bottom: .3rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--curva); }
@@ -76,7 +65,7 @@ const activo = (href: string) =>
     .menu-boton[aria-expanded='true'] .menu-boton__icono { transform: rotate(45deg); }
     .menu-boton[aria-expanded='true'] .menu-boton__icono::before { transform: translateY(-6px) rotate(-90deg); }
     .cabecera__barra { flex-wrap: wrap; gap: 0 1rem; min-height: 3.5rem; border-radius: 1.75rem; padding: .25rem .75rem .25rem 1.25rem; }
-    .marca__logo { height: 32px; }
+    .marca__logo :global(svg) { height: 34px; }
     .menu { flex-basis: 100%; }
     :global(.js) .menu { display: none; }
     :global(.js) .menu.abierto { display: block; }
