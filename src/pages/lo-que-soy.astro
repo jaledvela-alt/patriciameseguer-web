@@ -40,14 +40,6 @@ const citaB = corte > 0 ? SOBRE_MI.cita.slice(corte) : '';
     </div>
   </section>
 
-  <section class="enfoque" aria-labelledby="t-enfoque">
-    <h2 id="t-enfoque" class="titulo-2">Diseño social y sostenible</h2>
-    <div class="enfoque__tarjeta">
-      <p>Trabajo con una red de profesionales y proveedores de confianza. En mis proyectos el diseño social adquiere cada vez más peso: crear diseños coherentes, conscientes y responsables, y espacios y procesos de colaboración a favor de nuestra sociedad.</p>
-      <p>Busco materiales resistentes, de fácil montaje y sostenibles, para que cada espacio se integre de forma armónica en su entorno.</p>
-      <a class="enlace-flecha" href="/lo-que-proyecto/">Ver mis proyectos</a>
-    </div>
-  </section>
 </Base>
 
 <style>
@@ -83,10 +75,4 @@ const citaB = corte > 0 ? SOBRE_MI.cita.slice(corte) : '';
   .cita { position: relative; overflow: hidden; isolation: isolate; color: var(--papel); background: var(--vino); padding-block: var(--ritmo); }
   .cita__arco { position: absolute; z-index: -1; left: 50%; top: 8%; width: clamp(16rem, 40vw, 36rem); aspect-ratio: 1 / 1.3; margin-left: calc(clamp(16rem, 40vw, 36rem) / -2); border: 1px solid color-mix(in srgb, var(--papel) 18%, transparent); border-radius: 999px 999px 0 0; }
   .cita__texto { font-family: var(--serif); font-weight: 400; font-size: var(--t-2xl); line-height: 1.12; max-width: 26ch; margin: 0 auto; text-align: center; }
-  /* Diseño social y sostenible sobre una banda amarillo sol */
-  .enfoque { display: grid; gap: 2rem; align-items: start; background: var(--sol); border-radius: var(--radio); margin: var(--ritmo) clamp(.5rem, 1.2vw, 1rem); max-width: none; padding: clamp(2.5rem, 6vw, 5.5rem) var(--margen); }
-  .enfoque .titulo-2 { --color-titulo: var(--tinta); }
-  .enfoque__tarjeta { background: #fff; border-radius: var(--radio); padding: clamp(1.5rem, 3.5vw, 2.5rem); box-shadow: 0 1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--tinta) 5%, transparent); }
-  .enfoque__tarjeta p:last-of-type { margin-bottom: 1rem; }
-  @media (min-width: 64rem) { .enfoque { grid-template-columns: 5fr 6fr; gap: clamp(3rem, 7vw, 8rem); } }
 </style>
