@@ -93,7 +93,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
       <h2 id="titulo-destacados" class="titulo-2">Proyectos</h2>
       <a class="enlace-flecha" href="/lo-que-proyecto/">Todos los proyectos</a>
     </div>
-    <!-- Cada proyecto como la portada: cristal acanalado con el texto y la obra nítida al lado. Se apilan al bajar -->
+    <!-- Cada proyecto como la portada: cristal acanalado con el texto y la obra nítida al lado. En escritorio pasan en horizontal al bajar -->
     <div class="obras">
       {destacados.map((p, i) => (
         <article class:list={['obra', { 'obra--derecha': i % 2 === 1 }]}>
@@ -237,6 +237,30 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   mm.add({ ancho: '(min-width: 48rem)', estrecho: '(max-width: 47.99rem)', mover: '(prefers-reduced-motion: no-preference)' }, (ctx) => {
     const { ancho, mover } = ctx.conditions as { ancho: boolean; mover: boolean };
     if (!mover) return;
+    let limpiar = () => {};
+    // Proyectos: la sección se queda fija y las obras pasan en horizontal; dentro de cada una la obra nítida se desliza un poco (paralaje)
+    if (ancho) {
+      const obras = document.querySelector<HTMLElement>('.obras');
+      if (obras) {
+        obras.classList.add('obras--horizontal');
+        const seccion = obras.closest<HTMLElement>('.seccion--destacados')!;
+        // Lo que sobresale la fila de obras por la derecha de la pantalla (medido sin el desplazamiento de GSAP)
+        const distancia = () => {
+          const izquierda = seccion.getBoundingClientRect().left + parseFloat(getComputedStyle(seccion).paddingLeft);
+          return Math.max(0, obras.scrollWidth - (document.documentElement.clientWidth - izquierda) + parseFloat(getComputedStyle(seccion).paddingRight));
+        };
+        const recorrido = gsap.to(obras, {
+          x: () => -distancia(), ease: 'none',
+          scrollTrigger: { trigger: '.seccion--destacados', start: 'top top+=88', end: () => '+=' + distancia(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 },
+        });
+        obras.querySelectorAll<HTMLElement>('.obra').forEach((o) => {
+          gsap.fromTo(o.querySelector('.obra__nitida picture'), { xPercent: 5, scale: 1.12 }, { xPercent: -5, scale: 1.12, ease: 'none',
+            scrollTrigger: { trigger: o, containerAnimation: recorrido, start: 'left right', end: 'right left', scrub: true } });
+        });
+        limpiar = () => obras.classList.remove('obras--horizontal');
+      }
+    }
+
     const tl = gsap.timeline({
       scrollTrigger: { trigger: '.momento', start: 'top top', end: '+=120%', pin: true, scrub: 0.6, anticipatePin: 1 },
     });
@@ -255,7 +279,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
         .fromTo('.valores__punto--1', { autoAlpha: 0, y: 40, scale: .8 }, { autoAlpha: 1, y: 0, scale: 1, duration: .3 }, .05)
         .fromTo('.valores__punto--2', { autoAlpha: 0, y: 40, scale: .8 }, { autoAlpha: 1, y: 0, scale: 1, duration: .3 }, .4)
         .fromTo('.valores__punto--3', { autoAlpha: 0, y: 40, scale: .8 }, { autoAlpha: 1, y: 0, scale: 1, duration: .3 }, .7);
-    }
+    }    return () => limpiar();
   });
 
 </script>
@@ -317,8 +341,11 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   /* Proyectos destacados: tarjetas grandes que se apilan al bajar, con el mismo cristal que la portada */
   .seccion--destacados { padding-top: clamp(2rem, 4vw, 3.5rem); }
   .obras { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
-  .obra { position: sticky; top: calc(5.5rem + var(--n, 0) * .75rem); }
-  .obra:nth-child(1) { --n: 0; } .obra:nth-child(2) { --n: 1; } .obra:nth-child(3) { --n: 2; } .obra:nth-child(4) { --n: 3; }
+  .obra { position: relative; }
+  /* Galería horizontal (la activa GSAP en escritorio): la sección se queda fija y las obras pasan de derecha a izquierda */
+  .obras--horizontal { display: flex; gap: clamp(1rem, 2vw, 1.5rem); width: max-content; will-change: transform; }
+  .obras--horizontal .obra { flex: 0 0 min(78vw, 68rem); }
+  .obras--horizontal .obra__lienzo { min-height: min(62svh, 40rem); }
   .obra__lienzo { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: min(72svh, 44rem);
     border-radius: clamp(1.1rem, 2vw, 1.75rem); background: var(--noche); color: var(--papel); text-decoration: none;
     box-shadow: 0 -1.5rem 3rem -2rem color-mix(in srgb, var(--noche) 50%, transparent); }
@@ -331,6 +358,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .obra__lienzo:hover .obra__nitida { clip-path: inset(0 0 0 36%); }
   .obra--derecha .obra__lienzo:hover .obra__nitida { clip-path: inset(0 36% 0 0); }
   .obra__fondo :global(picture), .obra__fondo :global(img), .obra__nitida :global(picture), .obra__nitida :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .obra__nitida :global(picture) { display: block; }
   .obra__nitida :global(img) { transition: transform 1.2s var(--curva); }
   .obra__lienzo:hover .obra__nitida :global(img) { transform: scale(1.03); }
   .obra__texto { padding: clamp(1.5rem, 4vw, 3.5rem); max-width: 42%; }
