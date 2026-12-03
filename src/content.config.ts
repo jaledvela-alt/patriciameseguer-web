@@ -7,6 +7,7 @@ const imagen = z.object({
   alt: z.string(),
   tipo: z.enum(['foto', 'plano']).default('foto'),
   oculta: z.boolean().default(false),
+  grupo: z.string().optional(), // p. ej. «Propuesta conceptual» o «Proyecto realizado»
 });
 
 const lista = z.array(z.string()).nullish().transform((v) => v ?? []);

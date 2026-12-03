@@ -36,6 +36,13 @@ const relacionados = [
 const visibles = d.imagenes.filter((i) => !i.oculta && i.src !== d.portada.src);
 const portadaImg = d.imagenes.find((i) => i.src === d.portada.src) ?? { src: d.portada.src, alt: d.portada.alt, tipo: 'foto' as const };
 const fotos = [portadaImg, ...visibles.filter((i) => i.tipo === 'foto')];
+// Si las imágenes traen grupo, se muestran en bloques con su rótulo, en el orden en que llegan
+const bloques = fotos.reduce<{ grupo?: string; fotos: typeof fotos }[]>((acc, i) => {
+  const ultimo = acc[acc.length - 1];
+  if (ultimo && ultimo.grupo === i.grupo) ultimo.fotos.push(i); else acc.push({ grupo: i.grupo, fotos: [i] });
+  return acc;
+}, []);
+const conGrupos = bloques.some((b) => b.grupo);
 // Los planos y bocetos no se muestran en la web (decisión de Jaled, 2026-12-01)
 
 // Versión grande para el visor
@@ -96,16 +103,21 @@ const datos: [string, string | null][] = [
     {fotos.length > 0 && (
       <section class="contenedor galeria-bloque" aria-labelledby="titulo-imagenes">
         <h2 id="titulo-imagenes" class="antetitulo">Imágenes</h2>
-        <ul class="galeria galeria--tira">
-          {fotos.map((i) => (
-            <li>
-              <button type="button" class="galeria__item" data-grande={grandes[i.src]} data-alt={i.alt} disabled={!grandes[i.src]}>
-                <Foto src={i.src} alt={i.alt} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 100vw" proporcion="3 / 2" anchos={[480, 800, 1200, 1600]} />
-                <span class="visualmente-oculto">Ampliar imagen</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        {bloques.map((b) => (
+          <div class="galeria-grupo">
+            {b.grupo && <h3 class="galeria-grupo__titulo">{b.grupo}</h3>}
+            <ul class:list={['galeria', 'galeria--tira', { 'galeria--dos': conGrupos || fotos.length % 3 !== 0 && fotos.length % 2 === 0 }]}>
+              {b.fotos.map((i) => (
+                <li>
+                  <button type="button" class="galeria__item" data-grande={grandes[i.src]} data-alt={i.alt} disabled={!grandes[i.src]}>
+                    <Foto src={i.src} alt={i.alt} sizes="(min-width: 64rem) 46vw, (min-width: 40rem) 46vw, 100vw" proporcion="3 / 2" anchos={[480, 800, 1200, 1600]} />
+                    <span class="visualmente-oculto">Ampliar imagen</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
     )}
 
@@ -164,7 +176,9 @@ const datos: [string, string | null][] = [
   .galeria--tira { gap: clamp(1rem, 2vw, 1.5rem); }
   .galeria--tira .galeria__item :global(img) { aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio); }
   @media (min-width: 40rem) { .galeria--tira { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 64rem) { .galeria--tira { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .galeria--tira:not(.galeria--dos) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .galeria-grupo + .galeria-grupo { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .galeria-grupo__titulo { font: 400 var(--t-titulo-tarjeta)/1.1 var(--titulos); margin: 0 0 1.25rem; }
   .galeria { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2.5vw, 2rem); }
   .galeria li { margin: 0; }
   .galeria__item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
