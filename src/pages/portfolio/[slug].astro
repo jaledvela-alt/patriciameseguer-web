@@ -1,6 +1,5 @@
 ---
 import { render } from 'astro:content';
-import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import CabeceraPagina from '../../components/CabeceraPagina.astro';
@@ -45,13 +44,6 @@ const bloques = fotos.reduce<{ grupo?: string; fotos: typeof fotos }[]>((acc, i)
 const conGrupos = bloques.some((b) => b.grupo);
 // Los planos y bocetos no se muestran en la web (decisión de Jaled, 2026-12-01)
 
-// Versión grande para el visor
-async function grande(src: string) {
-  const img = await cargarImagen(src);
-  if (!img) return undefined;
-  return (await getImage({ src: img, width: Math.min(img.width, 2000), format: 'webp', quality: 80 })).src;
-}
-const grandes = Object.fromEntries(await Promise.all(fotos.map(async (i) => [i.src, await grande(i.src)])));
 
 const datos: [string, string | null][] = [
   ...(d.cliente ? [['Cliente', d.cliente] as [string, string]] : []),
@@ -100,24 +92,27 @@ const datos: [string, string | null][] = [
       </div>
     </div>
 
+    <!-- Galería: en ordenador la sección se queda fija y las imágenes pasan en horizontal al bajar; en móvil se deslizan con el dedo -->
     {fotos.length > 0 && (
-      <section class="contenedor galeria-bloque" aria-labelledby="titulo-imagenes">
-        <h2 id="titulo-imagenes" class="antetitulo">Imágenes</h2>
-        {bloques.map((b) => (
-          <div class="galeria-grupo">
-            {b.grupo && <h3 class="galeria-grupo__titulo">{b.grupo}</h3>}
-            <ul class:list={['galeria', 'galeria--tira', { 'galeria--dos': conGrupos || fotos.length % 3 !== 0 && fotos.length % 2 === 0 }]}>
-              {b.fotos.map((i) => (
-                <li>
-                  <button type="button" class="galeria__item" data-grande={grandes[i.src]} data-alt={i.alt} disabled={!grandes[i.src]}>
-                    <Foto src={i.src} alt={i.alt} sizes="(min-width: 64rem) 46vw, (min-width: 40rem) 46vw, 100vw" proporcion="3 / 2" anchos={[480, 800, 1200, 1600]} />
-                    <span class="visualmente-oculto">Ampliar imagen</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+      <section class="galeria-bloque" aria-labelledby="titulo-imagenes">
+        <div class="contenedor galeria__cabeza">
+          <h2 id="titulo-imagenes" class="antetitulo">Imágenes</h2>
+          {conGrupos && <p class="galeria__grupo" aria-hidden="true">{fotos[0].grupo}</p>}
+          <p class="galeria__contador" aria-hidden="true">{`01 / ${String(fotos.length).padStart(2, '0')}`}</p>
+        </div>
+        <div class="galeria__ventana">
+          <ul class="galeria__pista" tabindex="0" aria-label="Imágenes del proyecto; desliza o usa las flechas para pasar">
+            {fotos.map((i, n) => (
+              <li class="galeria__diapo" data-grupo={i.grupo ?? ''}>
+                <figure>
+                  <Foto src={i.src} alt={i.alt} sizes="(min-width: 64rem) 70vw, 88vw" anchos={[480, 800, 1200, 1600, 2000]} prioridad={n === 0} />
+                  {i.grupo && <figcaption class="visualmente-oculto">{i.grupo}</figcaption>}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="contenedor"><span class="galeria__progreso" aria-hidden="true"><span></span></span></div>
       </section>
     )}
 
@@ -134,11 +129,6 @@ const datos: [string, string | null][] = [
     </div>
   </section>
 
-  <dialog class="visor" aria-label="Imagen ampliada">
-    <form method="dialog"><button class="visor__cerrar" aria-label="Cerrar">Cerrar ×</button></form>
-    <img alt="" />
-    <p class="visor__pie"></p>
-  </dialog>
 </Base>
 
 <style>
@@ -171,20 +161,24 @@ const datos: [string, string | null][] = [
   .prosa :global(li) { margin-bottom: .4em; }
   .prosa :global(li::marker) { color: var(--acento); }
 
-  .galeria-bloque { padding-bottom: clamp(3rem, 7vw, 6rem); }
-  /* Galería: todas las fotos del mismo tamaño, en rejilla de tres */
-  .galeria--tira { gap: clamp(1rem, 2vw, 1.5rem); }
-  .galeria--tira .galeria__item :global(img) { aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio); }
-  @media (min-width: 40rem) { .galeria--tira { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 64rem) { .galeria--tira:not(.galeria--dos) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .galeria-grupo + .galeria-grupo { margin-top: clamp(2.5rem, 5vw, 4rem); }
-  .galeria-grupo__titulo { font: 400 var(--t-titulo-tarjeta)/1.1 var(--titulos); margin: 0 0 1.25rem; }
-  .galeria { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2.5vw, 2rem); }
-  .galeria li { margin: 0; }
-  .galeria__item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-  .galeria__item:disabled { cursor: default; }
-  .galeria__item :global(img) { width: 100%; transition: filter .6s var(--curva); }
-  .galeria__item:hover :global(img) { filter: brightness(1.05); }
+  .galeria-bloque { padding-bottom: clamp(3rem, 7vw, 6rem); overflow: hidden; }
+  .galeria__cabeza { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 1.25rem; }
+  .galeria__cabeza .antetitulo { margin: 0; }
+  .galeria__grupo { margin: 0; font: 400 var(--t-titulo-tarjeta)/1.1 var(--titulos); transition: opacity .3s var(--curva); }
+  .galeria__grupo.cambiando { opacity: 0; }
+  .galeria__contador { margin: 0 0 0 auto; font-size: var(--t-s); font-variant-numeric: tabular-nums; color: var(--tinta-2); }
+  .galeria__pista { list-style: none; margin: 0; display: flex; gap: clamp(1rem, 2vw, 1.5rem); padding: 0 var(--margen);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margen); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .galeria__pista::-webkit-scrollbar { display: none; }
+  .galeria__pista:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; }
+  .galeria__diapo { flex: none; scroll-snap-align: start; margin: 0; }
+  .galeria__diapo figure { margin: 0; }
+  .galeria__diapo :global(img), .galeria__diapo :global(.foto-pendiente) { display: block; height: min(62svh, 34rem); width: auto; max-width: 88vw; object-fit: cover; border-radius: var(--radio); }
+  .galeria__progreso { display: block; height: 2px; margin-top: 1.25rem; border-radius: 2px; background: var(--linea); overflow: hidden; }
+  .galeria__progreso span { display: block; height: 100%; background: var(--coral); transform-origin: left; transform: scaleX(var(--avance, 0)); }
+  /* Escritorio con GSAP: la pista deja de deslizarse a mano y la mueve el scroll de la página */
+  .galeria-bloque.fija .galeria__pista { overflow: visible; scroll-snap-type: none; width: max-content; will-change: transform; }
+  .galeria-bloque.fija .galeria__diapo :global(img) { height: min(68svh, 44rem); max-width: 80vw; }
 
   /* Anterior y siguiente: tarjetas con la flecha en un círculo */
   .contiguos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 2vw, 1.5rem); padding-block: clamp(2.5rem, 5vw, 4rem); }
@@ -203,26 +197,80 @@ const datos: [string, string | null][] = [
   .rel { display: grid; gap: 3rem clamp(1.5rem, 3vw, 3rem); }
   @media (min-width: 48rem) { .rel { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-  .visor { border: 0; padding: 0; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; background: color-mix(in srgb, var(--papel) 97%, transparent); }
-  .visor::backdrop { background: color-mix(in srgb, var(--tinta) 40%, transparent); }
-  .visor[open] { display: grid; grid-template-rows: auto 1fr auto; }
-  .visor img { margin: auto; max-width: calc(100vw - 2rem); max-height: calc(100vh - 8rem); object-fit: contain; }
-  .visor form { text-align: right; padding: 1rem var(--margen); }
-  .visor__cerrar { background: none; border: 0; font: 400 var(--t-s) var(--sans); min-height: 44px; cursor: pointer; color: var(--tinta); }
-  .visor__pie { margin: 0 auto; padding: 1rem var(--margen) 1.5rem; font-size: var(--t-s); color: var(--tinta-2); text-align: center; }
 </style>
 
 <script>
-  const visor = document.querySelector<HTMLDialogElement>('.visor');
-  const img = visor?.querySelector('img');
-  const pie = visor?.querySelector('.visor__pie');
-  document.querySelectorAll<HTMLButtonElement>('.galeria__item').forEach((b) => {
-    b.addEventListener('click', () => {
-      if (!visor || !img || !b.dataset.grande) return;
-      img.src = b.dataset.grande; img.alt = b.dataset.alt ?? '';
-      if (pie) pie.textContent = b.dataset.alt ?? '';
-      visor.showModal();
+  // Galería: en ordenador fija con GSAP y paso horizontal con el scroll; en móvil, deslizable con el dedo
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const bloque = document.querySelector<HTMLElement>('.galeria-bloque');
+  const pista = bloque?.querySelector<HTMLElement>('.galeria__pista');
+  if (bloque && pista) {
+    const diapos = [...pista.querySelectorAll<HTMLElement>('.galeria__diapo')];
+    const contador = bloque.querySelector<HTMLElement>('.galeria__contador');
+    const grupo = bloque.querySelector<HTMLElement>('.galeria__grupo');
+    const progreso = bloque.querySelector<HTMLElement>('.galeria__progreso');
+    const dos = (n: number) => String(n).padStart(2, '0');
+    let actual = -1;
+    const marcar = (i: number, avance: number) => {
+      progreso?.style.setProperty('--avance', String(avance));
+      if (i === actual) return;
+      actual = i;
+      if (contador) contador.textContent = `${dos(i + 1)} / ${dos(diapos.length)}`;
+      const g = diapos[i].dataset.grupo;
+      if (grupo && g && grupo.textContent !== g) {
+        grupo.classList.add('cambiando');
+        setTimeout(() => { grupo.textContent = g; grupo.classList.remove('cambiando'); }, 250);
+      }
+    };
+    // Índice de la imagen más cercana al centro de la pantalla
+    const cercana = () => {
+      const v = pista.parentElement!.getBoundingClientRect();
+      const centro = v.left + v.width / 2;
+      let mejor = 0, d = Infinity;
+      diapos.forEach((el, i) => { const r = el.getBoundingClientRect(); const x = Math.abs(r.left + r.width / 2 - centro); if (x < d) { d = x; mejor = i; } });
+      return mejor;
+    };
+    // Modo deslizable (móvil, tableta o movimiento reducido)
+    pista.addEventListener('scroll', () => {
+      const max = pista.scrollWidth - pista.clientWidth;
+      const av = max > 0 ? pista.scrollLeft / max : 1;
+      marcar(av > .98 ? diapos.length - 1 : cercana(), av);
+    }, { passive: true });
+    pista.addEventListener('keydown', (e) => {
+      if (bloque.classList.contains('fija')) return;
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const i = Math.max(0, Math.min(diapos.length - 1, actual + (e.key === 'ArrowRight' ? 1 : -1)));
+      pista.scrollTo({ left: diapos[i].offsetLeft - diapos[0].offsetLeft, behavior: 'smooth' });
     });
-  });
-  visor?.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+    marcar(0, 0);
+    // Modo fijo (ordenador con ratón y sin movimiento reducido)
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 64rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+      if (diapos.length < 2) return;
+      bloque.classList.add('fija');
+      const distancia = () => Math.max(0, pista.scrollWidth - pista.parentElement!.clientWidth);
+      gsap.to(pista, {
+        x: () => -distancia(), ease: 'none',
+        scrollTrigger: {
+          trigger: bloque, start: 'top top+=88', end: () => '+=' + distancia(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
+          onUpdate: (st) => marcar(st.progress > .98 ? diapos.length - 1 : st.progress < .02 ? 0 : cercana(), st.progress),
+        },
+      });
+      // Teclado: las flechas mueven la página hasta la imagen siguiente o anterior
+      const teclas = (e: KeyboardEvent) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const st = ScrollTrigger.getAll().find((t) => t.trigger === bloque);
+        if (!st) return;
+        const i = Math.max(0, Math.min(diapos.length - 1, actual + (e.key === 'ArrowRight' ? 1 : -1)));
+        const x = diapos[i].offsetLeft - diapos[0].offsetLeft;
+        window.scrollTo({ top: st.start + Math.min(x, distancia()), behavior: 'smooth' });
+      };
+      pista.addEventListener('keydown', teclas);
+      return () => { bloque.classList.remove('fija'); pista.removeEventListener('keydown', teclas); gsap.set(pista, { clearProps: 'transform' }); };
+    });
+  }
 </script>
