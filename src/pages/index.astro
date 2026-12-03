@@ -20,7 +20,7 @@ const colorHeroe = await colorProyecto(heroe);
 
 // Obras que se alternan en la portada
 // Empieza por las cuatro más fuertes y sigue con el resto, para recorrer todos los proyectos
-const primeros = ['juste-la-fin-du-monde', 'cubes-marins', 'le-grand-bleu', 'huerto-urbano'].map((id) => todos.find((p) => p.id === id)!).filter(Boolean);
+const primeros = ['ritmo-y-azar', 'juste-la-fin-du-monde', 'cubes-marins', 'le-grand-bleu', 'huerto-urbano'].map((id) => todos.find((p) => p.id === id)!).filter(Boolean);
 const pasos = [...primeros, ...todos.filter((p) => !primeros.includes(p))];
 const dos = (n: number) => String(n).padStart(2, '0');
 const coloresPasos = await Promise.all(pasos.map((p) => colorProyecto(p)));
