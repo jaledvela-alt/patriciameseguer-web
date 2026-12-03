@@ -270,6 +270,11 @@ const datos: [string, string | null][] = [
         window.scrollTo({ top: st.start + Math.min(x, distancia()), behavior: 'smooth' });
       };
       pista.addEventListener('keydown', teclas);
+      // La distancia depende del ancho real de las fotos: recalcular cuando terminen de cargar
+      let espera = 0;
+      const recalcular = () => { clearTimeout(espera); espera = window.setTimeout(() => ScrollTrigger.refresh(), 150); };
+      pista.querySelectorAll('img').forEach((img) => { if (!img.complete) img.addEventListener('load', recalcular, { once: true }); });
+      if (document.readyState !== 'complete') window.addEventListener('load', recalcular, { once: true });
       return () => { bloque.classList.remove('fija'); pista.removeEventListener('keydown', teclas); gsap.set(pista, { clearProps: 'transform' }); };
     });
   }
