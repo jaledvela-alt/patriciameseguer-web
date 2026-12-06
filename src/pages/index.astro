@@ -34,12 +34,15 @@ const FORMAS = ['hoja', 'arco', 'arco', 'suave'] as const;
 const corte = SOBRE_MI.cita.indexOf(' buscan');
 const citaA = corte > 0 ? SOBRE_MI.cita.slice(0, corte) : SOBRE_MI.cita;
 const citaB = corte > 0 ? SOBRE_MI.cita.slice(corte) : '';
-// Palabras de Patricia (texto de Inicio): «fuente de inspiración ... la sensibilidad, la naturaleza y la sostenibilidad»
-const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
+// Nombre del proyecto del momento, partido en dos para los lados del arco
+const palabrasMomento = momento.data.titulo.split(' ');
+const mitad = Math.ceil(palabrasMomento.length / 2);
+const momentoA = palabrasMomento.slice(0, mitad).join(' ');
+const momentoB = palabrasMomento.slice(mitad).join(' ');
 ---
 <Base
   titulo="Patricia Meseguer · Interiorista y diseñadora de espacios en Murcia"
-  descripcion="Interiorista y diseñadora de espacios en Murcia. Viviendas, comercios, restaurantes, escaparates, diseño efímero, museografía y escenografía: espacios que emocionan."
+  descripcion="Interiorista y diseñadora de espacios en Murcia: interiorismo, diseño efímero y retail, escenografía, museografía y dirección de arte."
   imagen={heroe.data.portada.src}
   jsonld={[negocioLocal()]}
 >
@@ -66,14 +69,13 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
         <h1 id="titulo-portada" class="portada__titulo">
           <span class="visualmente-oculto">Patricia Meseguer, interiorista y diseñadora de espacios en Murcia: </span>
           <span class="display">
-            <span class="linea"><span>¿Cómo quieres</span></span>
-            <span class="linea"><span>sentirte</span></span>
-            <span class="linea"><span>al entrar?</span></span>
+            <span class="linea"><span>Arquitectura</span></span>
+            <span class="linea"><span>emocional</span></span>
           </span>
         </h1>
-        <p class="portada__resumen">Viviendas, comercios y escenarios pensados para emocionar.</p>
+        <p class="portada__resumen">Interiorismo, diseño efímero y retail, escenografía, museografía y dirección de arte. Desde Murcia.</p>
         <p class="portada__acciones">
-          <a class="boton boton--claro" href="/contacto/">Cuéntame tu proyecto</a>
+          <a class="boton boton--claro" href="/contacto/">Hablemos</a>
           <a class="enlace-flecha" href="/lo-que-proyecto/">Ver proyectos</a>
         </p>
       </div>
@@ -105,7 +107,6 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
             <span class="obra__vidrio vidrio-acanalado" aria-hidden="true"></span>
             <div class="obra__nitida" style={`view-transition-name: obra-${p.id}`}><Foto src={p.data.portada.src} alt={p.data.portada.alt} sizes="(min-width: 48rem) 60vw, 100vw" anchos={[800, 1200, 1600]} /></div>
             <div class="obra__texto">
-              <span class="obra__num">0{i + 1}</span>
               <h3 class="obra__titulo" lang={tituloFrances(p) ? 'fr' : undefined}>{p.data.titulo}</h3>
               <p class="obra__sub">{p.data.subtitulo}</p>
               <p class="obra__meta">{p.data.disciplinas.join(', ')}</p>
@@ -122,7 +123,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
     <div class="momento__imagen">
       <Foto src={imagenMomento} alt="" sizes="100vw" anchos={[800, 1200, 1600, 2200]} />
     </div>
-    <p class="momento__lema"><span>Espacios</span> <span>que emocionan</span><span class="visualmente-oculto">: ver el proyecto {momento.data.titulo}</span></p>
+    <p class="momento__lema" lang={tituloFrances(momento) ? 'fr' : undefined}><span>{momentoA}</span> <span>{momentoB}</span><span class="visualmente-oculto" lang="es">: ver el proyecto</span></p>
   </a>
 
   <section class="propuesta" aria-labelledby="titulo-propuesta">
@@ -132,14 +133,6 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
         <p>{INICIO.parrafos[0]}</p>
         <p>{INICIO.parrafos[2]}</p>
         <p>{INICIO.parrafos[3]}</p>
-      </div>
-      <div class="valores">
-        <p class="valores__ante">Fuentes de inspiración</p>
-        <ol class="valores__arco">
-          {VALORES.map((v, i) => (
-            <li class={`valores__punto valores__punto--${i + 1}`}><span class="valores__num">0{i + 1}</span><span class="valores__nombre">{v}</span></li>
-          ))}
-        </ol>
       </div>
     </div>
   </section>
@@ -156,7 +149,6 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
           <ul>
             {g.servicios.map((s) => (
               <li><a href={urlServicio(s)}>
-                <span class="servicios__punto" aria-hidden="true"></span>
                 <span class="servicios__nombre">{s.data.titulo}</span>
               </a></li>
             ))}
@@ -174,20 +166,11 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
     <div class="sobre__texto">
       <h2 id="titulo-sobre" class="titulo-2">Hola, soy Patricia</h2>
       <p class="entradilla">Nací en París, de padres españoles. Me formé en piano y ballet, Historia del Arte, museología y diseño de interiores.</p>
-      <p>{SOBRE_MI.parrafos[3]} Trabajo desde {CONTACTO.direccion.ciudad} con una red de profesionales y proveedores de confianza.</p>
+      <p>{SOBRE_MI.parrafos[3]}</p>
       <a class="enlace-flecha" href="/lo-que-soy/">Conóceme</a>
     </div>
   </section>
 </Base>
-
-<script>
-  // Fuentes de inspiración: se anima al entrar en pantalla
-  const valores = document.querySelector('.valores');
-  if (valores && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { valores.classList.add('vista'); io.disconnect(); } }), { rootMargin: '0px 0px -20% 0px' });
-    io.observe(valores);
-  } else valores?.classList.add('vista');
-</script>
 
 <script>
   // Portada: cambia de obra al terminar la barra o al pulsar un paso; solo se pausa con el foco del teclado dentro.
@@ -277,16 +260,7 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
       .fromTo('.momento__imagen img', { scale: 1.18 }, { scale: 1, ease: 'none' }, 0)
       .to('.momento__lema span:nth-child(1)', ancho ? { color: '#fff', ease: 'none' } : { yPercent: -120, opacity: 0, ease: 'none' }, 0)
       .to('.momento__lema span:nth-child(2)', ancho ? { color: '#fff', ease: 'none' } : { yPercent: 120, opacity: 0, ease: 'none' }, 0);
-
-    // Fuentes de inspiración: el arco se dibuja con el scroll y las palabras aparecen al alcanzarlas
-    if (ancho) {
-      const arco = gsap.timeline({ scrollTrigger: { trigger: '.valores', start: 'top 85%', end: 'bottom 60%', scrub: 0.8 } });
-      arco.fromTo('.valores__arco', { '--dibujo': 0 }, { '--dibujo': 1, ease: 'none', duration: 1 }, 0)
-        .fromTo('.valores__ante', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .25 }, 0)
-        .fromTo('.valores__punto--1', { autoAlpha: 0, y: 40, scale: .8 }, { autoAlpha: 1, y: 0, scale: 1, duration: .3 }, .05)
-        .fromTo('.valores__punto--2', { autoAlpha: 0, y: 40, scale: .8 }, { autoAlpha: 1, y: 0, scale: 1, duration: .3 }, .4)
-        .fromTo('.valores__punto--3', { autoAlpha: 0, y: 40, scale: .8 }, { autoAlpha: 1, y: 0, scale: 1, duration: .3 }, .7);
-    }    return () => limpiar();
+    return () => limpiar();
   });
 
 </script>
@@ -311,7 +285,6 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   /* En escritorio el titular va centrado en vertical */
   @media (min-width: 48rem) { .portada__lienzo { align-items: center; } }
   .portada__titulo { display: grid; gap: 1.25rem; margin: 0; }
-  .portada__antetitulo { font: 300 var(--t-s)/1.4 var(--sans); letter-spacing: .01em; color: color-mix(in srgb, var(--papel) 85%, transparent); max-width: 28rem; }
   .portada__titulo .display { font-size: clamp(2.3rem, .9rem + 3.4vw, 5rem); line-height: 1.12; letter-spacing: -.015em; --color-titulo: var(--papel); }
   .portada__titulo .linea { display: block; overflow: hidden; padding: .14em .12em .04em 0; margin-top: -.04em; }
   .portada__titulo .linea > span { display: inline-block; }
@@ -371,7 +344,6 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .obra__lienzo:hover .obra__nitida :global(img) { transform: scale(1.03); }
   .obra__texto { padding: clamp(1.5rem, 4vw, 3.5rem); max-width: 42%; }
   .obra--derecha .obra__texto { justify-self: end; }
-  .obra__num { display: block; font-size: var(--t-xs); color: color-mix(in srgb, var(--papel) 70%, transparent); margin-bottom: 1rem; font-variant-numeric: tabular-nums; }
   .obra__titulo { margin: 0; font: 400 var(--t-titulo-tarjeta)/1.1 var(--titulos); letter-spacing: -.01em; color: var(--papel); }
   .obra__sub { margin: 1rem 0 0; color: color-mix(in srgb, var(--papel) 88%, transparent); max-width: 26rem; }
   .obra__meta { margin: .5rem 0 0; font-size: var(--t-xs); color: color-mix(in srgb, var(--papel) 70%, transparent); }
@@ -413,7 +385,6 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .momento__imagen :global(picture), .momento__imagen :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .momento__lema { position: absolute; inset: 0; margin: 0; max-width: none; display: flex; justify-content: space-between; align-items: center; padding-inline: var(--margen); pointer-events: none;
     font: 400 clamp(1.7rem, .6rem + 2.4vw, 3.6rem)/1 var(--titulos); text-transform: uppercase; color: var(--ciruela); letter-spacing: -.01em; }
-  .momento__lema span:nth-child(2) { font-style: normal; }
   .momento:focus-visible { outline-offset: -6px; }
   @media (max-width: 47.99rem) {
     .momento__imagen { clip-path: inset(22% 12% 20% 12% round 999px 999px 0px 0px); }
@@ -423,59 +394,12 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
 
   /* Propuesta: Espacios que emocionan */
   .propuesta { position: relative; overflow: hidden; isolation: isolate; background: var(--vino); color: var(--papel); padding-block: var(--ritmo); }
-  .propuesta .antetitulo { color: var(--texto-claro); }
   .propuesta__texto p { color: var(--texto-claro); }
-  .propuesta__arco { position: absolute; z-index: -1; border: 1px solid color-mix(in srgb, var(--papel) 16%, transparent); border-radius: 999px 999px 0 0; pointer-events: none; }
-  .propuesta__arco--1 { width: clamp(16rem, 34vw, 32rem); aspect-ratio: 1 / 1.4; right: 6%; top: 12%; }
-  .propuesta::before { content: none; position: absolute; z-index: -1; left: 50%; bottom: -.18em; translate: -50% 0; font: italic 400 clamp(7rem, 26vw, 26rem)/.8 var(--serif); letter-spacing: -.05em; color: color-mix(in srgb, var(--papel) 5%, transparent); white-space: nowrap; pointer-events: none; }
-  .propuesta__arco--2 { width: clamp(10rem, 20vw, 20rem); aspect-ratio: 1 / 1.4; left: -4%; bottom: -12%; }
   .propuesta__rejilla { display: grid; gap: 2rem; }
   .propuesta__cita { font-family: var(--titulos); font-weight: 400; font-size: clamp(1.7rem, 1rem + 1.9vw, 2.9rem); line-height: 1.08; max-width: 24ch; }
-  /* Arco numerado: tres palabras de Patricia sobre una línea en arco */
-  .valores { margin-top: clamp(1rem, 4vw, 3rem); }
-  .valores__ante { margin: 0 0 1.5rem; font-size: var(--t-s); color: var(--texto-claro); }
-  .valores__arco { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-  .valores__punto { display: flex; align-items: baseline; gap: 1rem; padding-block: .75rem; border-top: 1px solid color-mix(in srgb, var(--papel) 18%, transparent); }
-  .valores__num { font-size: var(--t-s); color: var(--texto-claro); font-variant-numeric: tabular-nums; }
-  .valores__nombre { font: 400 var(--t-titulo-tarjeta)/1.1 var(--titulos); color: var(--papel); }
-  @media (min-width: 48rem) {
-    .valores__arco { position: relative; display: block; aspect-ratio: 2.4 / 1; margin-inline: 12%; }
-    .valores__arco::after { content: ''; position: absolute; inset: 0; z-index: -1; border: 1px solid color-mix(in srgb, var(--papel) 28%, transparent); border-bottom: 0; border-radius: 999px 999px 0 0; }
-    .valores__punto { position: absolute; display: grid; justify-items: center; gap: .6rem; padding: 0; border: 0; translate: -50% -50%; text-align: center; }
-    .valores__punto::before { content: ''; order: -1; width: .85rem; height: .85rem; border-radius: 50%; background: var(--punto, var(--papel)); box-shadow: 0 0 0 .45rem var(--vino), 0 0 0 calc(.45rem + 1px) color-mix(in srgb, var(--papel) 28%, transparent); }
-    /* Puntos sobre la semielipse: 30°, 90° y 150° */
-    .valores__punto--1 { left: 6.7%; top: 50%; --punto: var(--coral); }
-    .valores__punto--2 { left: 50%; top: 0; --punto: var(--sol); }
-    .valores__punto--3 { left: 93.3%; top: 50%; --punto: var(--menta); }
-  }
-  @media (min-width: 64rem) { .valores { grid-column: 1 / span 12; } }
-  /* Fuentes de inspiración: al entrar en pantalla el arco se dibuja de izquierda a derecha
-     y cada palabra aparece cuando la línea llega a ella; después los puntos laten despacio */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .valores__ante { opacity: 0; translate: 0 .75rem; transition: opacity .8s var(--curva), translate .8s var(--curva); }
-    :global(.js) .valores__punto { opacity: 0; translate: 0 1.25rem; transition: opacity .9s var(--curva), translate .9s var(--curva); }
-    :global(.js) .valores.vista .valores__ante { opacity: 1; translate: 0 0; }
-    :global(.js) .valores.vista .valores__punto { opacity: 1; translate: 0 0; }
-    :global(.js) .valores.vista .valores__punto--1 { transition-delay: .25s; }
-    :global(.js) .valores.vista .valores__punto--2 { transition-delay: .65s; }
-    :global(.js) .valores.vista .valores__punto--3 { transition-delay: 1.05s; }
-    @media (min-width: 48rem) {
-      /* En escritorio lo mueve GSAP con el scroll: el arco se dibuja según bajas y cada palabra aparece cuando la línea llega a ella */
-      :global(.js) .valores__punto, :global(.js) .valores.vista .valores__punto { opacity: 1; translate: -50% -50%; transition: none; }
-      :global(.js) .valores__arco::after { clip-path: inset(0 calc((1 - var(--dibujo, 1)) * 100%) 0 0); }
-      :global(.js) .valores.vista .valores__punto::before { animation: latido 3.2s ease-in-out 2s infinite; }
-      :global(.js) .valores.vista .valores__punto--2::before { animation-delay: 3s; }
-      :global(.js) .valores.vista .valores__punto--3::before { animation-delay: 4s; }
-      .valores__punto:hover::before { scale: 1.5; }
-      .valores__punto:hover .valores__nombre { color: var(--sol); }
-      .valores__nombre { transition: color .4s var(--curva); }
-      @keyframes latido { 0%, 100% { scale: 1; } 50% { scale: 1.35; } }
-    }
-  }
   .propuesta__texto p { max-width: 34rem; }
   @media (min-width: 64rem) {
     .propuesta__rejilla { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 3rem; }
-    .propuesta__ante { grid-column: 1 / span 12; margin: 0; }
     .propuesta__cita { grid-column: 1 / span 7; }
     .propuesta__texto { grid-column: 8 / span 5; padding-top: .75rem; }
   }
@@ -486,17 +410,8 @@ const VALORES = ['Sensibilidad', 'Naturaleza', 'Sostenibilidad'];
   .servicios__grupo li { border-bottom: 1px solid var(--linea); }
   .servicios__grupo a { display: flex; align-items: center; gap: 1rem; padding: .85rem .5rem .85rem 0; text-decoration: none; font-family: var(--serif); font-size: var(--t-titulo-tarjeta); line-height: 1.15; }
   .servicios__nombre { flex: 1; }
-  /* Un círculo de color sólido por servicio, en los colores de la paleta */
-  .servicios__punto { flex: none; width: 2.25rem; aspect-ratio: 1; border-radius: 50%; background: var(--c, var(--coral)); transition: transform .5s var(--curva); }
-  .servicios__grupo li:nth-child(4n+1) .servicios__punto { --c: var(--coral); }
-  .servicios__grupo li:nth-child(4n+2) .servicios__punto { --c: var(--sol); }
-  .servicios__grupo li:nth-child(4n+3) .servicios__punto { --c: var(--menta); }
-  .servicios__grupo li:nth-child(4n+4) .servicios__punto { --c: var(--acento); }
-  .servicios__grupo:nth-child(2) li:nth-child(4n+1) .servicios__punto { --c: var(--acento); }
-  .servicios__grupo:nth-child(2) li:nth-child(4n+2) .servicios__punto { --c: var(--coral); }
-  .servicios__grupo:nth-child(2) li:nth-child(4n+3) .servicios__punto { --c: var(--sol); }
-  .servicios__grupo:nth-child(3) li:nth-child(4n+1) .servicios__punto { --c: var(--menta); }
-  .servicios__grupo a:hover .servicios__punto { transform: scale(1.18); }
+  .servicios__grupo a { transition: color .3s var(--curva), padding-left .4s var(--curva); }
+  .servicios__grupo a:hover { color: var(--vino); padding-left: .5rem; }
   @media (min-width: 56rem) { .servicios { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); } }
 
   /* Sobre Patricia */
