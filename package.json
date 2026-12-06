@@ -17,7 +17,7 @@
     "@fontsource/della-respira": "^5.3.0",
     "@fontsource/montserrat": "^5.3.0",
     "@fontsource/poppins": "^5.3.0",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "gsap": "^3.13.0",
     "sharp": "^0.35.6"
   }
